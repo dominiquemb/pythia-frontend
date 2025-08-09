@@ -5,13 +5,16 @@ import type { GetInfo, GetAnnotations } from "react-router/internal";
 type Module = typeof import("../home.js")
 
 type Info = GetInfo<{
-  file: "routes/home.tsx",
+  file: "./routes/home.tsx",
   module: Module
 }>
 
 type Matches = [{
   id: "root";
   module: typeof import("../../root.js");
+}, {
+  id: "protectedRoute/protectedRoute";
+  module: typeof import("../../protectedRoute/protectedRoute.js");
 }, {
   id: "routes/home";
   module: typeof import("../home.js");
