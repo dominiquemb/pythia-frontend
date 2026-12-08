@@ -34,6 +34,10 @@ export type Comparison = {
   relationship: string;
   summary: string;
   createdAt: string;
+  pros?: string[];
+  cons?: string[];
+  photoA?: string | null;
+  photoB?: string | null;
 };
 
 export const LOOKING_FOR: Record<string, string> = {

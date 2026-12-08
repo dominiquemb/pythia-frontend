@@ -22,7 +22,7 @@ const RELATIONSHIPS: Record<string, string> = {
   family: "Family",
 };
 
-type Option = { value: string; label: string; group: string };
+type Option = { value: string; label: string; group: string; photo?: string | null };
 
 // Option values: "me", "event:<id>", "user:<uuid>"
 function toSubject(value: string, userId: string) {
@@ -59,7 +59,7 @@ export default function Compare() {
         apiFetch<Profile[]>("/profiles"),
         apiFetch<Comparison[]>("/synastry"),
       ]);
-      setEvents(ev.map(({ event_id, label }) => ({ event_id: Number(event_id), label })));
+      setEvents(ev.map(({ event_id, label, photo_url }) => ({ event_id: Number(event_id), label, photo_url })));
       setMe(profile);
       setPeople(list);
       setHistory(past);
@@ -72,11 +72,11 @@ export default function Compare() {
 
   const options = useMemo<Option[]>(() => {
     const list: Option[] = [];
-    if (me?.chartEventId) list.push({ value: "me", label: me.displayName ? `You (${me.displayName})` : "You", group: "You" });
-    for (const ev of events) list.push({ value: `event:${ev.event_id}`, label: ev.label, group: "Your saved charts" });
+    if (me?.chartEventId) list.push({ value: "me", label: me.displayName ? `You (${me.displayName})` : "You", group: "You", photo: me.photoUrl });
+    for (const ev of events) list.push({ value: `event:${ev.event_id}`, label: ev.label, group: "Your saved charts", photo: ev.photo_url });
     for (const p of people) {
       const tag = p.lookingFor ? ` · ${LOOKING_FOR[p.lookingFor] || p.lookingFor}` : "";
-      list.push({ value: `user:${p.userId}`, label: `${p.displayName}${tag}`, group: "Pythia members" });
+      list.push({ value: `user:${p.userId}`, label: `${p.displayName}${tag}`, group: "Pythia members", photo: p.photoUrl });
     }
     return list;
   }, [me, events, people]);
@@ -128,6 +128,11 @@ export default function Compare() {
     }
   }
 
+  const pick = (value: string) => {
+    const o = options.find((x) => x.value === value);
+    return o ? { label: o.label.replace(/ · .*$/, ""), photo: o.photo } : null;
+  };
+
   const picker = (value: string, onChange: (v: string) => void, id: string, label: string) => (
     <label htmlFor={id} className="block flex-1 space-y-1">
       <span className="text-sm text-gray-300">{label}</span>
@@ -153,6 +158,14 @@ export default function Compare() {
           <Link to="/" className="text-indigo-300 underline">← Back to Pythia</Link>
           <Link to="/profile" className="text-indigo-300 underline">Your profile</Link>
         </nav>
+
+        <MatchHeader
+          left={result ? { label: result.labelA, photo: result.photoA } : pick(a)}
+          right={result ? { label: result.labelB, photo: result.photoB } : pick(b)}
+          pros={result?.pros || []}
+          cons={result?.cons || []}
+          state={busy ? "busy" : result ? "done" : "idle"}
+        />
 
         <section className="space-y-5 rounded-xl bg-gray-800 p-6 shadow-2xl shadow-indigo-900/50 sm:p-8">
           <header>
@@ -252,5 +265,58 @@ export default function Compare() {
         )}
       </div>
     </main>
+  );
+}
+
+type Side = { label: string; photo?: string | null } | null;
+
+function Person({ side }: { side: Side }) {
+  return (
+    <div className="flex w-full max-w-[11rem] flex-col items-center gap-2 text-center">
+      {side ? (
+        <Avatar url={side.photo} label={side.label} size={144} />
+      ) : (
+        <span className="flex h-36 w-36 items-center justify-center rounded-full border-2 border-dashed border-gray-600 text-gray-500">?</span>
+      )}
+      <span className="font-serif text-lg font-semibold leading-tight">{side?.label || "Choose a chart"}</span>
+    </div>
+  );
+}
+
+// Two photos with quick pros and cons between them.
+function MatchHeader({ left, right, pros, cons, state }: {
+  left: Side; right: Side; pros: string[]; cons: string[]; state: "idle" | "busy" | "done";
+}) {
+  const hasLists = pros.length > 0 || cons.length > 0;
+  return (
+    <section aria-label="Comparison at a glance"
+      className="flex flex-col items-center gap-6 rounded-xl bg-gray-800 p-6 shadow-2xl shadow-indigo-900/50 sm:p-8 md:flex-row md:items-center md:justify-between">
+      <Person side={left} />
+      <div className="w-full flex-1 md:px-2">
+        {hasLists ? (
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-emerald-300">Pros</h2>
+              <ul className="space-y-2 text-sm text-gray-100">
+                {pros.map((p, i) => <li key={i} className="flex gap-2"><span aria-hidden className="text-emerald-400">✓</span><span>{p}</span></li>)}
+              </ul>
+            </div>
+            <div>
+              <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-amber-300">Cons</h2>
+              <ul className="space-y-2 text-sm text-gray-100">
+                {cons.map((c, i) => <li key={i} className="flex gap-2"><span aria-hidden className="text-amber-400">✕</span><span>{c}</span></li>)}
+              </ul>
+            </div>
+          </div>
+        ) : (
+          <p className="text-center text-gray-400">
+            {state === "busy" ? "Reading both charts…"
+              : state === "done" ? "No quick pros and cons for this older comparison. The full summary is below."
+              : "Press Compare to see quick pros and cons."}
+          </p>
+        )}
+      </div>
+      <Person side={right} />
+    </section>
   );
 }
