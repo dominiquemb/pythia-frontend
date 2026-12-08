@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { SessionContext } from "../lib/SessionContext";
 import { SimpleMarkdown } from "../lib/SimpleMarkdown";
 import { Avatar } from "../lib/ChartExtras";
+import { BiWheel } from "../lib/BiWheel";
 import {
   apiFetch, LOOKING_FOR, signsLine,
   type Comparison, type Profile, type SavedEvent,
@@ -48,6 +49,7 @@ export default function Compare() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<Comparison | null>(null);
+  const [userCharts, setUserCharts] = useState<Record<string, any>>({});
 
   const load = useCallback(async () => {
     if (!userId) return;
@@ -59,7 +61,7 @@ export default function Compare() {
         apiFetch<Profile[]>("/profiles"),
         apiFetch<Comparison[]>("/synastry"),
       ]);
-      setEvents(ev.map(({ event_id, label, photo_url }) => ({ event_id: Number(event_id), label, photo_url })));
+      setEvents(ev.map(({ event_id, label, photo_url, event_data }) => ({ event_id: Number(event_id), label, photo_url, event_data })));
       setMe(profile);
       setPeople(list);
       setHistory(past);
@@ -128,6 +130,31 @@ export default function Compare() {
     }
   }
 
+  // Charts for the bi-wheel: the open comparison's two charts, else the two picked charts.
+  const norm = (key?: string) => (key && key === `user:${userId}` ? "me" : key || "");
+  const wheelKeys = result?.subjectA && result?.subjectB ? [norm(result.subjectA), norm(result.subjectB)] : [a, b];
+  const chartFor = (value: string) => {
+    if (value === "me") return events.find((e) => e.event_id === me?.chartEventId)?.event_data || null;
+    if (value.startsWith("event:")) return events.find((e) => `event:${e.event_id}` === value)?.event_data || null;
+    if (value.startsWith("user:")) return userCharts[value.slice(5)] || null;
+    return null;
+  };
+  useEffect(() => {
+    for (const key of wheelKeys) {
+      if (!key.startsWith("user:")) continue;
+      const id = key.slice(5);
+      if (id in userCharts) continue;
+      setUserCharts((c) => ({ ...c, [id]: null }));
+      apiFetch<{ chart?: any }>(`/profiles/${id}`)
+        .then((p) => setUserCharts((c) => ({ ...c, [id]: p.chart || null })))
+        .catch(() => {});
+    }
+  }, [wheelKeys[0], wheelKeys[1]]); // eslint-disable-line react-hooks/exhaustive-deps
+  const wheelA = chartFor(wheelKeys[0]);
+  const wheelB = chartFor(wheelKeys[1]);
+  const wheelLabel = (side: 0 | 1) =>
+    (result ? (side === 0 ? result.labelA : result.labelB) : pick(wheelKeys[side])?.label) || "";
+
   const pick = (value: string) => {
     const o = options.find((x) => x.value === value);
     return o ? { label: o.label.replace(/ · .*$/, ""), photo: o.photo } : null;
@@ -166,6 +193,12 @@ export default function Compare() {
           cons={result?.cons || []}
           state={busy ? "busy" : result ? "done" : "idle"}
         />
+
+        {wheelA?.positions && wheelB?.positions && wheelKeys[0] !== wheelKeys[1] && (
+          <section aria-label="Synastry chart" className="rounded-xl bg-gray-800 p-4 shadow-2xl shadow-indigo-900/50 sm:p-6">
+            <BiWheel chartA={wheelA} chartB={wheelB} labelA={wheelLabel(0)} labelB={wheelLabel(1)} />
+          </section>
+        )}
 
         <section className="space-y-5 rounded-xl bg-gray-800 p-6 shadow-2xl shadow-indigo-900/50 sm:p-8">
           <header>
@@ -250,7 +283,12 @@ export default function Compare() {
               {history.map((c) => (
                 <li key={c.id} className="rounded-lg bg-gray-900 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <button type="button" className="text-left font-semibold hover:underline" onClick={() => { setResult(c); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+                    <button type="button" className="text-left font-semibold hover:underline" onClick={() => {
+                      setResult(c);
+                      const ka = norm(c.subjectA), kb = norm(c.subjectB);
+                      if (options.some((o) => o.value === ka)) setA(ka);
+                      if (options.some((o) => o.value === kb)) setB(kb);
+                      window.scrollTo({ top: 0, behavior: "smooth" }); }}>
                       {c.labelA} ✦ {c.labelB}
                     </button>
                     <span className="text-xs text-gray-400">

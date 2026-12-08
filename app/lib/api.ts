@@ -26,7 +26,7 @@ export type Profile = {
   signs: Signs;
   chartEventId?: number | null;
 };
-export type SavedEvent = { event_id: number; label: string; photo_url?: string | null };
+export type SavedEvent = { event_id: number; label: string; photo_url?: string | null; event_data?: any };
 export type Comparison = {
   id: number;
   labelA: string;
@@ -38,6 +38,8 @@ export type Comparison = {
   cons?: string[];
   photoA?: string | null;
   photoB?: string | null;
+  subjectA?: string;
+  subjectB?: string;
 };
 
 export const LOOKING_FOR: Record<string, string> = {
