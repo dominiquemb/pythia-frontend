@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Avatar } from "./ChartExtras";
 
 export const RELATIONSHIPS: Record<string, string> = {
@@ -24,7 +25,8 @@ function Person({ side }: { side: Side }) {
 }
 
 // Two photos with quick pros and cons between them.
-export function MatchHeader({ left, right, pros, cons, state }: {
+export function MatchHeader({ left, right, pros, cons, state, renderText = (text) => text }: {
+  renderText?: (text: string) => ReactNode;
   left: Side; right: Side; pros: string[]; cons: string[]; state: "idle" | "busy" | "done";
 }) {
   const hasLists = pros.length > 0 || cons.length > 0;
@@ -38,20 +40,20 @@ export function MatchHeader({ left, right, pros, cons, state }: {
             <div>
               <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-emerald-300">Pros</h2>
               <ul className="space-y-2 text-sm text-gray-100">
-                {pros.map((p, i) => <li key={i} className="flex gap-2"><span aria-hidden className="text-emerald-400">✓</span><span>{p}</span></li>)}
+                {pros.map((p, i) => <li key={i} className="flex gap-2"><span aria-hidden className="text-emerald-400">✓</span><span>{renderText(p)}</span></li>)}
               </ul>
             </div>
             <div>
               <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-amber-300">Cons</h2>
               <ul className="space-y-2 text-sm text-gray-100">
-                {cons.map((c, i) => <li key={i} className="flex gap-2"><span aria-hidden className="text-amber-400">✕</span><span>{c}</span></li>)}
+                {cons.map((c, i) => <li key={i} className="flex gap-2"><span aria-hidden className="text-amber-400">✕</span><span>{renderText(c)}</span></li>)}
               </ul>
             </div>
           </div>
         ) : (
           <p className="text-center text-gray-400">
             {state === "busy" ? "Reading both charts…"
-              : state === "done" ? "No quick pros and cons for this older comparison. The full summary is below."
+              : state === "done" ? "No quick pros and cons are available. The full summary is below."
               : "Press Compare to see quick pros and cons."}
           </p>
         )}

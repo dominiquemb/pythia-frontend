@@ -1,3 +1,4 @@
+import type { AspectReference } from "./synastryAspects";
 import { supabase } from "./supabaseClient";
 
 // Calls the Pythia API with the signed-in user's token. Throws with the server's message on failure.
@@ -36,6 +37,7 @@ export type Comparison = {
   createdAt: string;
   pros?: string[];
   cons?: string[];
+  aspects?: AspectReference[];
   photoA?: string | null;
   photoB?: string | null;
   subjectA?: string;

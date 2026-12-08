@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { SessionContext } from "../lib/SessionContext";
 import { SimpleMarkdown } from "../lib/SimpleMarkdown";
 import { Avatar } from "../lib/ChartExtras";
-import { BiWheel } from "../lib/BiWheel";
+import { useAspectLinks } from "../lib/AspectLinks";
 import { MatchHeader, RELATIONSHIPS } from "../lib/MatchHeader";
 import {
   apiFetch, LOOKING_FOR, signsLine,
@@ -154,6 +154,16 @@ export default function Compare() {
     return o ? { label: o.label.replace(/ · .*$/, ""), photo: o.photo } : null;
   };
 
+  const distinctCharts = wheelKeys[0] !== wheelKeys[1];
+  const aspectLinks = useAspectLinks({
+    chartA: distinctCharts ? wheelA : null,
+    chartB: distinctCharts ? wheelB : null,
+    labelA: wheelLabel(0),
+    labelB: wheelLabel(1),
+    references: result?.aspects,
+    context: [result?.id, ...wheelKeys].join(":"),
+  });
+
   const picker = (value: string, onChange: (v: string) => void, id: string, label: string) => (
     <label htmlFor={id} className="block flex-1 space-y-1">
       <span className="text-sm text-gray-300">{label}</span>
@@ -185,14 +195,9 @@ export default function Compare() {
           right={result ? { label: result.labelB, photo: result.photoB } : pick(b)}
           pros={result?.pros || []}
           cons={result?.cons || []}
+          renderText={aspectLinks.renderText}
           state={busy ? "busy" : result ? "done" : "idle"}
         />
-
-        {wheelA?.positions && wheelB?.positions && wheelKeys[0] !== wheelKeys[1] && (
-          <section aria-label="Synastry chart" className="rounded-xl bg-gray-800 p-4 shadow-2xl shadow-indigo-900/50 sm:p-6">
-            <BiWheel chartA={wheelA} chartB={wheelB} labelA={wheelLabel(0)} labelB={wheelLabel(1)} />
-          </section>
-        )}
 
         <section className="space-y-5 rounded-xl bg-gray-800 p-6 shadow-2xl shadow-indigo-900/50 sm:p-8">
           <header>
@@ -247,10 +252,12 @@ export default function Compare() {
                 setResult((r) => (r && r.id === result.id ? { ...r, shareToken } : r));
                 setHistory((h) => h.map((c) => (c.id === result.id ? { ...c, shareToken } : c)));
               }} />
-              <SimpleMarkdown text={result.summary} />
+              <SimpleMarkdown text={result.summary} renderText={aspectLinks.renderText} />
             </article>
           )}
         </section>
+
+        {aspectLinks.wheel}
 
         {people.length > 0 && (
           <section className="space-y-3 rounded-xl bg-gray-800 p-6 sm:p-8">
