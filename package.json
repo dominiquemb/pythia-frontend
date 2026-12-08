@@ -6,7 +6,8 @@
     "build": "react-router build",
     "dev": "react-router dev",
     "start": "react-router-serve ./build/server/index.js",
-    "typecheck": "react-router typegen && tsc"
+    "typecheck": "react-router typegen && tsc",
+    "deploy": "npm run build && rsync -az --delete --exclude _redirects build/client/ ubuntu@dominique.cc:/var/www/pythia-astrology/"
   },
   "dependencies": {
     "@react-router/node": "^7.7.1",
