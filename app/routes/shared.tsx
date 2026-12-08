@@ -14,7 +14,7 @@ type Shared = {
   photoA: string | null; photoB: string | null;
   chartA: SynastryChart | null; chartB: SynastryChart | null;
   aspects?: AspectReference[];
-  readingSource?: "library";
+  readingSource?: "library" | "ai";
   pros: string[]; cons: string[];
   relationship: string; summary: string; createdAt: string;
 };
