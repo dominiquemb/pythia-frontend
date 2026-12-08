@@ -7,6 +7,7 @@ export default [
   route("reset-password", "./routes/reset-password.tsx"),
   route("privacy", "./routes/privacy.tsx"),
   route("support", "./routes/support.tsx"),
+  route("s/:token", "./routes/shared.tsx"),
   route("", "./protectedRoute/protectedRoute.tsx", [
     index("./routes/astrology.tsx"),
     route("chart-viewer", "./routes/chart-viewer.tsx"),

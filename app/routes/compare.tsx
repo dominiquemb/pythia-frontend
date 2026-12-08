@@ -4,6 +4,7 @@ import { SessionContext } from "../lib/SessionContext";
 import { SimpleMarkdown } from "../lib/SimpleMarkdown";
 import { Avatar } from "../lib/ChartExtras";
 import { BiWheel } from "../lib/BiWheel";
+import { MatchHeader, RELATIONSHIPS } from "../lib/MatchHeader";
 import {
   apiFetch, LOOKING_FOR, signsLine,
   type Comparison, type Profile, type SavedEvent,
@@ -15,13 +16,6 @@ export function meta() {
   return [{ title: "Compare charts · Pythia" }];
 }
 
-const RELATIONSHIPS: Record<string, string> = {
-  general: "Any relationship",
-  romantic: "Romantic",
-  friendship: "Friendship",
-  work: "Work",
-  family: "Family",
-};
 
 type Option = { value: string; label: string; group: string; photo?: string | null };
 
@@ -249,6 +243,10 @@ export default function Compare() {
             <article className="space-y-3 rounded-lg border border-indigo-800 bg-gray-900 p-5">
               <h2 className="font-serif text-2xl font-bold">{result.labelA} ✦ {result.labelB}</h2>
               <p className="text-sm text-indigo-300">{RELATIONSHIPS[result.relationship] || result.relationship}</p>
+              <ShareControls result={result} onChange={(shareToken) => {
+                setResult((r) => (r && r.id === result.id ? { ...r, shareToken } : r));
+                setHistory((h) => h.map((c) => (c.id === result.id ? { ...c, shareToken } : c)));
+              }} />
               <SimpleMarkdown text={result.summary} />
             </article>
           )}
@@ -306,55 +304,57 @@ export default function Compare() {
   );
 }
 
-type Side = { label: string; photo?: string | null } | null;
+// Make a comparison publicly viewable by link, copy the link, or stop sharing.
+function ShareControls({ result, onChange }: { result: Comparison; onChange: (token: string | null) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState("");
+  const url = result.shareToken ? `${window.location.origin}/s/${result.shareToken}` : "";
 
-function Person({ side }: { side: Side }) {
-  return (
-    <div className="flex w-full max-w-[11rem] flex-col items-center gap-2 text-center">
-      {side ? (
-        <Avatar url={side.photo} label={side.label} size={144} />
-      ) : (
-        <span className="flex h-36 w-36 items-center justify-center rounded-full border-2 border-dashed border-gray-600 text-gray-500">?</span>
-      )}
-      <span className="font-serif text-lg font-semibold leading-tight">{side?.label || "Choose a chart"}</span>
-    </div>
-  );
-}
+  async function copy(link: string) {
+    try { await navigator.clipboard.writeText(link); setNote("Link copied."); }
+    catch { setNote("Copy the link above to share it."); }
+  }
+  async function share() {
+    setBusy(true); setNote("");
+    try {
+      const { shareToken } = await apiFetch<{ shareToken: string }>(`/synastry/${result.id}/share`, { method: "POST" });
+      onChange(shareToken);
+      await copy(`${window.location.origin}/s/${shareToken}`);
+    } catch (e) { setNote(e instanceof Error ? e.message : "Couldn't create a link."); }
+    finally { setBusy(false); }
+  }
+  async function unshare() {
+    if (!window.confirm("Stop sharing? The link will stop working.")) return;
+    setBusy(true); setNote("");
+    try { await apiFetch(`/synastry/${result.id}/share`, { method: "DELETE" }); onChange(null); setNote("Sharing stopped."); }
+    catch (e) { setNote(e instanceof Error ? e.message : "Couldn't stop sharing."); }
+    finally { setBusy(false); }
+  }
 
-// Two photos with quick pros and cons between them.
-function MatchHeader({ left, right, pros, cons, state }: {
-  left: Side; right: Side; pros: string[]; cons: string[]; state: "idle" | "busy" | "done";
-}) {
-  const hasLists = pros.length > 0 || cons.length > 0;
   return (
-    <section aria-label="Comparison at a glance"
-      className="flex flex-col items-center gap-6 rounded-xl bg-gray-800 p-6 shadow-2xl shadow-indigo-900/50 sm:p-8 md:flex-row md:items-center md:justify-between">
-      <Person side={left} />
-      <div className="w-full flex-1 md:px-2">
-        {hasLists ? (
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-emerald-300">Pros</h2>
-              <ul className="space-y-2 text-sm text-gray-100">
-                {pros.map((p, i) => <li key={i} className="flex gap-2"><span aria-hidden className="text-emerald-400">✓</span><span>{p}</span></li>)}
-              </ul>
-            </div>
-            <div>
-              <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-amber-300">Cons</h2>
-              <ul className="space-y-2 text-sm text-gray-100">
-                {cons.map((c, i) => <li key={i} className="flex gap-2"><span aria-hidden className="text-amber-400">✕</span><span>{c}</span></li>)}
-              </ul>
-            </div>
+    <div className="space-y-2 rounded-lg border border-gray-700 p-3">
+      {url ? (
+        <>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <input readOnly value={url} aria-label="Public link" onFocus={(e) => e.target.select()}
+              className="flex-1 rounded-md border border-gray-600 bg-gray-800 px-3 py-2 text-sm text-gray-100" />
+            <button type="button" onClick={() => void copy(url)} disabled={busy}
+              className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold hover:bg-indigo-700">Copy link</button>
+            <button type="button" onClick={() => void unshare()} disabled={busy}
+              className="rounded-md border border-gray-500 px-4 py-2 text-sm text-gray-200 hover:border-red-400 hover:text-red-200">Stop sharing</button>
           </div>
-        ) : (
-          <p className="text-center text-gray-400">
-            {state === "busy" ? "Reading both charts…"
-              : state === "done" ? "No quick pros and cons for this older comparison. The full summary is below."
-              : "Press Compare to see quick pros and cons."}
-          </p>
-        )}
-      </div>
-      <Person side={right} />
-    </section>
+          <p className="text-xs text-gray-400">Anyone with this link can see the photos, pros and cons, chart wheel and summary. Birth dates, times and places aren't shown.</p>
+        </>
+      ) : (
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="button" onClick={() => void share()} disabled={busy}
+            className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold hover:bg-indigo-700 disabled:opacity-50">
+            {busy ? "Creating link…" : "Share"}
+          </button>
+          <span className="text-xs text-gray-400">Creates a public link anyone can open, no sign-in needed.</span>
+        </div>
+      )}
+      {note && <p role="status" className="text-sm text-indigo-200">{note}</p>}
+    </div>
   );
 }

@@ -1,0 +1,72 @@
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { BiWheel } from "../lib/BiWheel";
+import { MatchHeader, RELATIONSHIPS } from "../lib/MatchHeader";
+import { SimpleMarkdown } from "../lib/SimpleMarkdown";
+
+export function meta() {
+  return [{ title: "Synastry comparison · Pythia" }];
+}
+
+type Shared = {
+  labelA: string; labelB: string;
+  photoA: string | null; photoB: string | null;
+  chartA: any; chartB: any;
+  pros: string[]; cons: string[];
+  relationship: string; summary: string; createdAt: string;
+};
+
+// Public page for a shared comparison. No sign-in.
+export default function SharedComparison() {
+  const { token } = useParams();
+  const [data, setData] = useState<Shared | null>(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetch(`${import.meta.env.VITE_API_URI}/shared/${encodeURIComponent(token || "")}`)
+      .then(async (res) => {
+        const json = await res.json().catch(() => null);
+        if (!res.ok) throw new Error(json?.error || "This comparison couldn't be loaded.");
+        setData(json);
+        document.title = `${json.labelA} ✦ ${json.labelB} · Pythia`;
+      })
+      .catch((e) => setError(e instanceof Error ? e.message : "This comparison couldn't be loaded."));
+  }, [token]);
+
+  return (
+    <main className="min-h-screen bg-gray-900 p-4 font-sans text-white sm:p-8">
+      <div className="mx-auto max-w-4xl space-y-6">
+        <nav className="flex items-center justify-between">
+          <Link to="/home" className="font-serif text-2xl font-bold tracking-wider">Pythia</Link>
+          <Link to="/home" className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold hover:bg-indigo-700">Compare your own charts</Link>
+        </nav>
+
+        {error && <p role="alert" className="rounded-xl bg-gray-800 p-6 text-center text-gray-200">{error}</p>}
+        {!data && !error && <p role="status" className="p-6 text-center text-gray-400">Loading…</p>}
+
+        {data && (
+          <>
+            <MatchHeader
+              left={{ label: data.labelA, photo: data.photoA }}
+              right={{ label: data.labelB, photo: data.photoB }}
+              pros={data.pros || []} cons={data.cons || []} state="done"
+            />
+            {data.chartA?.positions && data.chartB?.positions && (
+              <section aria-label="Synastry chart" className="rounded-xl bg-gray-800 p-4 shadow-2xl shadow-indigo-900/50 sm:p-6">
+                <BiWheel chartA={data.chartA} chartB={data.chartB} labelA={data.labelA} labelB={data.labelB} />
+              </section>
+            )}
+            <article className="space-y-3 rounded-xl bg-gray-800 p-6 shadow-2xl shadow-indigo-900/50 sm:p-8">
+              <h1 className="font-serif text-3xl font-bold">{data.labelA} ✦ {data.labelB}</h1>
+              <p className="text-sm text-indigo-300">
+                {RELATIONSHIPS[data.relationship] || data.relationship} · {new Date(data.createdAt).toLocaleDateString()}
+              </p>
+              <SimpleMarkdown text={data.summary} />
+              <p className="pt-2 text-xs text-gray-500">An AI-written astrology reading for entertainment. Made with Pythia.</p>
+            </article>
+          </>
+        )}
+      </div>
+    </main>
+  );
+}
