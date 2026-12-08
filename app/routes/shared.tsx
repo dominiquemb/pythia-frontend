@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { BiWheel } from "../lib/BiWheel";
+import { useAspectLinks } from "../lib/AspectLinks";
+import type { AspectReference, SynastryChart } from "../lib/synastryAspects";
 import { MatchHeader, RELATIONSHIPS } from "../lib/MatchHeader";
 import { SimpleMarkdown } from "../lib/SimpleMarkdown";
 
@@ -11,7 +12,8 @@ export function meta() {
 type Shared = {
   labelA: string; labelB: string;
   photoA: string | null; photoB: string | null;
-  chartA: any; chartB: any;
+  chartA: SynastryChart | null; chartB: SynastryChart | null;
+  aspects?: AspectReference[];
   pros: string[]; cons: string[];
   relationship: string; summary: string; createdAt: string;
 };
@@ -33,6 +35,12 @@ export default function SharedComparison() {
       .catch((e) => setError(e instanceof Error ? e.message : "This comparison couldn't be loaded."));
   }, [token]);
 
+  const aspectLinks = useAspectLinks({
+    chartA: data?.chartA, chartB: data?.chartB,
+    labelA: data?.labelA || "", labelB: data?.labelB || "",
+    references: data?.aspects, context: token || "",
+  });
+
   return (
     <main className="min-h-screen bg-gray-900 p-4 font-sans text-white sm:p-8">
       <div className="mx-auto max-w-4xl space-y-6">
@@ -49,21 +57,17 @@ export default function SharedComparison() {
             <MatchHeader
               left={{ label: data.labelA, photo: data.photoA }}
               right={{ label: data.labelB, photo: data.photoB }}
-              pros={data.pros || []} cons={data.cons || []} state="done"
+              pros={data.pros || []} cons={data.cons || []} state="done" renderText={aspectLinks.renderText}
             />
-            {data.chartA?.positions && data.chartB?.positions && (
-              <section aria-label="Synastry chart" className="rounded-xl bg-gray-800 p-4 shadow-2xl shadow-indigo-900/50 sm:p-6">
-                <BiWheel chartA={data.chartA} chartB={data.chartB} labelA={data.labelA} labelB={data.labelB} />
-              </section>
-            )}
             <article className="space-y-3 rounded-xl bg-gray-800 p-6 shadow-2xl shadow-indigo-900/50 sm:p-8">
               <h1 className="font-serif text-3xl font-bold">{data.labelA} ✦ {data.labelB}</h1>
               <p className="text-sm text-indigo-300">
                 {RELATIONSHIPS[data.relationship] || data.relationship} · {new Date(data.createdAt).toLocaleDateString()}
               </p>
-              <SimpleMarkdown text={data.summary} />
+              <SimpleMarkdown text={data.summary} renderText={aspectLinks.renderText} />
               <p className="pt-2 text-xs text-gray-500">An AI-written astrology reading for entertainment. Made with Pythia.</p>
             </article>
+            {aspectLinks.wheel}
           </>
         )}
       </div>
