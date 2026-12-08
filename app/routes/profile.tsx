@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { SessionContext } from "../lib/SessionContext";
+import { Avatar } from "../lib/ChartExtras";
 import { apiFetch, LOOKING_FOR, signsLine, type Profile, type SavedEvent } from "../lib/api";
 
 export const handle = { requiresSession: true };
@@ -33,7 +34,7 @@ export default function ProfilePage() {
           apiFetch<SavedEvent[]>(`/events/${userId}`),
           apiFetch<Profile>("/profile"),
         ]);
-        setEvents(ev.map(({ event_id, label }) => ({ event_id: Number(event_id), label })));
+        setEvents(ev.map(({ event_id, label, photo_url }) => ({ event_id: Number(event_id), label, photo_url })));
         setDisplayName(profile.displayName || "");
         setBio(profile.bio || "");
         setLookingFor(profile.lookingFor || "");
@@ -98,6 +99,17 @@ export default function ProfilePage() {
                 Save your own birth chart on the <Link to="/" className="underline">main page</Link> first.
               </span>
             )}
+            {chartEventId && (() => {
+              const ev = events.find((e) => String(e.event_id) === chartEventId);
+              return ev ? (
+                <span className="flex items-center gap-3 pt-2">
+                  <Avatar url={ev.photo_url} label={displayName || ev.label} size={56} />
+                  <span className="text-sm text-gray-300">
+                    {ev.photo_url ? "Your profile photo." : "No photo yet."} Add or change it by clicking the circle next to this chart on the main page.
+                  </span>
+                </span>
+              ) : null;
+            })()}
             {signs && <span className="block text-sm text-indigo-200">{signsLine(signs)}</span>}
           </label>
 

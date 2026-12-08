@@ -26,7 +26,7 @@ export type Profile = {
   signs: Signs;
   chartEventId?: number | null;
 };
-export type SavedEvent = { event_id: number; label: string };
+export type SavedEvent = { event_id: number; label: string; photo_url?: string | null };
 export type Comparison = {
   id: number;
   labelA: string;

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { ChartPhotoAndMe } from "../lib/ChartExtras";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
 import { DateTime } from "luxon";
@@ -1141,6 +1142,7 @@ const EventList = ({
                 >
                   {event.label}
                 </label>
+                <ChartPhotoAndMe eventId={Number(event.event_id)} label={event.label} photoUrl={event.photo_url} />
               </div>
               <div className="flex items-center space-x-3">
                 <button
