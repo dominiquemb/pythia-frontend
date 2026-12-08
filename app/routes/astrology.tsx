@@ -179,6 +179,12 @@ const HamburgerMenu = ({ onLogout }) => {
       </button>
       {isOpen && (
         <div className="absolute right-0 mt-2 w-48 bg-gray-800 rounded-lg shadow-xl z-10 border border-gray-700">
+          <a href="/compare" className="block w-full text-left px-4 py-3 text-sm text-gray-100 hover:bg-gray-700">
+            Compare charts
+          </a>
+          <a href="/profile" className="block w-full text-left px-4 py-3 text-sm text-gray-100 hover:bg-gray-700">
+            Your profile
+          </a>
           <button
             onClick={() => {
               onLogout();

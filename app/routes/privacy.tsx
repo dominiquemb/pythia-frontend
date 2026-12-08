@@ -23,6 +23,8 @@ export default function Privacy() {
           <li>The questions you ask and Pythia’s answers, if you save the conversation.</li>
           <li>Files or images you choose to attach to a question.</li>
           <li>A daily count of questions, used to apply usage limits.</li>
+          <li>Your profile, if you create one: display name, bio, what you’re looking for, and which saved chart is you.</li>
+          <li>Chart comparisons you run, so you can see them again later.</li>
         </ul>
         <p>We don’t collect your device’s location, contacts or advertising identifier, and we don’t use analytics or advertising trackers.</p>
 
@@ -30,6 +32,14 @@ export default function Privacy() {
         <p>
           Only to run Pythia: to sign you in, calculate charts, answer your questions and show your history. We
           don’t sell your data, show ads or track you across other apps and websites.
+        </p>
+
+        <h2 className="text-xl font-semibold text-white">Public profiles</h2>
+        <p>
+          Profiles are private unless you choose to make yours public. A public profile shows other signed-in Pythia
+          members your display name, bio, what you’re looking for and your full birth chart, including your birth date,
+          time and place, and lets them compare their charts with yours. When someone does, both charts are sent to the
+          AI provider to write the comparison. You can make your profile private again at any time.
         </p>
 
         <h2 className="text-xl font-semibold text-white">Service providers</h2>
@@ -53,8 +63,8 @@ export default function Privacy() {
         <p>
           We keep your data until you delete it. You can delete individual charts and conversations in the app. To
           delete your whole account, open the iOS app and choose <strong>Account → Delete account</strong>, or email
-          us from your account’s address. This permanently removes your account, saved charts, chats and encryption
-          keys.
+          us from your account’s address. This permanently removes your account, profile, saved charts, comparisons, chats and
+          encryption keys.
         </p>
 
         <h2 className="text-xl font-semibold text-white">Children</h2>
