@@ -144,6 +144,10 @@ export function ChartPhotoAndMe({ eventId, label, photoUrl }: { eventId: number;
         className={`rounded-full px-2 py-0.5 text-xs font-semibold ${isMe ? "bg-indigo-500 text-white" : "border border-gray-500 text-gray-300 hover:border-indigo-400 hover:text-white"}`}>
         {isMe ? "★ Me" : "This is me"}
       </button>
+      <a href={`/compare?event=${eventId}`} title={`Compare ${label} with someone`}
+        className="rounded-full border border-indigo-400 px-2 py-0.5 text-xs font-semibold text-indigo-200 hover:bg-indigo-600 hover:text-white">
+        ✦ Compare
+      </a>
     </div>
   );
 }

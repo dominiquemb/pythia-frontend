@@ -81,19 +81,24 @@ export default function Compare() {
     return list;
   }, [me, events, people]);
 
-  // Sensible defaults: you vs. the person in ?with=, else you vs. your first saved chart.
+  // Sensible defaults: you vs. ?with=<user> or ?event=<saved chart>, else you vs. your first other chart.
   useEffect(() => {
     if (!options.length) return;
     const has = (v: string) => options.some((o) => o.value === v);
+    const meEvent = me?.chartEventId ? `event:${me.chartEventId}` : null;
     const withUser = params.get("with");
-    setA((cur) => cur || (has("me") ? "me" : options[0].value));
+    const eventParam = params.get("event");
+    let target = withUser ? `user:${withUser}` : eventParam ? `event:${eventParam}` : null;
+    if (target && (!has(target) || target === meEvent)) target = null;
+    const defaultA = has("me") ? "me" : options.find((o) => o.value !== target)?.value || "";
+    setA((cur) => cur || defaultA);
     setB((cur) => {
       if (cur) return cur;
-      if (withUser && has(`user:${withUser}`)) return `user:${withUser}`;
-      const first = options.find((o) => o.value !== (has("me") ? "me" : options[0].value));
-      return first?.value || "";
+      if (target) return target;
+      const skip = new Set([defaultA, defaultA === "me" ? meEvent : null]);
+      return options.find((o) => !skip.has(o.value))?.value || "";
     });
-  }, [options, params]);
+  }, [options, params, me]);
 
   async function compare() {
     if (!a || !b || a === b || busy) return;
