@@ -40,6 +40,7 @@ export default function Compare() {
   const [a, setA] = useState("");
   const [b, setB] = useState("");
   const [relationship, setRelationship] = useState("general");
+  const [useAI, setUseAI] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<Comparison | null>(null);
@@ -98,11 +99,11 @@ export default function Compare() {
 
   async function compare() {
     if (!a || !b || a === b || busy) return;
-    setBusy(true); setError(""); setResult(null);
+    setBusy(true); setError("");
     try {
       const res = await apiFetch<Comparison>("/synastry", {
         method: "POST",
-        body: { a: toSubject(a, userId), b: toSubject(b, userId), relationship },
+        body: { a: toSubject(a, userId), b: toSubject(b, userId), relationship, useAI },
       });
       setResult(res);
       setHistory((h) => [res, ...h]);
@@ -236,15 +237,25 @@ export default function Compare() {
             </button>
           </div>
           {a && a === b && <p className="text-sm text-amber-300">Choose two different charts.</p>}
-          <p className="text-xs text-gray-400">Pythia builds the reading from its interpretation library and the aspects between these charts.</p>
+          <div className="space-y-1">
+            <label className="flex min-h-11 w-fit items-center gap-3 text-sm text-gray-200">
+              <input type="checkbox" checked={useAI} disabled={busy} onChange={(event) => setUseAI(event.target.checked)}
+                aria-describedby="compare-ai-help" className="size-4 accent-indigo-500" />
+              Use AI
+            </label>
+            <p id="compare-ai-help" className="text-xs text-gray-400">
+              {useAI ? "Sends both charts to Google Gemini and uses one question from your daily AI allowance."
+                : "Pythia builds the reading from its interpretation library and the aspects between these charts."}
+            </p>
+          </div>
 
-          {busy && <p role="status" className="text-indigo-200">Comparing both charts…</p>}
+          {busy && <p role="status" className="text-indigo-200">{useAI ? "Gemini is writing the comparison…" : "Comparing both charts…"}</p>}
           {error && <p role="alert" className="rounded-lg bg-red-900/50 p-3 text-red-200">{error}</p>}
 
           {result && (
             <article className="space-y-3 rounded-lg border border-indigo-800 bg-gray-900 p-5">
               <h2 className="font-serif text-2xl font-bold">{result.labelA} ✦ {result.labelB}</h2>
-              <p className="text-sm text-indigo-300">{RELATIONSHIPS[result.relationship] || result.relationship}</p>
+              <p className="text-sm text-indigo-300">{RELATIONSHIPS[result.relationship] || result.relationship} · {result.readingSource === "library" ? "Library reading" : "AI reading"}</p>
               <ShareControls result={result} onChange={(shareToken) => {
                 setResult((r) => (r && r.id === result.id ? { ...r, shareToken } : r));
                 setHistory((h) => h.map((c) => (c.id === result.id ? { ...c, shareToken } : c)));
@@ -294,7 +305,7 @@ export default function Compare() {
                       {c.labelA} ✦ {c.labelB}
                     </button>
                     <span className="text-xs text-gray-400">
-                      {RELATIONSHIPS[c.relationship] || c.relationship} · {new Date(c.createdAt).toLocaleDateString()}
+                      {RELATIONSHIPS[c.relationship] || c.relationship} · {c.readingSource === "library" ? "Library reading" : "AI reading"} · {new Date(c.createdAt).toLocaleDateString()}
                       <button type="button" className="ml-3 text-red-300 underline" onClick={() => void remove(c.id)}>Delete</button>
                     </span>
                   </div>

@@ -38,6 +38,7 @@ export type Comparison = {
   pros?: string[];
   cons?: string[];
   aspects?: AspectReference[];
+  readingSource?: "library" | "ai";
   photoA?: string | null;
   photoB?: string | null;
   subjectA?: string;
