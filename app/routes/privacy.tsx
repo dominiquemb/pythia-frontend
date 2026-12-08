@@ -39,8 +39,7 @@ export default function Privacy() {
             <strong>Google Cloud Vertex AI (Gemini)</strong>: receives your question, the chart details you include
             and any attachments to generate an answer. Google doesn’t use this data to train its models.
           </li>
-          <li><strong>Pythia’s server</strong> (hosted by us): stores your saved charts and chat history.</li>
-          <li><strong>Netlify</strong>: hosts the website.</li>
+          <li><strong>Pythia’s server</strong> (run by us): hosts the website and stores your saved charts and chat history.</li>
         </ul>
         <p>The iOS app asks for your consent before your first question is sent to the AI provider.</p>
 
