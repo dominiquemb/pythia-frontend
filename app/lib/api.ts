@@ -40,6 +40,7 @@ export type Comparison = {
   photoB?: string | null;
   subjectA?: string;
   subjectB?: string;
+  shareToken?: string | null;
 };
 
 export const LOOKING_FOR: Record<string, string> = {
