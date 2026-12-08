@@ -2,6 +2,7 @@ import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { SessionContext } from "../lib/SessionContext";
 import { SimpleMarkdown } from "../lib/SimpleMarkdown";
+import { Avatar } from "../lib/ChartExtras";
 import {
   apiFetch, LOOKING_FOR, signsLine,
   type Comparison, type Profile, type SavedEvent,
@@ -207,7 +208,9 @@ export default function Compare() {
             <h2 className="text-xl font-semibold">Pythia members</h2>
             <ul className="grid gap-3 sm:grid-cols-2">
               {people.slice(0, 12).map((p) => (
-                <li key={p.userId} className="rounded-lg bg-gray-900 p-4">
+                <li key={p.userId} className="flex gap-3 rounded-lg bg-gray-900 p-4">
+                  <Avatar url={p.photoUrl} label={p.displayName} size={56} />
+                  <div>
                   <div className="font-semibold">{p.displayName}</div>
                   <div className="text-sm text-indigo-200">{signsLine(p.signs)}</div>
                   {p.lookingFor && <div className="text-xs text-gray-400">{LOOKING_FOR[p.lookingFor] || p.lookingFor}</div>}
@@ -215,6 +218,7 @@ export default function Compare() {
                     onClick={() => { setB(`user:${p.userId}`); if (!a || a === `user:${p.userId}`) setA(me?.chartEventId ? "me" : ""); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
                     Compare with {p.displayName}
                   </button>
+                  </div>
                 </li>
               ))}
             </ul>
