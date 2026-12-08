@@ -1,3 +1,16 @@
+# Pythia frontend
+
+Live at https://pythia-astrology.com, served by Apache on the dominique.cc server
+(`/var/www/pythia-astrology`, vhost `/etc/apache2/sites-available/pythia-astrology.conf`, Let's Encrypt via certbot).
+
+Deploy (builds, then rsyncs `build/client/` to the server):
+
+```bash
+npm run deploy
+```
+
+---
+
 # Welcome to React Router!
 
 A modern, production-ready template for building full-stack React applications using React Router.
