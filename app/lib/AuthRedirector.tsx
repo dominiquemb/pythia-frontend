@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useMatches, useNavigate } from "react-router-dom";
 import { recoveryPath } from "./passwordRecovery";
 import { SessionContext } from "./SessionContext";
 import { initialRecoveryLink } from "./supabaseClient";
@@ -9,6 +9,9 @@ export function AuthRedirector() {
   const navigate = useNavigate();
   const { pathname, search, hash } = useLocation();
   const routedInitialLink = useRef(false);
+  const requiresSession = useMatches().some(
+    ({ handle }) => (handle as { requiresSession?: boolean } | undefined)?.requiresSession,
+  );
 
   useEffect(() => {
     const initialLink = initialRecoveryLink && !routedInitialLink.current;
@@ -18,10 +21,13 @@ export function AuthRedirector() {
       if (pathname !== recoveryPath || search || hash) navigate(recoveryPath, { replace: true });
       return;
     }
-    if (!loading && session && (pathname === "/login" || pathname === "/home")) {
+    if (loading) return;
+    if (!session && requiresSession) {
+      navigate("/home", { replace: true });
+    } else if (session && (pathname === "/login" || pathname === "/home")) {
       navigate("/", { replace: true });
     }
-  }, [session, loading, recovery, navigate, pathname, search, hash]);
+  }, [session, loading, recovery, navigate, pathname, search, hash, requiresSession]);
 
   return null;
 }
