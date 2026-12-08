@@ -14,6 +14,7 @@ type Shared = {
   photoA: string | null; photoB: string | null;
   chartA: SynastryChart | null; chartB: SynastryChart | null;
   aspects?: AspectReference[];
+  readingSource?: "library";
   pros: string[]; cons: string[];
   relationship: string; summary: string; createdAt: string;
 };
@@ -65,7 +66,7 @@ export default function SharedComparison() {
                 {RELATIONSHIPS[data.relationship] || data.relationship} · {new Date(data.createdAt).toLocaleDateString()}
               </p>
               <SimpleMarkdown text={data.summary} renderText={aspectLinks.renderText} />
-              <p className="pt-2 text-xs text-gray-500">An AI-written astrology reading for entertainment. Made with Pythia.</p>
+              <p className="pt-2 text-xs text-gray-500">{data.readingSource === "library" ? "An astrology reading from Pythia’s interpretation library, for entertainment." : "An AI-written astrology reading for entertainment. Made with Pythia."}</p>
             </article>
             {aspectLinks.wheel}
           </>

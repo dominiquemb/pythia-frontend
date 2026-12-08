@@ -236,12 +236,9 @@ export default function Compare() {
             </button>
           </div>
           {a && a === b && <p className="text-sm text-amber-300">Choose two different charts.</p>}
-          <p className="text-xs text-gray-400">
-            Each comparison counts as one question toward your daily limit. The two charts are sent to Google Gemini
-            to write the summary.
-          </p>
+          <p className="text-xs text-gray-400">Pythia builds the reading from its interpretation library and the aspects between these charts.</p>
 
-          {busy && <p role="status" className="text-indigo-200">Reading both charts… this usually takes 10–30 seconds.</p>}
+          {busy && <p role="status" className="text-indigo-200">Comparing both charts…</p>}
           {error && <p role="alert" className="rounded-lg bg-red-900/50 p-3 text-red-200">{error}</p>}
 
           {result && (
