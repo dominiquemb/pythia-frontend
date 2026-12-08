@@ -15,8 +15,8 @@ Backend: `https://dominique.cc/astrology/api` · Auth/data: Supabase `dldezknths
 | 2 | **Privacy policy** | **Done and pushed** (pythia-frontend main, deea545): `https://pythia-astrology.com/privacy`. Support contact: d@dominique.cc. |
 | 3 | **Support URL** | `https://pythia-astrology.com/support` |
 | 4 | **Demo account for App Review** | **Done.** `pythia.review@dominique.cc` (already confirmed) with a saved chart, "Sample: Alex (Paris)". The password is in `REVIEW_ACCOUNT.local.md` (gitignored). The daily limit is 60. |
-| 5 | **Password reset** | **Done.** The app sends reset emails to `https://pythia-astrology.com/reset-password`. DNS and HTTPS for `pythia-astrology.com` and `www` are live on Netlify. **Supabase:** add the redirect URLs (§1b). |
-| 6 | **Supabase redirect URL for the app** | Yours: add `pythia://auth/callback` (§1b). |
+| 5 | **Password reset** | **Done.** The app sends reset emails to `https://pythia-astrology.com/reset-password`. The site is hosted on the dominique.cc server (Apache + Let's Encrypt). Supabase Site URL and redirect URLs are set and checked. |
+| 6 | **Supabase redirect URL for the app** | **Done.** `pythia://auth/callback` is in the Supabase redirect URLs. |
 | 7 | **Chart delete was broken on the server** (the handler used an undefined `userId`, so every delete threw) | **Fixed and deployed** (same server commit). |
 | 8 | **AI data consent** (5.1.2(i)) | **Done.** Before the first question, a one-time prompt explains that questions, chart details and attachments go to Google Gemini; Agree / Not now / Privacy policy. The Account menu also links to the privacy policy. |
 
