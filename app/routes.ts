@@ -10,5 +10,7 @@ export default [
   route("", "./protectedRoute/protectedRoute.tsx", [
     index("./routes/astrology.tsx"),
     route("chart-viewer", "./routes/chart-viewer.tsx"),
+    route("compare", "./routes/compare.tsx"),
+    route("profile", "./routes/profile.tsx"),
   ]),
 ] satisfies RouteConfig;
