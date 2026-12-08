@@ -6,15 +6,12 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
-  redirect,
-  type LoaderFunctionArgs,
 } from "react-router";
 import { SessionProvider } from "./lib/SessionContext";
 import { EncryptionProvider } from "./lib/EncryptionContext";
 import type { Route } from "./+types/root";
 import "./app.css";
-import { createClient } from "@supabase/supabase-js";
-import { AuthRedirector } from "./lib/AuthRedirector"; // ✅ 1. Import the new component
+import { AuthRedirector } from "./lib/AuthRedirector";
 
 // --------------------
 // Links
@@ -60,7 +57,7 @@ export default function App() {
   return (
     <SessionProvider>
       <EncryptionProvider>
-        <AuthRedirector /> {/* ✅ 2. Add the redirector component here */}
+        <AuthRedirector />
         <Outlet />
       </EncryptionProvider>
     </SessionProvider>

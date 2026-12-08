@@ -1,66 +1,35 @@
-// app/routes/login.tsx
-import { supabase } from "../lib/supabaseClient";
-import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-// ❌ REMOVE the static import from here
-// import { Auth } from "@supabase/auth-ui-react";
+import { Link } from "react-router-dom";
 import { ThemeSupa } from "@supabase/auth-ui-shared";
+import { supabase } from "../lib/supabaseClient";
 
 export default function Login() {
-  const navigate = useNavigate();
+  const [Auth, setAuth] = useState<typeof import("@supabase/auth-ui-react").Auth | null>(null);
+  const [signUp, setSignUp] = useState(false);
 
-  // ✅ STEP 1: Create state to hold the dynamically imported component
-  // We initialize it to null. We use 'any' for simplicity here.
-  const [AuthComponent, setAuthComponent] = useState<any>(null);
-
-  // Check for password recovery in URL hash
   useEffect(() => {
-    const hash = window.location.hash;
+    import("@supabase/auth-ui-react").then(({ Auth }) => setAuth(() => Auth));
+  }, []);
 
-    if (hash && hash.includes('type=recovery')) {
-      navigate('/reset-password', { replace: true });
-    }
-  }, [navigate]);
+  if (!Auth) return null;
 
-  // ✅ STEP 2: Use useEffect to dynamically import the Auth component on the client
-  useEffect(() => {
-    // The import() function returns a Promise
-    import("@supabase/auth-ui-react")
-      .then(({ Auth }) => setAuthComponent(() => Auth)) // We store the actual Auth component in state
-      .catch((error) => console.error("Failed to load Auth component", error));
-  }, []); // The empty dependency array ensures this runs only once on mount
-
-  // --- Redirect Effect (this part is fine) ---
-  useEffect(() => {
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" && session) {
-        navigate("/", { replace: true });
-      }
-    });
-
-    return () => {
-      subscription.unsubscribe();
-    };
-  }, [navigate]);
-
-  // --- Render Component ---
-
-  // ✅ STEP 3: Render a loading state or null until the component is loaded
-  if (!AuthComponent) {
-    return null; // Or a loading spinner
-  }
-
-  // Once AuthComponent is loaded, render it
   return (
-    <div className="flex justify-center items-center h-screen bg-gray-100">
-      <div className="w-96 p-8 bg-white rounded-lg shadow-md">
-        <AuthComponent
+    <div className="flex min-h-screen items-center justify-center bg-gray-100 p-4">
+      <div className="w-full max-w-sm rounded-lg bg-white p-8 shadow-md">
+        <Auth
+          key={String(signUp)}
           supabaseClient={supabase}
           appearance={{ theme: ThemeSupa }}
           providers={["github"]}
+          view={signUp ? "sign_up" : "sign_in"}
+          showLinks={false}
         />
+        <div className="mt-4 flex flex-wrap gap-3 text-sm text-indigo-700">
+          {!signUp && <Link className="underline" to="/forgot-password">Forgot your password?</Link>}
+          <button type="button" className="underline" onClick={() => setSignUp(!signUp)}>
+            {signUp ? "Sign in" : "Create an account"}
+          </button>
+        </div>
       </div>
     </div>
   );
