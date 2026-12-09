@@ -5,14 +5,16 @@ import { StatusBar } from 'expo-status-bar';
 import type { Session } from '@supabase/supabase-js';
 import { asChart, auth, callbackUrl, describe, privacyUrl, request, type Chart, type SavedChart } from './api';
 import { AuthScreen } from './Auth';
-import { Chat } from './Chat';
+import { Chat, type AskAbout } from './Chat';
+import { Meet } from './Meet';
 import { SavedCharts, Sky } from './Charts';
-import { Compare } from './Compare';
+import { Compare, type Comparison } from './Compare';
 import { comparisonSampleChart, sample } from './demo';
 import { Button, color, ErrorNotice, shared } from './theme';
 
 const tabs = [
   { id: 'chat', name: 'Ask', icon: '✦' },
+  { id: 'meet', name: 'Meet', icon: '☺' },
   { id: 'charts', name: 'Charts', icon: '◉' },
   { id: 'compare', name: 'Compare', icon: '∿' },
   { id: 'sky', name: 'Sky', icon: '☾' },
@@ -104,6 +106,9 @@ export default function App() {
 function Workspace({ session, demo, onExit }: { session: Session | null; demo: boolean; onExit: () => void }) {
   const [tab, setTab] = useState<(typeof tabs)[number]['id']>('chat');
   const [visitedCompare, setVisitedCompare] = useState(false);
+  const [visitedMeet, setVisitedMeet] = useState(false);
+  const [unread, setUnread] = useState(0);
+  const [ask, setAsk] = useState<AskAbout | null>(null);
   const [charts, setCharts] = useState<SavedChart[]>(demo ? [sample] : []);
   const [loading, setLoading] = useState(!demo);
   const [loadError, setLoadError] = useState('');
@@ -125,6 +130,33 @@ function Workspace({ session, demo, onExit }: { session: Session | null; demo: b
   }, [userId]);
 
   useEffect(() => { void loadCharts(); }, [loadCharts]);
+
+  const loadUnread = useCallback(async () => {
+    if (demo || !userId) return;
+    try { setUnread((await request<{ unread: number }>('/meet/unread')).unread); } catch { /* badge only */ }
+  }, [demo, userId]);
+  useEffect(() => {
+    void loadUnread();
+    const timer = setInterval(() => void loadUnread(), 30000);
+    return () => clearInterval(timer);
+  }, [loadUnread]);
+
+  // "Ask AI" on a comparison: open a new chat with the charts selected and the reading as context.
+  async function askAboutComparison(comparison: Comparison) {
+    const ids: number[] = [];
+    for (const key of [comparison.subjectA, comparison.subjectB]) {
+      if (!key) continue;
+      let id: number | null = null;
+      if (key.startsWith('event:')) id = Number(key.slice(6));
+      else if (key === 'user:' + userId) {
+        try { id = Number((await request<{ chartEventId?: number | null }>('/profile')).chartEventId) || null; } catch { id = null; }
+      }
+      if (id !== null && Number.isInteger(id) && charts.some(chart => chart.event_id === id) && !ids.includes(id)) ids.push(id);
+    }
+    const context = comparison.summary.replace(/\s*\[\[aspect:\d+\]\]/g, '').slice(0, 8000);
+    setAsk({ nonce: Date.now(), labelA: comparison.labelA, labelB: comparison.labelB, eventIds: ids, context });
+    setTab('chat');
+  }
 
   async function signOut() {
     if (demo) { onExit(); return; }
@@ -177,7 +209,7 @@ function Workspace({ session, demo, onExit }: { session: Session | null; demo: b
         scrollToReply.current = false;
         chatRef.current?.scrollToEnd({ animated: true });
       }}>
-      <Chat demo={demo} userId={userId} charts={charts} onDate={date => { setSkyDate(date); setTab('sky'); }}
+      <Chat demo={demo} userId={userId} charts={charts} ask={ask} onDate={date => { setSkyDate(date); setTab('sky'); }}
         onReply={() => { scrollToReply.current = true; }} />
     </ScrollView>
     <ScrollView style={[styles.flex, tab !== 'charts' && styles.hidden]}
@@ -190,13 +222,16 @@ function Workspace({ session, demo, onExit }: { session: Session | null; demo: b
     </ScrollView>
     {visitedCompare && <View style={[styles.flex, tab !== 'compare' && styles.hidden]}>
       <Compare charts={demo ? [sample, comparisonSampleChart] : charts} demo={demo} loading={loading} loadError={loadError}
-        onOpenCharts={() => setTab('charts')} />
+        onOpenCharts={() => setTab('charts')} onAskAI={comparison => void askAboutComparison(comparison)} />
+    </View>}
+    {visitedMeet && <View style={[styles.flex, tab !== 'meet' && styles.hidden]}>
+      <Meet charts={charts} demo={demo} onChanged={() => void loadUnread()} />
     </View>}
     <View accessibilityRole="tablist" style={styles.nav}>
       {tabs.map(item => <Pressable key={item.id} accessibilityRole="tab" accessibilityLabel={item.name} accessibilityState={{ selected: tab === item.id }}
-        onPress={() => { if (item.id === 'compare') setVisitedCompare(true); setTab(item.id); }} style={({ pressed }) => [styles.tab, tab === item.id && styles.selected, pressed && { opacity: 0.72 }]}>
+        onPress={() => { if (item.id === 'compare') setVisitedCompare(true); if (item.id === 'meet') setVisitedMeet(true); setTab(item.id); }} style={({ pressed }) => [styles.tab, tab === item.id && styles.selected, pressed && { opacity: 0.72 }]}>
         <Text style={[styles.tabIcon, tab === item.id && styles.tabActive]}>{item.icon}</Text>
-        <Text style={[styles.tabLabel, tab === item.id && styles.tabActive]}>{item.name}</Text>
+        <Text style={[styles.tabLabel, tab === item.id && styles.tabActive]}>{item.name}{item.id === 'meet' && unread > 0 ? ' (' + unread + ')' : ''}</Text>
       </Pressable>)}
     </View>
   </KeyboardAvoidingView>;

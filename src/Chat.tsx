@@ -44,9 +44,12 @@ function readMessage(message: Message, key: Uint8Array | null): Message {
   } catch { return message; }
 }
 
-export function Chat({ userId, charts, demo, onDate, onReply }: {
-  userId: string; charts: SavedChart[]; demo: boolean; onDate: (date: string) => void; onReply: () => void;
+export type AskAbout = { nonce: number; labelA: string; labelB: string; eventIds: number[]; context: string };
+
+export function Chat({ userId, charts, demo, onDate, onReply, ask }: {
+  userId: string; charts: SavedChart[]; demo: boolean; onDate: (date: string) => void; onReply: () => void; ask?: AskAbout | null;
 }) {
+  const [askBanner, setAskBanner] = useState<AskAbout | null>(null);
   const [sessions, setSessions] = useState<Conversation[]>([]);
   const [conversation, setConversation] = useState<number | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -127,6 +130,14 @@ export function Chat({ userId, charts, demo, onDate, onReply }: {
     })();
     return () => { active = false; };
   }, [conversation, demo, userId, historyVersion]);
+
+  useEffect(() => {
+    if (!ask) return;
+    setAskBanner(ask);
+    setPage(null); setSingle(false); setAnswer(''); setError(''); setQuestion('');
+    setMessages([]); setOffset(0); setConversation(null); setHistoryReady(true);
+    setSelected(ask.eventIds);
+  }, [ask?.nonce]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function startChat(id: number | null) {
     if (busy || unsaved) return;
@@ -247,7 +258,10 @@ export function Chat({ userId, charts, demo, onDate, onReply }: {
     const history = single ? [] : messages.slice(-12).map(message => readMessage(message, key))
       .filter(message => message.userMessage || message.assistantResponse)
       .map(({ userMessage, assistantResponse }) => ({ userMessage, assistantResponse }));
-    const context = history.map(message => 'User: ' + message.userMessage + '\nPythia: ' + message.assistantResponse);
+    // Only the model sees the comparison reading; the saved message stays just the user's question.
+    const comparison = askBanner && !single && !conversation && history.length === 0
+      ? ['Comparison reading the user is asking about (' + askBanner.labelA + ' and ' + askBanner.labelB + '):\n' + askBanner.context] : [];
+    const context = [...comparison, ...history.map(message => 'User: ' + message.userMessage + '\nPythia: ' + message.assistantResponse)];
     const query = {
       userId, userMessage: text, userQuestion: text, chartData: JSON.stringify(currentCharts),
       finalUserMessage: [...context, 'User: ' + text].join('\n----\n'), chatHistoryContext: history,
@@ -396,6 +410,10 @@ export function Chat({ userId, charts, demo, onDate, onReply }: {
       {!!answer && single && <View style={shared.panel}><Text style={shared.label}>PYTHIA</Text><Response text={answer} onDate={onDate} /></View>}
       {!!pendingQuestion && <View style={shared.panel}>
         <Text style={shared.body}>{pendingQuestion}</Text><Text accessibilityLiveRegion="polite" style={shared.muted}>Pythia is preparing a reply…</Text>
+      </View>}
+      {!!askBanner && !conversation && <View style={[shared.panel, { backgroundColor: color.raised }]}>
+        <Text style={shared.body}>New chat about your comparison: {askBanner.labelA} ✦ {askBanner.labelB}.{askBanner.eventIds.length ? ' Their charts are selected.' : ''} Type your question and Pythia will answer with the reading in mind.</Text>
+        <Button label="Dismiss" kind="ghost" onPress={() => setAskBanner(null)} />
       </View>}
       <View style={[shared.panel, { backgroundColor: color.raised }]}>
         {!demo && <View style={shared.row}>

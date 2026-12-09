@@ -34,8 +34,9 @@ function subject(key: string) {
   return { type, id };
 }
 
-export function Compare({ charts, demo, loading, loadError, onOpenCharts }: {
+export function Compare({ charts, demo, loading, loadError, onOpenCharts, onAskAI }: {
   charts: SavedChart[]; demo: boolean; loading: boolean; loadError: string; onOpenCharts: () => void;
+  onAskAI: (comparison: Comparison) => void;
 }) {
   const [a, setA] = useState('');
   const [b, setB] = useState('');
@@ -165,7 +166,7 @@ export function Compare({ charts, demo, loading, loadError, onOpenCharts }: {
         scroll.current?.scrollTo({ y, animated: !reduceMotion });
       }
     }}>
-      <Reading comparison={reading} charts={charts} demo={demo} onShareToken={token => updateShareToken(reading.id, token)}
+      <Reading comparison={reading} charts={charts} demo={demo} onAskAI={onAskAI} onShareToken={token => updateShareToken(reading.id, token)}
         onChartPress={offset => scroll.current?.scrollTo({ y: (readingOffset.current ?? 0) + offset, animated: !reduceMotion })} />
     </View>}
 
@@ -227,8 +228,8 @@ function Chooser({ title, options, selected, close, choose }: {
   </Modal>;
 }
 
-function Reading({ comparison, charts, demo, onShareToken, onChartPress }: {
-  comparison: Comparison; charts: SavedChart[]; demo: boolean;
+function Reading({ comparison, charts, demo, onAskAI, onShareToken, onChartPress }: {
+  comparison: Comparison; charts: SavedChart[]; demo: boolean; onAskAI: (comparison: Comparison) => void;
   onShareToken: (token: string | null) => void; onChartPress: (offset: number) => void;
 }) {
   const { labelA, labelB, subjectA, subjectB } = comparison;
@@ -300,6 +301,9 @@ function Reading({ comparison, charts, demo, onShareToken, onChartPress }: {
         <Text accessibilityRole="header" style={shared.heading}>Challenges</Text>
         {comparison.cons.map((value, i) => point(value, i, 'body', '•  '))}
       </View>}
+      {(comparison.readingSource === 'library' || demo) && <View accessibilityRole="summary" style={styles.note}>
+        <Text style={shared.detail}>No AI was used to create this comparison chart or its descriptions. They are built from Pythia’s interpretation library and the calculated aspects between the two charts.</Text>
+      </View>}
       <Text accessibilityRole="header" style={shared.heading}>Full reading</Text>
       {comparison.summary.split('\n').map((raw, i) => {
         const line = raw.trim();
@@ -308,6 +312,10 @@ function Reading({ comparison, charts, demo, onShareToken, onChartPress }: {
         if (/^[-*•]\s/.test(line)) return point(line.replace(/^[-*•]\s+/, ''), i, 'body', '•  ');
         return point(line, i);
       })}
+      {!demo && <View style={styles.note}>
+        <Text style={shared.body}>Have questions about this comparison? Ask the AI.</Text>
+        <Button label="Ask AI in a new chat" onPress={() => onAskAI(comparison)} />
+      </View>}
       {!demo && <ShareComparison comparison={comparison} onChange={onShareToken} />}
     </View>
     <View style={shared.panel} onLayout={event => { chartOffset.current = event.nativeEvent.layout.y; }}>
@@ -389,6 +397,7 @@ function ShareComparison({ comparison, onChange }: { comparison: Comparison; onC
 }
 
 const styles = StyleSheet.create({
+  note: { padding: 12, gap: 10, borderRadius: 13, backgroundColor: color.raised, borderWidth: 1, borderColor: color.line },
   content: { alignSelf: 'center', maxWidth: 720, width: '100%', paddingHorizontal: 20, paddingTop: 19, paddingBottom: 22, gap: 14 },
   choice: { ...shared.spread, padding: 12, marginBottom: 2, minHeight: 55, borderRadius: 12, borderWidth: 1, borderColor: color.line, backgroundColor: color.bg },
   modal: { flex: 1, backgroundColor: color.bg, padding: 20, gap: 12 },
