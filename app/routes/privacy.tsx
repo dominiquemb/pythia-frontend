@@ -42,6 +42,15 @@ export default function Privacy() {
           AI provider to write the comparison. You can make your profile private again at any time.
         </p>
 
+        <h2 className="text-xl font-semibold text-white">Meet people and messages</h2>
+        <p>
+          Members with a public profile appear in Meet people, where other signed-in members can find them and send
+          direct messages. Messages are stored on our server so both people can read them, and are not end-to-end
+          encrypted. You can block anyone, or report a person or message from the conversation; reports are reviewed by
+          us and may lead to removal. Blocking hides you from each other and stops messages. Deleting your account
+          deletes your messages, blocks and reports you made.
+        </p>
+
         <h2 className="text-xl font-semibold text-white">Service providers</h2>
         <ul className="list-disc space-y-1 pl-6">
           <li><strong>Supabase</strong>: account sign-in and authentication.</li>

@@ -61,3 +61,18 @@ export function signsLine(signs?: Signs | null) {
     signs.rising && `↑ ${signs.rising}`,
   ].filter(Boolean).join("  ·  ");
 }
+
+export type MeetPerson = {
+  userId: string;
+  displayName: string;
+  bio?: string | null;
+  lookingFor?: string | null;
+  photoUrl?: string | null;
+  signs: Signs;
+};
+export type MeetConversation = {
+  person: MeetPerson;
+  lastMessage: { id: number; body: string; fromMe: boolean; createdAt: string };
+  unread: number;
+};
+export type MeetMessage = { id: number; fromMe: boolean; body: string; createdAt: string };
