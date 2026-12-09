@@ -2,7 +2,20 @@ type Position = { longitude: number; speed?: number };
 export type SynastryChart = {
   positions?: Record<string, Position>;
   houses?: { cusps?: number[]; ascendant?: number } | null;
+  meta?: { inputs?: { time?: string } };
 };
+
+// Houses need a real birth time. Charts saved at 12:00 (the unknown-time default) get none.
+// Shared snapshots carry no birth time; the server already removed their houses when unknown.
+export function knownHouses(chart: SynastryChart) {
+  const time = chart.meta?.inputs?.time?.trim();
+  if (time !== undefined && (!time || /^12:00(:00)?$/.test(time))) return null;
+  const cusps = chart.houses?.cusps;
+  if (!Array.isArray(cusps) || cusps.length < 12 || !cusps.slice(0, 12).every(Number.isFinite)) return null;
+  const twelve = cusps.slice(0, 12);
+  const ascendant = Number.isFinite(chart.houses?.ascendant) ? chart.houses!.ascendant! : twelve[0];
+  return { cusps: twelve, ascendant };
+}
 
 const PLANETS = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto", "North Node", "Chiron"];
 const POINTS = [...PLANETS, "Ascendant"];
@@ -18,7 +31,7 @@ export type WheelAspect = AspectReference & { lonA: number; lonB: number; color:
 
 export function chartPoints(chart: SynastryChart) {
   return POINTS.flatMap((name) => {
-    const position = name === "Ascendant" ? { longitude: chart.houses?.ascendant } : chart.positions?.[name];
+    const position = name === "Ascendant" ? { longitude: knownHouses(chart)?.ascendant } : chart.positions?.[name];
     const lon = position?.longitude;
     if (typeof lon !== "number" || !Number.isFinite(lon)) return [];
     return [{ name, lon: ((lon % 360) + 360) % 360, retro: (chart.positions?.[name]?.speed ?? 0) < 0 }];
