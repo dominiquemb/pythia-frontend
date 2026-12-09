@@ -154,6 +154,12 @@ const TabNav = ({ activeTab, onChange }: { activeTab: 'chat' | 'chart', onChange
     >
       Astrology Chat
     </button>
+    <a
+      href="/meet"
+      className="px-6 py-2 rounded-lg transition font-medium bg-gray-700 text-gray-300 hover:bg-gray-600"
+    >
+      Meet People
+    </a>
     <button
       onClick={() => onChange('chart')}
       className={`px-6 py-2 rounded-lg transition font-medium ${
@@ -164,12 +170,6 @@ const TabNav = ({ activeTab, onChange }: { activeTab: 'chat' | 'chart', onChange
     >
       Slidable Ephemeris History Charts
     </button>
-    <a
-      href="/meet"
-      className="px-6 py-2 rounded-lg transition font-medium bg-gray-700 text-gray-300 hover:bg-gray-600"
-    >
-      Meet People
-    </a>
   </div>
 );
 
@@ -2033,6 +2033,9 @@ export default function App() {
 
   // Tab state
   const [activeTab, setActiveTab] = useState<'chat' | 'chart'>('chat');
+  // Set when the user arrives from a comparison with "Have questions? Ask AI".
+  const [askAbout, setAskAbout] = useState<{ labelA: string; labelB: string; context: string; eventIds: number[] } | null>(null);
+  const askConsumed = useRef(false);
 
   // Chat mode state
   const [singleResponseMode, setSingleResponseMode] = useState<boolean>(false);
@@ -2059,6 +2062,21 @@ export default function App() {
         setUserId(user.id);
         await fetchEvents(user.id);
         await fetchConversations(user.id);
+        try {
+          const raw = sessionStorage.getItem("pythia-ask-ai");
+          if (raw && !askConsumed.current) {
+            askConsumed.current = true;
+            sessionStorage.removeItem("pythia-ask-ai");
+            const ask = JSON.parse(raw);
+            if (ask && Array.isArray(ask.eventIds)) {
+              setAskAbout(ask);
+              setActiveTab("chat");
+              setCurrentConversationId(null);
+              setChatHistory([]);
+              setCheckedEvents(Object.fromEntries(ask.eventIds.map((id: number) => [id, true])));
+            }
+          }
+        } catch { /* ignore a malformed hand-off */ }
       } else {
         navigate("/home");
       }
@@ -2526,7 +2544,10 @@ export default function App() {
         ? [queryPayload.imageData]
         : [];
     const submittedQuestion = (queryPayload.userQuestion || "").trim();
-    const modelUserQuestion = submittedQuestion || (
+    const comparisonContext = askAbout && !currentConversationId
+      ? `Context: I'm asking about a relationship comparison between ${askAbout.labelA} and ${askAbout.labelB}. Here is the comparison reading Pythia already gave me:\n\n${askAbout.context}\n\nMy question: `
+      : "";
+    const modelUserQuestion = (comparisonContext && submittedQuestion ? comparisonContext : "") + submittedQuestion || (
       attachedFilesForRequest.length
         ? "Please analyze the attached image."
         : ""
@@ -2779,6 +2800,15 @@ export default function App() {
 
           {/* Tab Navigation */}
           <TabNav activeTab={activeTab} onChange={setActiveTab} />
+          {askAbout && activeTab === 'chat' && !currentConversationId && (
+            <div role="status" className="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-800 bg-indigo-950 px-6 py-3 text-sm text-indigo-100">
+              <span>
+                New chat about your comparison: {askAbout.labelA} ✦ {askAbout.labelB}.
+                {askAbout.eventIds.length ? " Their charts are selected below." : ""} Type your question and Pythia will answer with the reading in mind.
+              </span>
+              <button type="button" className="underline" onClick={() => setAskAbout(null)}>Dismiss</button>
+            </div>
+          )}
 
           <main>
             {activeTab === 'chat' ? (

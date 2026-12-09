@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { SessionContext } from "../lib/SessionContext";
 import { SimpleMarkdown } from "../lib/SimpleMarkdown";
 import { Avatar } from "../lib/ChartExtras";
@@ -30,6 +30,7 @@ export default function Compare() {
   const { session } = useContext(SessionContext);
   const userId = session?.user.id || "";
   const [params] = useSearchParams();
+  const navigate = useNavigate();
 
   const [events, setEvents] = useState<SavedEvent[]>([]);
   const [me, setMe] = useState<Profile | null>(null);
@@ -96,6 +97,19 @@ export default function Compare() {
       return options.find((o) => !skip.has(o.value))?.value || "";
     });
   }, [options, params, me]);
+
+  // Hands the comparison to the main chat page as a new conversation.
+  function askAI(c: Comparison) {
+    const ids = [c.subjectA, c.subjectB].map((key) => {
+      if (!key) return null;
+      if (key.startsWith("event:")) return Number(key.slice(6));
+      if (key === `user:${userId}` && me?.chartEventId) return Number(me.chartEventId);
+      return null; // another member's chart can't be selected in chat; the reading itself is passed along
+    }).filter((id): id is number => Number.isInteger(id) && events.some((e) => e.event_id === id));
+    const context = c.summary.replace(/\s*\[\[aspect:\d+\]\]/g, "").slice(0, 8000);
+    sessionStorage.setItem("pythia-ask-ai", JSON.stringify({ labelA: c.labelA, labelB: c.labelB, eventIds: [...new Set(ids)], context }));
+    navigate("/");
+  }
 
   async function compare() {
     if (!a || !b || a === b || busy) return;
@@ -261,6 +275,11 @@ export default function Compare() {
                 setHistory((h) => h.map((c) => (c.id === result.id ? { ...c, shareToken } : c)));
               }} />
               <SimpleMarkdown text={result.summary} renderText={aspectLinks.renderText} />
+              <div className="flex flex-wrap items-center gap-3 rounded-lg border border-indigo-700 bg-indigo-950 p-4">
+                <p className="flex-1 text-sm text-indigo-100">Have questions about this comparison? Ask the AI.</p>
+                <button type="button" onClick={() => askAI(result)}
+                  className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold hover:bg-indigo-700">Ask AI in a new chat</button>
+              </div>
             </article>
           )}
         </section>
