@@ -2544,10 +2544,7 @@ export default function App() {
         ? [queryPayload.imageData]
         : [];
     const submittedQuestion = (queryPayload.userQuestion || "").trim();
-    const comparisonContext = askAbout && !currentConversationId
-      ? `Context: I'm asking about a relationship comparison between ${askAbout.labelA} and ${askAbout.labelB}. Here is the comparison reading Pythia already gave me:\n\n${askAbout.context}\n\nMy question: `
-      : "";
-    const modelUserQuestion = (comparisonContext && submittedQuestion ? comparisonContext : "") + submittedQuestion || (
+    const modelUserQuestion = submittedQuestion || (
       attachedFilesForRequest.length
         ? "Please analyze the attached image."
         : ""
@@ -2681,7 +2678,11 @@ export default function App() {
         }
       }
 
-      const allContextBlocks = [...historyBlocks, `User: ${modelUserQuestion}`];
+      // Only the model sees the comparison reading; the saved message stays just the user's question.
+      const comparisonBlock = askAbout && !currentConversationId && historyBlocks.length === 0
+        ? [`Comparison reading the user is asking about (${askAbout.labelA} and ${askAbout.labelB}):\n${askAbout.context}`]
+        : [];
+      const allContextBlocks = [...comparisonBlock, ...historyBlocks, `User: ${modelUserQuestion}`];
       const finalUserMessageForModel = `Context:\n${allContextBlocks.join("\n----\n")}${prefetchedTransitTable}`;
 
       const requestBody = {
