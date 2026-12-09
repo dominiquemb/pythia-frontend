@@ -4,7 +4,7 @@ import { SessionContext } from "../lib/SessionContext";
 import { Avatar } from "../lib/ChartExtras";
 import {
   apiFetch, LOOKING_FOR, signsLine,
-  type MeetConversation, type MeetMessage, type MeetPerson,
+  type MeetConversation, type MeetMessage, type MeetPerson, type Profile, type SavedEvent,
 } from "../lib/api";
 
 export const handle = { requiresSession: true };
@@ -54,6 +54,7 @@ export default function MeetPage() {
           <Link to="/profile" className="text-indigo-300 underline">Your profile</Link>
         </nav>
         <h1 className="font-serif text-3xl font-bold">Meet people</h1>
+        <GoPublic userId={userId} />
         <div className="flex gap-2">{tab("discover", "Discover")}{tab("inbox", "Messages", unread)}</div>
 
         {chatWith ? (
@@ -68,6 +69,79 @@ export default function MeetPage() {
         </p>
       </div>
     </main>
+  );
+}
+
+// Shown while your own profile is private: one step to make it public, right here.
+function GoPublic({ userId }: { userId: string }) {
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [charts, setCharts] = useState<SavedEvent[]>([]);
+  const [name, setName] = useState("");
+  const [chartId, setChartId] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    if (!userId) return;
+    Promise.all([apiFetch<Profile>("/profile"), apiFetch<SavedEvent[]>(`/events/${userId}`)])
+      .then(([p, ev]) => {
+        setProfile(p);
+        setCharts(ev);
+        setName(p.displayName || "");
+        setChartId(p.chartEventId ? String(p.chartEventId) : "");
+      })
+      .catch(() => {});
+  }, [userId]);
+
+  if (!profile || (profile.isPublic && !done)) return null;
+  if (done) {
+    return (
+      <p role="status" className="rounded-lg border border-emerald-700 bg-emerald-900/40 p-4 text-emerald-100">
+        Your profile is public. Other members can now find you and message you. You can change this any time on <Link to="/profile" className="underline">your profile</Link>.
+      </p>
+    );
+  }
+
+  async function makePublic(e: FormEvent) {
+    e.preventDefault();
+    if (!profile) return;
+    if (!name.trim()) { setError("Add a display name first."); return; }
+    if (!chartId) { setError("Choose your birth chart first."); return; }
+    setBusy(true); setError("");
+    try {
+      await apiFetch("/profile", {
+        method: "PUT",
+        body: { displayName: name.trim(), bio: profile.bio, lookingFor: profile.lookingFor, chartEventId: Number(chartId), isPublic: true },
+      });
+      setDone(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Couldn't make your profile public.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form onSubmit={makePublic} className="space-y-3 rounded-lg border border-amber-600 bg-amber-900/30 p-4">
+      <p className="font-semibold text-amber-100">Your profile is private, so other members can't find or message you.</p>
+      <p className="text-sm text-amber-100/80">
+        Making it public shows your display name, photo, bio, what you're looking for and your birth chart, including birth date, time and place.
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <input className={`${field} min-w-0 flex-1`} placeholder="Display name" aria-label="Display name"
+          value={name} maxLength={80} onChange={(e) => setName(e.target.value)} disabled={busy} />
+        <select className={field} aria-label="Your birth chart" value={chartId} onChange={(e) => setChartId(e.target.value)} disabled={busy}>
+          <option value="">Your birth chart…</option>
+          {charts.map((c) => <option key={c.event_id} value={c.event_id}>{c.label}</option>)}
+        </select>
+        <button type="submit" disabled={busy} className="rounded-lg bg-indigo-600 px-4 py-2 font-medium hover:bg-indigo-500 disabled:opacity-50">
+          {busy ? "Saving…" : "Make my profile public"}
+        </button>
+      </div>
+      {charts.length === 0 && <p className="text-sm text-amber-100/80">Save your birth chart on the <Link to="/" className="underline">chat page</Link> first.</p>}
+      {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
+    </form>
   );
 }
 
