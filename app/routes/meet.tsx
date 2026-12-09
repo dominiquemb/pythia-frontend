@@ -1,7 +1,7 @@
 import { useCallback, useContext, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { SessionContext } from "../lib/SessionContext";
-import { Avatar } from "../lib/ChartExtras";
+import { Avatar, useMeChart } from "../lib/ChartExtras";
 import {
   apiFetch, LOOKING_FOR, signsLine,
   type MeetConversation, type MeetMessage, type MeetPerson, type Profile, type SavedEvent,
@@ -81,6 +81,7 @@ function GoPublic({ userId }: { userId: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
+  const [meId, setMe] = useMeChart();
 
   useEffect(() => {
     if (!userId) return;
@@ -94,12 +95,31 @@ function GoPublic({ userId }: { userId: string }) {
       .catch(() => {});
   }, [userId]);
 
-  if (!profile || (profile.isPublic && !done)) return null;
-  if (done) {
+  if (!profile) return null;
+
+  // Public already: show which chart is you (your profile uses it), and let you switch it.
+  if (profile.isPublic || done) {
+    const current = meId ?? (chartId ? Number(chartId) : null);
     return (
-      <p role="status" className="rounded-lg border border-emerald-700 bg-emerald-900/40 p-4 text-emerald-100">
-        Your profile is public. Other members can now find you and message you. You can change this any time on <Link to="/profile" className="underline">your profile</Link>.
-      </p>
+      <div role="status" className="space-y-2 rounded-lg border border-gray-700 bg-gray-800 p-4">
+        {done && <p className="text-emerald-200">Your profile is public. Other members can now find you and message you. You can change this any time on <Link to="/profile" className="underline">your profile</Link>.</p>}
+        <label className="flex flex-wrap items-center gap-2 text-sm text-gray-300">
+          Which chart is you? Your profile and comparisons use it.
+          <select className={field} value={current ?? ""} disabled={busy}
+            onChange={async (e) => {
+              const id = Number(e.target.value);
+              if (!id) return;
+              setBusy(true); setError("");
+              try { await setMe(id); setChartId(String(id)); }
+              catch (err) { setError(err instanceof Error ? err.message : "Couldn't save that."); }
+              finally { setBusy(false); }
+            }}>
+            {!current && <option value="">Choose…</option>}
+            {charts.map((c) => <option key={c.event_id} value={c.event_id}>{c.label}</option>)}
+          </select>
+        </label>
+        {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
+      </div>
     );
   }
 
@@ -114,6 +134,7 @@ function GoPublic({ userId }: { userId: string }) {
         method: "PUT",
         body: { displayName: name.trim(), bio: profile.bio, lookingFor: profile.lookingFor, chartEventId: Number(chartId), isPublic: true },
       });
+      await setMe(Number(chartId)).catch(() => {});
       setDone(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Couldn't make your profile public.");
@@ -132,7 +153,7 @@ function GoPublic({ userId }: { userId: string }) {
         <input className={`${field} min-w-0 flex-1`} placeholder="Display name" aria-label="Display name"
           value={name} maxLength={80} onChange={(e) => setName(e.target.value)} disabled={busy} />
         <select className={field} aria-label="Your birth chart" value={chartId} onChange={(e) => setChartId(e.target.value)} disabled={busy}>
-          <option value="">Your birth chart…</option>
+          <option value="">Which chart is you?</option>
           {charts.map((c) => <option key={c.event_id} value={c.event_id}>{c.label}</option>)}
         </select>
         <button type="submit" disabled={busy} className="rounded-lg bg-indigo-600 px-4 py-2 font-medium hover:bg-indigo-500 disabled:opacity-50">
