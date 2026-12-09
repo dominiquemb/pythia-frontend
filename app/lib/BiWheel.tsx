@@ -2,7 +2,7 @@
 // and lines in the centre for the aspects between them. Same orientation as the rest of the app
 // (0° Aries at the left, counter-clockwise).
 
-import { aspectKey, aspectLabel, chartPoints, type SynastryChart, type WheelAspect } from "./synastryAspects";
+import { aspectKey, aspectLabel, chartPoints, knownHouses, type SynastryChart, type WheelAspect } from "./synastryAspects";
 
 // \uFE0E asks for the plain text glyph instead of an emoji tile.
 const SIGNS = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"].map((g) => g + "\uFE0E");
@@ -75,7 +75,7 @@ export function BiWheel({ chartA, chartB, labelA, labelB, aspects, selected }: {
   aspects: WheelAspect[]; selected?: WheelAspect;
 }) {
   const background = aspects.slice(0, 18).filter((aspect) => !selected || aspectKey(aspect) !== aspectKey(selected));
-  const cusps = chartA.houses?.cusps?.length === 12 ? chartA.houses.cusps : null;
+  const cusps = knownHouses(chartA)?.cusps ?? null;
 
   return (
     <figure className="flex flex-col items-center gap-3">
