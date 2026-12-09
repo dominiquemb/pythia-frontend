@@ -12,6 +12,7 @@ import { EncryptionProvider } from "./lib/EncryptionContext";
 import type { Route } from "./+types/root";
 import "./app.css";
 import { AuthRedirector } from "./lib/AuthRedirector";
+import { HelpWidget } from "./lib/HelpWidget";
 
 // --------------------
 // Links
@@ -59,6 +60,7 @@ export default function App() {
       <EncryptionProvider>
         <AuthRedirector />
         <Outlet />
+        <HelpWidget />
       </EncryptionProvider>
     </SessionProvider>
   );
