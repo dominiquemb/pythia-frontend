@@ -1,7 +1,7 @@
 type Position = { longitude: number; speed?: number };
 export type SynastryChart = {
   positions?: Record<string, Position>;
-  houses?: { cusps?: number[]; ascendant?: number } | null;
+  houses?: { cusps?: number[]; ascendant?: number | null; system?: string | null } | null;
   meta?: { inputs?: { time?: string } };
 };
 
@@ -13,7 +13,9 @@ export function knownHouses(chart: SynastryChart) {
   const cusps = chart.houses?.cusps;
   if (!Array.isArray(cusps) || cusps.length < 12 || !cusps.slice(0, 12).every(Number.isFinite)) return null;
   const twelve = cusps.slice(0, 12);
-  const ascendant = Number.isFinite(chart.houses?.ascendant) ? chart.houses!.ascendant! : twelve[0];
+  // Whole Sign cusps start at 0° of the rising sign, so the 1st cusp isn't the Ascendant there.
+  const saved = chart.houses?.ascendant;
+  const ascendant = typeof saved === "number" && Number.isFinite(saved) ? saved : chart.houses?.system === "W" ? undefined : twelve[0];
   return { cusps: twelve, ascendant };
 }
 
