@@ -7,12 +7,14 @@ import { asChart, auth, callbackUrl, describe, privacyUrl, request, type Chart, 
 import { AuthScreen } from './Auth';
 import { Chat } from './Chat';
 import { SavedCharts, Sky } from './Charts';
-import { sample } from './demo';
+import { Compare } from './Compare';
+import { comparisonSampleChart, sample } from './demo';
 import { Button, color, ErrorNotice, shared } from './theme';
 
 const tabs = [
   { id: 'chat', name: 'Ask', icon: '✦' },
   { id: 'charts', name: 'Charts', icon: '◉' },
+  { id: 'compare', name: 'Compare', icon: '∿' },
   { id: 'sky', name: 'Sky', icon: '☾' },
 ] as const;
 
@@ -101,6 +103,7 @@ export default function App() {
 
 function Workspace({ session, demo, onExit }: { session: Session | null; demo: boolean; onExit: () => void }) {
   const [tab, setTab] = useState<(typeof tabs)[number]['id']>('chat');
+  const [visitedCompare, setVisitedCompare] = useState(false);
   const [charts, setCharts] = useState<SavedChart[]>(demo ? [sample] : []);
   const [loading, setLoading] = useState(!demo);
   const [loadError, setLoadError] = useState('');
@@ -185,9 +188,13 @@ function Workspace({ session, demo, onExit }: { session: Session | null; demo: b
       keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" contentContainerStyle={styles.content}>
       <Sky key={skyDate || 'today'} initialDate={skyDate} userId={userId} demo={demo} sample={sample.event_data} />
     </ScrollView>
+    {visitedCompare && <View style={[styles.flex, tab !== 'compare' && styles.hidden]}>
+      <Compare charts={demo ? [sample, comparisonSampleChart] : charts} demo={demo} loading={loading} loadError={loadError}
+        onOpenCharts={() => setTab('charts')} />
+    </View>}
     <View accessibilityRole="tablist" style={styles.nav}>
       {tabs.map(item => <Pressable key={item.id} accessibilityRole="tab" accessibilityLabel={item.name} accessibilityState={{ selected: tab === item.id }}
-        onPress={() => setTab(item.id)} style={({ pressed }) => [styles.tab, tab === item.id && styles.selected, pressed && { opacity: 0.72 }]}>
+        onPress={() => { if (item.id === 'compare') setVisitedCompare(true); setTab(item.id); }} style={({ pressed }) => [styles.tab, tab === item.id && styles.selected, pressed && { opacity: 0.72 }]}>
         <Text style={[styles.tabIcon, tab === item.id && styles.tabActive]}>{item.icon}</Text>
         <Text style={[styles.tabLabel, tab === item.id && styles.tabActive]}>{item.name}</Text>
       </Pressable>)}

@@ -14,7 +14,7 @@
     },
     "ios": {
       "bundleIdentifier": "cc.dominique.pythia.mobile",
-      "buildNumber": "1",
+      "buildNumber": "2",
       "supportsTablet": false,
       "appleTeamId": "MHQ996636Y"
     },

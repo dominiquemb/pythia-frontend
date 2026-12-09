@@ -1,8 +1,9 @@
 import { Fragment } from 'react';
 import { View, StyleSheet, Text } from 'react-native';
-import Svg, { Circle, Line, Polygon, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, G, Line, Polygon, Text as SvgText } from 'react-native-svg';
 import type { Chart } from './api';
 import { color, shared } from './theme';
+import { aspectKey, chartPoints, type SynastryChart, type WheelAspect } from './synastryAspects';
 
 const signs = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
 const glyph: Record<string, string> = {
@@ -88,3 +89,83 @@ const styles = StyleSheet.create({
   wheel: { width: '100%', maxWidth: 400, aspectRatio: 1, alignSelf: 'center' },
   position: { flexDirection: 'row', alignItems: 'center', borderTopWidth: 1, borderColor: color.line, paddingTop: 9, gap: 10 },
 });
+
+const innerColor = '#c7b1ff';
+const outerColor = '#f9a8d4';
+const core = 79;
+
+function ComparisonRing({ chart, radius, tint, selected }: {
+  chart: SynastryChart; radius: number; tint: string; selected?: string;
+}) {
+  const planets = chartPoints(chart).map(p => ({ ...p, angle: ((p.lon % 360) + 360) % 360 }))
+    .sort((a, b) => a.angle - b.angle);
+  // Alternate adjacent glyphs between two rows while keeping ticks at their true positions.
+  let previousAngle = planets.at(-1)?.angle ?? 0;
+  let row = 0;
+  return planets.map(({ name, angle }) => {
+    row = ((angle - previousAngle + 360) % 360) < 10 ? 1 - row : 0;
+    previousAngle = angle;
+    const at = point(angle, radius + row * 9);
+    const active = selected === name;
+    return <G key={name} opacity={selected && !active ? 0.45 : 1}>
+      {active && <Circle cx={at.x} cy={at.y} r={8} fill={color.bg} stroke={tint} strokeWidth={1.6} />}
+      <Line {...ray(angle, radius - 13, radius - 9)} stroke={tint} strokeWidth={active ? 2 : 1} />
+      <SvgText {...at} dy={name === 'Ascendant' ? 2 : 4} fill={tint} textAnchor="middle"
+        fontSize={name === 'Ascendant' ? 7 : 12}>{name === 'Ascendant' ? 'ASC' : glyph[name]}</SvgText>
+    </G>;
+  });
+}
+
+export function ComparisonWheel({ chartA, chartB, labelA, labelB, aspects, selected }: {
+  chartA: SynastryChart; chartB: SynastryChart; labelA: string; labelB: string;
+  aspects: WheelAspect[]; selected?: WheelAspect;
+}) {
+  const selectedKey = selected && aspectKey(selected);
+  const background = aspects.slice(0, 18).filter(aspect => aspectKey(aspect) !== selectedKey);
+  const cusps = chartA.houses?.cusps;
+  const inner = 101;
+  const outer = 124;
+  return <View style={shared.stack}>
+    <View style={styles.wheel} accessible accessibilityRole="image"
+      accessibilityLabel={'Synastry chart: ' + labelA + ' on the inner ring, ' + labelB + ' on the outer ring'}>
+      <Svg width="100%" height="100%" viewBox="0 0 320 320">
+        <Circle cx={160} cy={160} r={154} fill={color.bg} stroke={color.line} />
+        {[140, 113, core].map(radius => <Circle key={radius} cx={160} cy={160} r={radius} fill="none" stroke={color.line} />)}
+        {signs.map((sign, i) => <G key={sign}>
+          <Line {...ray(i * 30, 140, 154)} stroke={color.line} />
+          <SvgText {...point(i * 30 + 15, 147)} dy={3.5} textAnchor="middle" fill={i % 3 === 0 ? color.gold : color.violet}
+            fontSize={11}>{sign + '\uFE0E'}</SvgText>
+        </G>)}
+        {cusps?.length === 12 && cusps.map((cusp, index) => {
+          const midpoint = cusp + ((cusps[(index + 1) % 12] - cusp + 360) % 360) / 2;
+          return <G key={index}>
+            <Line {...ray(cusp, core, 140)} stroke={color.line} strokeWidth={index % 3 === 0 ? 1.3 : 0.7} />
+            <SvgText {...point(midpoint, 84)} dy={2} fill={color.muted} fontSize={6} textAnchor="middle">{index + 1}</SvgText>
+          </G>;
+        })}
+        {background.map(aspect => <AspectLine key={aspectKey(aspect)} aspect={aspect} dimmed={!!selected} />)}
+        {selected && <G>
+          <AspectLine aspect={selected} active />
+          <Line {...ray(selected.lonA, core - 3, inner - 10)} stroke={innerColor} strokeWidth={1.6} />
+          <Line {...ray(selected.lonB, core - 3, outer - 10)} stroke={outerColor} strokeWidth={1.6} strokeDasharray="3,3" />
+        </G>}
+        <ComparisonRing chart={chartA} radius={inner} tint={innerColor} selected={selected?.a} />
+        <ComparisonRing chart={chartB} radius={outer} tint={outerColor} selected={selected?.b} />
+      </Svg>
+    </View>
+    <View style={shared.row}>
+      <Text style={[shared.detail, { color: innerColor }]}>● {labelA} · inner</Text>
+      <Text style={[shared.detail, { color: outerColor }]}>● {labelB} · outer</Text>
+    </View>
+  </View>;
+}
+
+function AspectLine({ aspect, active, dimmed }: { aspect: WheelAspect; active?: boolean; dimmed?: boolean }) {
+  const a = point(aspect.lonA, core - 3);
+  const b = point(aspect.lonB, core - 3);
+  return <G opacity={dimmed ? 0.2 : active ? 1 : 0.65}>
+    <Line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={aspect.color} strokeWidth={active ? 2.8 : 0.9} />
+    {active && <Circle cx={a.x} cy={a.y} r={3} fill={aspect.color} />}
+    {active && <Circle cx={b.x} cy={b.y} r={3} fill={aspect.color} />}
+  </G>;
+}
