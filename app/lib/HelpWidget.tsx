@@ -3,7 +3,8 @@ import { SessionContext } from "./SessionContext";
 import { SUPPORT_EMAIL } from "./legal";
 
 // Same approach as Neptune: the form is emailed to support through FormSubmit.
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${SUPPORT_EMAIL}`;
+const FORM_ENDPOINT = `https://formsubmit.co/${SUPPORT_EMAIL}`;
+const FRAME = "pythia-help-frame";
 const field = "mt-1 block w-full rounded-lg border border-gray-600 bg-gray-900 p-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500";
 
 export function HelpWidget() {
@@ -24,38 +25,20 @@ export function HelpWidget() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, session?.user.email]);
 
-  async function submit(e: FormEvent) {
-    e.preventDefault();
-    if (!email.trim() || !message.trim()) { setError("Email and your question are required."); return; }
-    setBusy(true); setError("");
-    try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          email: email.trim(),
-          phone: phone.trim(),
-          message: message.trim(),
-          page: window.location.pathname,
-          _subject: "Pythia Help Request",
-          _replyto: email.trim(),
-          _template: "table",
-          _captcha: "false",
-        }),
-      });
-      const json = await res.json().catch(() => null);
-      if (!res.ok || String(json?.success) !== "true") throw new Error(json?.message || "Couldn't send your message right now.");
-      setSent(true);
-      setMessage(""); setPhone("");
-    } catch (err) {
-      setError(`${err instanceof Error ? err.message : "Couldn't send your message."} You can also email ${SUPPORT_EMAIL}.`);
-    } finally {
-      setBusy(false);
-    }
+  // Like Neptune, this is a plain form post to FormSubmit. It goes into a hidden frame so the
+  // page stays put, and it doesn't depend on FormSubmit answering quickly (it can take a minute).
+  function submit(e: FormEvent<HTMLFormElement>) {
+    if (!email.trim() || !message.trim()) { e.preventDefault(); setError("Email and your question are required."); return; }
+    setError("");
+    // Wait until the browser has read the fields (disabled fields aren't sent) before greying them out.
+    window.setTimeout(() => setBusy(true), 0);
+    // The post is on its way as soon as the browser sends it; show "sent" without waiting for FormSubmit's reply.
+    window.setTimeout(() => { setBusy(false); setSent(true); setMessage(""); setPhone(""); }, 1500);
   }
 
   return (
     <>
+      <iframe name={FRAME} title="Help form delivery" className="hidden" aria-hidden="true" tabIndex={-1} />
       <button type="button" onClick={() => { setOpen(true); setSent(false); setError(""); }}
         className="fixed bottom-4 right-4 z-[25] rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-lg hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-300">
         Help
@@ -80,15 +63,19 @@ export function HelpWidget() {
                 <button type="button" onClick={() => setOpen(false)} className="w-full rounded-lg bg-indigo-600 px-4 py-2 font-medium hover:bg-indigo-500">Done</button>
               </div>
             ) : (
-              <form onSubmit={submit} className="space-y-4">
+              <form action={FORM_ENDPOINT} method="POST" target={FRAME} onSubmit={submit} className="space-y-4">
+                <input type="hidden" name="_subject" value="Pythia Help Request" />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="page" value={typeof window === "undefined" ? "" : window.location.pathname} />
                 <label className="block text-sm text-gray-300">Email
-                  <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={field} placeholder="you@example.com" disabled={busy} />
+                  <input type="email" name="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={field} placeholder="you@example.com" disabled={busy} />
                 </label>
                 <label className="block text-sm text-gray-300">Phone number <span className="text-gray-500">(optional)</span>
-                  <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className={field} placeholder="+1 555 123 4567" disabled={busy} />
+                  <input type="tel" name="phone" value={phone} onChange={(e) => setPhone(e.target.value)} className={field} placeholder="+1 555 123 4567" disabled={busy} />
                 </label>
                 <label className="block text-sm text-gray-300">Question or issue
-                  <textarea required rows={5} value={message} onChange={(e) => setMessage(e.target.value)} className={field} placeholder="How can we help?" maxLength={5000} disabled={busy} />
+                  <textarea name="message" required rows={5} value={message} onChange={(e) => setMessage(e.target.value)} className={field} placeholder="How can we help?" maxLength={5000} disabled={busy} />
                 </label>
                 {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
                 <button type="submit" disabled={busy} className="w-full rounded-lg bg-indigo-600 px-4 py-2 font-medium hover:bg-indigo-500 disabled:opacity-50">
