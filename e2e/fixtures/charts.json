@@ -1,0 +1,1282 @@
+{
+ "charts": {
+  "ana": {
+   "meta": {
+    "date": "1986-05-14 08:20:00 UTC",
+    "location": "London, UK",
+    "latitude": 51.5074,
+    "longitude": -0.1278,
+    "inputs": {
+     "year": 1986,
+     "month": 5,
+     "day": 14,
+     "time": "09:20",
+     "location": "London, UK",
+     "houseSystem": "P"
+    }
+   },
+   "positions": {
+    "Sun": {
+     "longitude": 53.25199622423449,
+     "latitude": 0.00016142872375842808,
+     "sign": "Taurus",
+     "sign_degrees": 23.25199622423449,
+     "house": 11
+    },
+    "Moon": {
+     "longitude": 112.449917433577,
+     "latitude": 5.194501895373027,
+     "sign": "Cancer",
+     "sign_degrees": 22.449917433577,
+     "house": 12
+    },
+    "Mercury": {
+     "longitude": 43.117101298764794,
+     "latitude": -1.109680466847671,
+     "sign": "Taurus",
+     "sign_degrees": 13.117101298764794,
+     "house": 11
+    },
+    "Venus": {
+     "longitude": 81.29625841560855,
+     "latitude": 1.231169553531763,
+     "sign": "Gemini",
+     "sign_degrees": 21.29625841560855,
+     "house": 12
+    },
+    "Mars": {
+     "longitude": 289.3799289437567,
+     "latitude": -1.7868893180721082,
+     "sign": "Capricorn",
+     "sign_degrees": 19.37992894375668,
+     "house": 6
+    },
+    "Jupiter": {
+     "longitude": 347.6661512633053,
+     "latitude": -1.0230316379969098,
+     "sign": "Pisces",
+     "sign_degrees": 17.666151263305323,
+     "house": 9
+    },
+    "Saturn": {
+     "longitude": 247.4138688954378,
+     "latitude": 2.035054072109942,
+     "sign": "Sagittarius",
+     "sign_degrees": 7.413868895437787,
+     "house": 5
+    },
+    "Uranus": {
+     "longitude": 261.4755637335878,
+     "latitude": -0.08558975575258754,
+     "sign": "Sagittarius",
+     "sign_degrees": 21.47556373358782,
+     "house": 6
+    },
+    "Neptune": {
+     "longitude": 275.4609601549173,
+     "latitude": 1.1050316062380585,
+     "sign": "Capricorn",
+     "sign_degrees": 5.460960154917302,
+     "house": 6
+    },
+    "Pluto": {
+     "longitude": 215.47943292683576,
+     "latitude": 17.061605791033042,
+     "sign": "Scorpio",
+     "sign_degrees": 5.479432926835756,
+     "house": 5
+    },
+    "North Node": {
+     "longitude": 29.737506894611403,
+     "latitude": 0,
+     "sign": "Aries",
+     "sign_degrees": 29.737506894611403,
+     "house": 10
+    }
+   },
+   "houses": {
+    "system": "P",
+    "ascendant": 114.11008737217226,
+    "mc": 356.35595981176573,
+    "cusps": [
+     114.11008737217226,
+     130.02209622349886,
+     149.54702743993022,
+     176.35595981176573,
+     214.57245960645622,
+     259.112699428636,
+     294.11008737217225,
+     310.02209622349886,
+     329.5470274399302,
+     356.35595981176573,
+     34.57245960645621,
+     79.112699428636
+    ]
+   },
+   "aspects": [
+    {
+     "planet1": "Sun",
+     "planet2": "Moon",
+     "aspect": "sextile",
+     "orb": 0.8020787906574895,
+     "color": "#1c7ed6"
+    },
+    {
+     "planet1": "Sun",
+     "planet2": "Mars",
+     "aspect": "trine",
+     "orb": 3.8720672804778076,
+     "color": "#2b8a3e"
+    },
+    {
+     "planet1": "Sun",
+     "planet2": "Jupiter",
+     "aspect": "sextile",
+     "orb": 5.585844960929194,
+     "color": "#1c7ed6"
+    },
+    {
+     "planet1": "Sun",
+     "planet2": "Uranus",
+     "aspect": "quincunx",
+     "orb": 1.7764324906466697,
+     "color": "#f08c00"
+    },
+    {
+     "planet1": "Moon",
+     "planet2": "Mars",
+     "aspect": "opposition",
+     "orb": 3.0699884898203322,
+     "color": "#ff4d4d"
+    },
+    {
+     "planet1": "Moon",
+     "planet2": "Jupiter",
+     "aspect": "trine",
+     "orb": 4.78376617027169,
+     "color": "#2b8a3e"
+    },
+    {
+     "planet1": "Moon",
+     "planet2": "Uranus",
+     "aspect": "quincunx",
+     "orb": 0.9743536999891944,
+     "color": "#f08c00"
+    },
+    {
+     "planet1": "Moon",
+     "planet2": "North Node",
+     "aspect": "square",
+     "orb": 7.2875894610344005,
+     "color": "#e03131"
+    },
+    {
+     "planet1": "Mercury",
+     "planet2": "Mars",
+     "aspect": "trine",
+     "orb": 6.262827644991887,
+     "color": "#2b8a3e"
+    },
+    {
+     "planet1": "Mercury",
+     "planet2": "Jupiter",
+     "aspect": "sextile",
+     "orb": 4.549049964540529,
+     "color": "#1c7ed6"
+    },
+    {
+     "planet1": "Mercury",
+     "planet2": "Neptune",
+     "aspect": "trine",
+     "orb": 7.656141143847492,
+     "color": "#2b8a3e"
+    },
+    {
+     "planet1": "Mercury",
+     "planet2": "Pluto",
+     "aspect": "opposition",
+     "orb": 7.637668371929038,
+     "color": "#ff4d4d"
+    },
+    {
+     "planet1": "Venus",
+     "planet2": "Mars",
+     "aspect": "quincunx",
+     "orb": 1.916329471851867,
+     "color": "#f08c00"
+    },
+    {
+     "planet1": "Venus",
+     "planet2": "Jupiter",
+     "aspect": "square",
+     "orb": 3.6301071523032533,
+     "color": "#e03131"
+    },
+    {
+     "planet1": "Venus",
+     "planet2": "Uranus",
+     "aspect": "opposition",
+     "orb": 0.17930531797927074,
+     "color": "#ff4d4d"
+    },
+    {
+     "planet1": "Mars",
+     "planet2": "Jupiter",
+     "aspect": "sextile",
+     "orb": 1.7137776804513578,
+     "color": "#1c7ed6"
+    },
+    {
+     "planet1": "Jupiter",
+     "planet2": "Uranus",
+     "aspect": "square",
+     "orb": 3.8094124702824956,
+     "color": "#e03131"
+    },
+    {
+     "planet1": "Neptune",
+     "planet2": "Pluto",
+     "aspect": "sextile",
+     "orb": 0.018472771918453645,
+     "color": "#1c7ed6"
+    },
+    {
+     "planet1": "Neptune",
+     "planet2": "North Node",
+     "aspect": "trine",
+     "orb": 5.723453260305888,
+     "color": "#2b8a3e"
+    },
+    {
+     "planet1": "Pluto",
+     "planet2": "North Node",
+     "aspect": "opposition",
+     "orb": 5.741926032224342,
+     "color": "#ff4d4d"
+    }
+   ]
+  },
+  "ben": {
+   "meta": {
+    "date": "1990-07-21 04:45:00 UTC",
+    "location": "Paris, France",
+    "latitude": 48.8566,
+    "longitude": 2.3522,
+    "inputs": {
+     "year": 1990,
+     "month": 7,
+     "day": 21,
+     "time": "06:45",
+     "location": "Paris, France",
+     "houseSystem": "W"
+    }
+   },
+   "positions": {
+    "Sun": {
+     "longitude": 118.18486469049203,
+     "latitude": 0.00007478590630709747,
+     "sign": "Cancer",
+     "sign_degrees": 28.184864690492034,
+     "house": 12
+    },
+    "Moon": {
+     "longitude": 105.79329222519,
+     "latitude": 1.9349740392134187,
+     "sign": "Cancer",
+     "sign_degrees": 15.793292225190001,
+     "house": 12
+    },
+    "Mercury": {
+     "longitude": 136.97206034762752,
+     "latitude": 1.4251400502900948,
+     "sign": "Leo",
+     "sign_degrees": 16.97206034762752,
+     "house": 1
+    },
+    "Venus": {
+     "longitude": 91.25681934732849,
+     "latitude": -0.7070058042965827,
+     "sign": "Cancer",
+     "sign_degrees": 1.2568193473284879,
+     "house": 12
+    },
+    "Mars": {
+     "longitude": 35.72130475612341,
+     "latitude": -2.0579305346756454,
+     "sign": "Taurus",
+     "sign_degrees": 5.721304756123409,
+     "house": 10
+    },
+    "Jupiter": {
+     "longitude": 113.82740393556482,
+     "latitude": 0.23839572942842785,
+     "sign": "Cancer",
+     "sign_degrees": 23.827403935564817,
+     "house": 12
+    },
+    "Saturn": {
+     "longitude": 291.5432502606526,
+     "latitude": 0.0659059577937403,
+     "sign": "Capricorn",
+     "sign_degrees": 21.5432502606526,
+     "house": 6
+    },
+    "Uranus": {
+     "longitude": 276.75209848730555,
+     "latitude": -0.32844966372382683,
+     "sign": "Capricorn",
+     "sign_degrees": 6.752098487305545,
+     "house": 6
+    },
+    "Neptune": {
+     "longitude": 282.7719295023627,
+     "latitude": 0.871002647345304,
+     "sign": "Capricorn",
+     "sign_degrees": 12.771929502362696,
+     "house": 6
+    },
+    "Pluto": {
+     "longitude": 224.97512958954468,
+     "latitude": 15.56077878371641,
+     "sign": "Scorpio",
+     "sign_degrees": 14.975129589544679,
+     "house": 4
+    },
+    "North Node": {
+     "longitude": 307.2675276179862,
+     "latitude": 0,
+     "sign": "Aquarius",
+     "sign_degrees": 7.267527617986218,
+     "house": 7
+    }
+   },
+   "houses": {
+    "system": "W",
+    "ascendant": 123.66620146608784,
+    "mc": 13.368088447789317,
+    "cusps": [
+     120,
+     150,
+     180,
+     210,
+     240,
+     270,
+     300,
+     330,
+     0,
+     30,
+     60,
+     90
+    ]
+   },
+   "aspects": [
+    {
+     "planet1": "Sun",
+     "planet2": "Mars",
+     "aspect": "square",
+     "orb": 7.536440065631382,
+     "color": "#e03131"
+    },
+    {
+     "planet1": "Sun",
+     "planet2": "Jupiter",
+     "aspect": "conjunction",
+     "orb": 4.357460754927217,
+     "color": "#4a4a4a"
+    },
+    {
+     "planet1": "Sun",
+     "planet2": "Saturn",
+     "aspect": "opposition",
+     "orb": 6.6416144298394215,
+     "color": "#ff4d4d"
+    },
+    {
+     "planet1": "Moon",
+     "planet2": "Saturn",
+     "aspect": "opposition",
+     "orb": 5.749958035462612,
+     "color": "#ff4d4d"
+    },
+    {
+     "planet1": "Moon",
+     "planet2": "Neptune",
+     "aspect": "opposition",
+     "orb": 3.0213627228272912,
+     "color": "#ff4d4d"
+    },
+    {
+     "planet1": "Moon",
+     "planet2": "Pluto",
+     "aspect": "trine",
+     "orb": 0.8181626356453222,
+     "color": "#2b8a3e"
+    },
+    {
+     "planet1": "Mercury",
+     "planet2": "Pluto",
+     "aspect": "square",
+     "orb": 1.99693075808284,
+     "color": "#e03131"
+    },
+    {
+     "planet1": "Venus",
+     "planet2": "Mars",
+     "aspect": "sextile",
+     "orb": 4.464485408794921,
+     "color": "#1c7ed6"
+    },
+    {
+     "planet1": "Venus",
+     "planet2": "Uranus",
+     "aspect": "opposition",
+     "orb": 5.495279139977072,
+     "color": "#ff4d4d"
+    },
+    {
+     "planet1": "Mars",
+     "planet2": "Uranus",
+     "aspect": "trine",
+     "orb": 1.0307937311821433,
+     "color": "#2b8a3e"
+    },
+    {
+     "planet1": "Mars",
+     "planet2": "Neptune",
+     "aspect": "trine",
+     "orb": 7.0506247462392935,
+     "color": "#2b8a3e"
+    },
+    {
+     "planet1": "Mars",
+     "planet2": "North Node",
+     "aspect": "square",
+     "orb": 1.546222861862816,
+     "color": "#e03131"
+    },
+    {
+     "planet1": "Jupiter",
+     "planet2": "Saturn",
+     "aspect": "opposition",
+     "orb": 2.2841536749122042,
+     "color": "#ff4d4d"
+    },
+    {
+     "planet1": "Uranus",
+     "planet2": "Neptune",
+     "aspect": "conjunction",
+     "orb": 6.01983101505715,
+     "color": "#4a4a4a"
+    },
+    {
+     "planet1": "Neptune",
+     "planet2": "Pluto",
+     "aspect": "sextile",
+     "orb": 2.2032000871819832,
+     "color": "#1c7ed6"
+    },
+    {
+     "planet1": "Pluto",
+     "planet2": "North Node",
+     "aspect": "square",
+     "orb": 7.707601971558461,
+     "color": "#e03131"
+    }
+   ]
+  },
+  "noon": {
+   "meta": {
+    "date": "1988-11-02 20:00:00 UTC",
+    "location": "Los Angeles, CA, USA",
+    "latitude": 34.0522,
+    "longitude": -118.2437,
+    "inputs": {
+     "year": 1988,
+     "month": 11,
+     "day": 2,
+     "time": "12:00",
+     "location": "Los Angeles, CA",
+     "houseSystem": "P"
+    }
+   },
+   "positions": {
+    "Sun": {
+     "longitude": 220.62021768082738,
+     "latitude": 0.00004952516447939728,
+     "sign": "Scorpio",
+     "sign_degrees": 10.62021768082738,
+     "house": 9
+    },
+    "Moon": {
+     "longitude": 146.04471502559898,
+     "latitude": 1.4463119008349774,
+     "sign": "Leo",
+     "sign_degrees": 26.044715025598975,
+     "house": 7
+    },
+    "Mercury": {
+     "longitude": 204.222195030134,
+     "latitude": 2.0638850567943763,
+     "sign": "Libra",
+     "sign_degrees": 24.222195030134003,
+     "house": 9
+    },
+    "Venus": {
+     "longitude": 184.66092345981002,
+     "latitude": 1.610407914519682,
+     "sign": "Libra",
+     "sign_degrees": 4.6609234598100215,
+     "house": 8
+    },
+    "Mars": {
+     "longitude": 0.08352216797988182,
+     "latitude": -1.948603517524508,
+     "sign": "Aries",
+     "sign_degrees": 0.08352216797988182,
+     "house": 2
+    },
+    "Jupiter": {
+     "longitude": 63.678459093128225,
+     "latitude": -1.0535454359866554,
+     "sign": "Gemini",
+     "sign_degrees": 3.6784590931282253,
+     "house": 4
+    },
+    "Saturn": {
+     "longitude": 269.0875775271559,
+     "latitude": 0.8096086377069942,
+     "sign": "Sagittarius",
+     "sign_degrees": 29.087577527155872,
+     "house": 11
+    },
+    "Uranus": {
+     "longitude": 268.44067418020757,
+     "latitude": -0.21411647307455245,
+     "sign": "Sagittarius",
+     "sign_degrees": 28.440674180207566,
+     "house": 11
+    },
+    "Neptune": {
+     "longitude": 277.9673726759018,
+     "latitude": 0.9256807966754197,
+     "sign": "Capricorn",
+     "sign_degrees": 7.9673726759017995,
+     "house": 12
+    },
+    "Pluto": {
+     "longitude": 222.43380424328504,
+     "latitude": 15.413162989694417,
+     "sign": "Scorpio",
+     "sign_degrees": 12.433804243285039,
+     "house": 9
+    },
+    "North Node": {
+     "longitude": 342.41345214063836,
+     "latitude": 0,
+     "sign": "Pisces",
+     "sign_degrees": 12.413452140638356,
+     "house": 2
+    }
+   },
+   "houses": {
+    "system": "P",
+    "ascendant": 297.1911125886868,
+    "mc": 226.52944373884813,
+    "cusps": [
+     297.1911125886868,
+     338.6581780448483,
+     16.88955199672197,
+     46.52944373884816,
+     70.3904990703906,
+     92.49063773968953,
+     117.19111258868679,
+     158.65817804484823,
+     196.88955199672196,
+     226.52944373884813,
+     250.3904990703906,
+     272.49063773968953
+    ]
+   },
+   "aspects": [
+    {
+     "planet1": "Sun",
+     "planet2": "Neptune",
+     "aspect": "sextile",
+     "orb": 2.652845004925581,
+     "color": "#1c7ed6"
+    },
+    {
+     "planet1": "Sun",
+     "planet2": "Pluto",
+     "aspect": "conjunction",
+     "orb": 1.8135865624576581,
+     "color": "#4a4a4a"
+    },
+    {
+     "planet1": "Sun",
+     "planet2": "North Node",
+     "aspect": "trine",
+     "orb": 1.793234459810975,
+     "color": "#2b8a3e"
+    },
+    {
+     "planet1": "Moon",
+     "planet2": "Mercury",
+     "aspect": "sextile",
+     "orb": 1.8225199954649725,
+     "color": "#1c7ed6"
+    },
+    {
+     "planet1": "Moon",
+     "planet2": "Jupiter",
+     "aspect": "square",
+     "orb": 7.63374406752925,
+     "color": "#e03131"
+    },
+    {
+     "planet1": "Moon",
+     "planet2": "Saturn",
+     "aspect": "trine",
+     "orb": 3.042862501556897,
+     "color": "#2b8a3e"
+    },
+    {
+     "planet1": "Moon",
+     "planet2": "Uranus",
+     "aspect": "trine",
+     "orb": 2.3959591546085903,
+     "color": "#2b8a3e"
+    },
+    {
+     "planet1": "Mercury",
+     "planet2": "Saturn",
+     "aspect": "sextile",
+     "orb": 4.865382497021869,
+     "color": "#1c7ed6"
+    },
+    {
+     "planet1": "Mercury",
+     "planet2": "Uranus",
+     "aspect": "sextile",
+     "orb": 4.218479150073563,
+     "color": "#1c7ed6"
+    },
+    {
+     "planet1": "Venus",
+     "planet2": "Mars",
+     "aspect": "opposition",
+     "orb": 4.577401291830142,
+     "color": "#ff4d4d"
+    },
+    {
+     "planet1": "Venus",
+     "planet2": "Jupiter",
+     "aspect": "trine",
+     "orb": 0.9824643666817963,
+     "color": "#2b8a3e"
+    },
+    {
+     "planet1": "Venus",
+     "planet2": "Saturn",
+     "aspect": "square",
+     "orb": 5.573345932654149,
+     "color": "#e03131"
+    },
+    {
+     "planet1": "Venus",
+     "planet2": "Uranus",
+     "aspect": "square",
+     "orb": 6.220249279602456,
+     "color": "#e03131"
+    },
+    {
+     "planet1": "Venus",
+     "planet2": "Neptune",
+     "aspect": "square",
+     "orb": 3.306449216091778,
+     "color": "#e03131"
+    },
+    {
+     "planet1": "Mars",
+     "planet2": "Jupiter",
+     "aspect": "sextile",
+     "orb": 3.594936925148346,
+     "color": "#1c7ed6"
+    },
+    {
+     "planet1": "Mars",
+     "planet2": "Saturn",
+     "aspect": "square",
+     "orb": 0.9959446408240069,
+     "color": "#e03131"
+    },
+    {
+     "planet1": "Mars",
+     "planet2": "Uranus",
+     "aspect": "square",
+     "orb": 1.6428479877723134,
+     "color": "#e03131"
+    },
+    {
+     "planet1": "Mars",
+     "planet2": "Neptune",
+     "aspect": "square",
+     "orb": 7.88385050792192,
+     "color": "#e03131"
+    },
+    {
+     "planet1": "Saturn",
+     "planet2": "Uranus",
+     "aspect": "conjunction",
+     "orb": 0.6469033469483065,
+     "color": "#4a4a4a"
+    },
+    {
+     "planet1": "Neptune",
+     "planet2": "Pluto",
+     "aspect": "sextile",
+     "orb": 4.466431567383239,
+     "color": "#1c7ed6"
+    },
+    {
+     "planet1": "Neptune",
+     "planet2": "North Node",
+     "aspect": "sextile",
+     "orb": 4.446079464736556,
+     "color": "#1c7ed6"
+    },
+    {
+     "planet1": "Pluto",
+     "planet2": "North Node",
+     "aspect": "trine",
+     "orb": 0.02035210264668308,
+     "color": "#2b8a3e"
+    }
+   ]
+  }
+ },
+ "readings": {
+  "anaBen": {
+   "summary": "## Overview\nAna and Ben share 46 major contacts between their charts: 20 supportive, 15 challenging and 11 blending (conjunctions). Ease and friction are fairly balanced, so the relationship is likely to feel comfortable in some areas and demanding in others.\nThe tightest contact is [[aspect:1]]. Below, every contact is described, closest first.\n\n## Closest contacts\n- Ana’s relationship with trust and control and Ben’s way of taking action may highlight opposite sides of the same situation. Each person may see in the other something they underplay in themselves, which can feel like attraction one day and frustration the next. In daily life, watch for it around trust, privacy and who has the final say for Ana, and getting things started, disagreements and physical energy for Ben. With an orb of just 0.2°, this is likely to be a defining thread of the relationship. Taking turns leading can make the difference easier to work with. [[aspect:5]]\n- There may be a quiet ease between Ana’s way of communicating and Ben’s imagination and ideals. This kind of contact usually needs little effort, which is a gift but also means it can be taken for granted. Day to day, this tends to come up in everyday conversations, messages and decisions about details for Ana, and in daydreams, creative projects, spirituality and blurry expectations for Ben. This is a very close contact (0.3°), so it may be one of the first things either of you notices. Turn this ease into a habit, such as a regular plan that draws on it. [[aspect:2]]\n- There may be a quiet ease between Ana’s imagination and ideals and Ben’s way of taking action. This kind of contact usually needs little effort, which is a gift but also means it can be taken for granted. Day to day, this tends to come up in daydreams, creative projects, spirituality and blurry expectations for Ana, and in getting things started, disagreements and physical energy for Ben. At 0.3° this is one of the tightest contacts between your charts, so it is likely to be felt early and often. Lean on this connection when other parts of the relationship feel harder. [[aspect:3]]\n- Ana’s way of meeting the world and Ben’s appetite for learning and growth can become closely entwined. That may feel energizing or crowded depending on how much room each person has to express their needs. Because the two themes sit on top of each other, it can be hard to tell where one person’s influence ends and the other’s begins. In daily life, watch for it around first impressions and how they come across to others for Ana, and travel, learning, generosity and big plans for Ben. This is a very close contact (0.3°), so it may be one of the first things either of you notices. When it feels crowded, step back and let the other person take the lead for a while. [[aspect:4]]\n- Ana’s sense of identity offers an opening for Ben’s appetite for learning and growth. It is a friendly, practical link that grows stronger the more often you use it. In daily life, watch for it around the plans and choices that express who they are for Ana, and travel, learning, generosity and big plans for Ben. At 0.6° this is one of the tightest contacts between your charts, so it is likely to be felt early and often. Say yes to the next small invitation that touches this part of your lives. [[aspect:8]]\n\n## Supportive contacts\nThese trines and sextiles are where things tend to flow. They are easy to overlook, so they are worth naming.\n- Ana’s relationship with trust and control offers an opening for Ben’s need for independence. It is a friendly, practical link that grows stronger the more often you use it. You may notice it most around trust, privacy and who has the final say for Ana, and changes of plan, independence and new ideas for Ben. At 1.3°, this is a noticeable part of how you relate, if not the loudest. Make a simple shared plan that gives this connection something to do. [[aspect:9]]\n- There may be a quiet ease between Ana’s sense of identity and Ben’s sense of responsibility. This kind of contact usually needs little effort, which is a gift but also means it can be taken for granted. Day to day, this tends to come up in the plans and choices that express who they are for Ana, and in commitments, schedules, money and long-term responsibilities for Ben. At 1.7° it is a clear, steady thread in the relationship. Lean on this connection when other parts of the relationship feel harder. [[aspect:10]]\n- There may be a quiet ease between Ana’s appetite for learning and growth and Ben’s emotional needs. This is the kind of contact that makes time together feel natural, especially on ordinary days. You may notice it most around travel, learning, generosity and big plans for Ana, and moods, comfort routines and how they settle down at home for Ben. At 1.9°, this is a noticeable part of how you relate, if not the loudest. Turn this ease into a habit, such as a regular plan that draws on it. [[aspect:11]]\n- Ana’s way of communicating offers an opening for Ben’s emotional needs. It rarely forces itself on you, so it is easy to miss unless you look for it. In daily life, watch for it around everyday conversations, messages and decisions about details for Ana, and moods, comfort routines and how they settle down at home for Ben. With a 2.7° orb, this is likely to show up regularly once you know each other well. Pick one small thing to try together this week and see how it feels. [[aspect:12]]\n- There may be a quiet ease between Ana’s appetite for learning and growth and Ben’s relationship with trust and control. This kind of contact usually needs little effort, which is a gift but also means it can be taken for granted. In daily life, watch for it around travel, learning, generosity and big plans for Ana, and trust, privacy and who has the final say for Ben. With a 2.7° orb, this is likely to show up regularly once you know each other well. Notice what already works here and say out loud what you appreciate about it. [[aspect:13]]\n- There may be a quiet ease between Ana’s sense of responsibility and Ben’s way of meeting the world. It tends to work in the background, smoothing things over without either of you having to try very hard. In daily life, watch for it around commitments, schedules, money and long-term responsibilities for Ana, and first impressions and how they come across to others for Ben. With a wider 3.7° orb, this tends to stay in the background unless something brings it forward. Notice what already works here and say out loud what you appreciate about it. [[aspect:14]]\n- Ana’s appetite for learning and growth offers an opening for Ben’s sense of responsibility. It is a friendly, practical link that grows stronger the more often you use it. In daily life, watch for it around travel, learning, generosity and big plans for Ana, and commitments, schedules, money and long-term responsibilities for Ben. With a wider 3.9° orb, this tends to stay in the background unless something brings it forward. Pick one small thing to try together this week and see how it feels. [[aspect:15]]\n- There may be a quiet ease between Ana’s relationship with trust and control and Ben’s way of expressing appreciation. It tends to work in the background, smoothing things over without either of you having to try very hard. Day to day, this tends to come up in trust, privacy and who has the final say for Ana, and in affection, shared pleasures and what they find beautiful or worth spending on for Ben. At 4.2° it is a wider, background influence that may show up mainly under stress or in particular situations. Lean on this connection when other parts of the relationship feel harder. [[aspect:16]]\n- Ana’s way of expressing appreciation offers an opening for Ben’s way of communicating. It is a friendly, practical link that grows stronger the more often you use it. Day to day, this tends to come up in affection, shared pleasures and what they find beautiful or worth spending on for Ana, and in everyday conversations, messages and decisions about details for Ben. With a wider 4.3° orb, this tends to stay in the background unless something brings it forward. Pick one small thing to try together this week and see how it feels. [[aspect:17]]\n- Ana’s way of taking action offers an opening for Ben’s relationship with trust and control. Unlike an easier flow, this connection usually comes to life only when one of you makes the first move, through an invitation, a shared task or a small experiment. In daily life, watch for it around getting things started, disagreements and physical energy for Ana, and trust, privacy and who has the final say for Ben. With a wider 4.4° orb, this tends to stay in the background unless something brings it forward. Pick one small thing to try together this week and see how it feels. [[aspect:18]]\n- There may be a quiet ease between Ana’s need for independence and Ben’s way of communicating. It tends to work in the background, smoothing things over without either of you having to try very hard. In daily life, watch for it around changes of plan, independence and new ideas for Ana, and everyday conversations, messages and decisions about details for Ben. At 4.5°, this is a softer influence that may only surface now and then. Turn this ease into a habit, such as a regular plan that draws on it. [[aspect:19]]\n- Ana’s sense of identity offers an opening for Ben’s sense of identity. It rarely forces itself on you, so it is easy to miss unless you look for it. Day to day, this tends to come up in the plans and choices that express who they are for both of you. At 4.9° it is a wider, background influence that may show up mainly under stress or in particular situations. Say yes to the next small invitation that touches this part of your lives. [[aspect:20]]\n- Ana’s appetite for learning and growth offers an opening for Ben’s imagination and ideals. It is a friendly, practical link that grows stronger the more often you use it. In daily life, watch for it around travel, learning, generosity and big plans for Ana, and daydreams, creative projects, spirituality and blurry expectations for Ben. At 4.9°, this is a softer influence that may only surface now and then. Make a simple shared plan that gives this connection something to do. [[aspect:21]]\n- There may be a quiet ease between Ana’s appetite for learning and growth and Ben’s appetite for learning and growth. It tends to work in the background, smoothing things over without either of you having to try very hard. Day to day, this tends to come up in travel, learning, generosity and big plans for both of you. At 6.2°, this is a softer influence that may only surface now and then. Turn this ease into a habit, such as a regular plan that draws on it. [[aspect:22]]\n- There may be a quiet ease between Ana’s way of communicating and Ben’s need for independence. This kind of contact usually needs little effort, which is a gift but also means it can be taken for granted. Day to day, this tends to come up in everyday conversations, messages and decisions about details for Ana, and in changes of plan, independence and new ideas for Ben. At 6.4°, this is a softer influence that may only surface now and then. Turn this ease into a habit, such as a regular plan that draws on it. [[aspect:23]]\n\n## Challenging contacts\nThese squares and oppositions are where you are most likely to rub against each other. They are also where the relationship can grow the most.\n- Ana’s emotional needs and Ben’s sense of responsibility may highlight opposite sides of the same situation. You may find yourselves taking opposite positions even when you want the same thing. Day to day, this tends to come up in moods, comfort routines and how they settle down at home for Ana, and in commitments, schedules, money and long-term responsibilities for Ben. This is a very close contact (0.9°), so it may be one of the first things either of you notices. Look for the middle ground that keeps something from each side. [[aspect:6]]\n- Friction between Ana’s relationship with trust and control and Ben’s way of meeting the world can make familiar situations feel urgent. This kind of friction can wear on you when ignored, and build real trust when it is worked through. In daily life, watch for it around trust, privacy and who has the final say for Ana, and first impressions and how they come across to others for Ben. At 1.8° it is a clear, steady thread in the relationship. When it flares up, agree on a time to come back to it rather than settling it in the heat of the moment. [[aspect:24]]\n- Ana’s way of communicating and Ben’s relationship with trust and control may highlight opposite sides of the same situation. You may find yourselves taking opposite positions even when you want the same thing. Day to day, this tends to come up in everyday conversations, messages and decisions about details for Ana, and in trust, privacy and who has the final say for Ben. With a 1.9° orb, this is likely to show up regularly once you know each other well. Taking turns leading can make the difference easier to work with. [[aspect:25]]\n- Ana’s way of meeting the world and Ben’s sense of responsibility may highlight opposite sides of the same situation. You may find yourselves taking opposite positions even when you want the same thing. You may notice it most around first impressions and how they come across to others for Ana, and commitments, schedules, money and long-term responsibilities for Ben. At 2.6°, this is a noticeable part of how you relate, if not the loudest. Look for the middle ground that keeps something from each side. [[aspect:26]]\n- Ana may want to address an issue immediately while Ben needs emotional breathing room. Try naming both the urgency and the need for a pause. Each person may see in the other something they underplay in themselves, which can feel like attraction one day and frustration the next. In daily life, watch for it around getting things started, disagreements and physical energy for Ana, and moods, comfort routines and how they settle down at home for Ben. At 3.6° it is a wider, background influence that may show up mainly under stress or in particular situations. [[aspect:27]]\n- Friction between Ana’s way of communicating and Ben’s way of communicating can make familiar situations feel urgent. The tension tends to be most useful when you treat it as a shared problem rather than a contest over who is right. In daily life, watch for it around everyday conversations, messages and decisions about details, for both of you. At 3.9°, this is a softer influence that may only surface now and then. Ask what a good outcome would look like for the other person before arguing for your own. [[aspect:28]]\n- Ana’s imagination and ideals and Ben’s way of expressing appreciation may highlight opposite sides of the same situation. Each person may see in the other something they underplay in themselves, which can feel like attraction one day and frustration the next. Day to day, this tends to come up in daydreams, creative projects, spirituality and blurry expectations for Ana, and in affection, shared pleasures and what they find beautiful or worth spending on for Ben. At 4.2°, this is a softer influence that may only surface now and then. Look for the middle ground that keeps something from each side. [[aspect:29]]\n- Ana’s way of taking action and Ben’s appetite for learning and growth may highlight opposite sides of the same situation. You may find yourselves taking opposite positions even when you want the same thing. You may notice it most around getting things started, disagreements and physical energy for Ana, and travel, learning, generosity and big plans for Ben. At 4.4° it is a wider, background influence that may show up mainly under stress or in particular situations. Try arguing the other person’s side for a minute before making your own case. [[aspect:30]]\n- Friction between Ana’s sense of identity and Ben’s way of communicating can make familiar situations feel urgent. It often shows up as two reasonable needs that can’t both be met at the same moment. In daily life, watch for it around the plans and choices that express who they are for Ana, and everyday conversations, messages and decisions about details for Ben. At 6.3°, this is a softer influence that may only surface now and then. Ask what a good outcome would look like for the other person before arguing for your own. [[aspect:31]]\n\n## Blending contacts\nThese conjunctions are where your charts overlap directly, for better and for worse.\n- Ana’s imagination and ideals and Ben’s need for independence can become closely entwined. That may feel energizing or crowded depending on how much room each person has to express their needs. When two points meet like this, each person tends to amplify the other, so the theme can grow louder than either of you expects. Day to day, this tends to come up in daydreams, creative projects, spirituality and blurry expectations for Ana, and in changes of plan, independence and new ideas for Ben. At 1.3°, this is a noticeable part of how you relate, if not the loudest. When it feels crowded, step back and let the other person take the lead for a while. [[aspect:7]]\n- Ana’s emotional needs and Ben’s appetite for learning and growth can become closely entwined. That may feel energizing or crowded depending on how much room each person has to express their needs. Because the two themes sit on top of each other, it can be hard to tell where one person’s influence ends and the other’s begins. In daily life, watch for it around moods, comfort routines and how they settle down at home for Ana, and travel, learning, generosity and big plans for Ben. At 1.4° it is a clear, steady thread in the relationship. Check in about whether this theme feels like something you share or something one of you is carrying for both. [[aspect:32]]\n- Ana’s way of taking action and Ben’s sense of responsibility can become closely entwined. That may feel energizing or crowded depending on how much room each person has to express their needs. Because the two themes sit on top of each other, it can be hard to tell where one person’s influence ends and the other’s begins. Day to day, this tends to come up in getting things started, disagreements and physical energy for Ana, and in commitments, schedules, money and long-term responsibilities for Ben. At 2.2° it is a clear, steady thread in the relationship. Check in about whether this theme feels like something you share or something one of you is carrying for both. [[aspect:33]]\n- Ana’s way of meeting the world and Ben’s sense of identity can become closely entwined. That may feel energizing or crowded depending on how much room each person has to express their needs. When two points meet like this, each person tends to amplify the other, so the theme can grow louder than either of you expects. In daily life, watch for it around first impressions and how they come across to others for Ana, and the plans and choices that express who they are for Ben. With a wider 4.1° orb, this tends to stay in the background unless something brings it forward. Name one area where you want to do this together and one where each of you keeps your own way. [[aspect:34]]\n- Ben’s way of being may feel familiar to Ana on an emotional level. There can be a sense of recognition, especially when each checks what the other actually needs. Because the two themes sit on top of each other, it can be hard to tell where one person’s influence ends and the other’s begins. In daily life, watch for it around moods, comfort routines and how they settle down at home for Ana, and the plans and choices that express who they are for Ben. At 5.7°, this is a softer influence that may only surface now and then. [[aspect:35]]\n- Ana’s way of taking action and Ben’s imagination and ideals can become closely entwined. That may feel energizing or crowded depending on how much room each person has to express their needs. This can feel like instant familiarity, though it may also mean you both reach for the same role at the same time. In daily life, watch for it around getting things started, disagreements and physical energy for Ana, and daydreams, creative projects, spirituality and blurry expectations for Ben. At 6.6° it is a wider, background influence that may show up mainly under stress or in particular situations. Check in about whether this theme feels like something you share or something one of you is carrying for both. [[aspect:36]]\n- Ana’s emotional needs and Ben’s emotional needs can become closely entwined. That may feel energizing or crowded depending on how much room each person has to express their needs. When two points meet like this, each person tends to amplify the other, so the theme can grow louder than either of you expects. Day to day, this tends to come up in moods, comfort routines and how they settle down at home for both of you. At 6.7° it is a wider, background influence that may show up mainly under stress or in particular situations. Check in about whether this theme feels like something you share or something one of you is carrying for both. [[aspect:37]]\n- Ana’s imagination and ideals and Ben’s imagination and ideals can become closely entwined. That may feel energizing or crowded depending on how much room each person has to express their needs. When two points meet like this, each person tends to amplify the other, so the theme can grow louder than either of you expects. In daily life, watch for it around daydreams, creative projects, spirituality and blurry expectations, for both of you. At 7.3° it is a wider, background influence that may show up mainly under stress or in particular situations. Check in about whether this theme feels like something you share or something one of you is carrying for both. [[aspect:38]]\n- Ana’s way of communicating and Ben’s way of taking action can become closely entwined. That may feel energizing or crowded depending on how much room each person has to express their needs. Because the two themes sit on top of each other, it can be hard to tell where one person’s influence ends and the other’s begins. Day to day, this tends to come up in everyday conversations, messages and decisions about details for Ana, and in getting things started, disagreements and physical energy for Ben. With a wider 7.4° orb, this tends to stay in the background unless something brings it forward. Name one area where you want to do this together and one where each of you keeps your own way. [[aspect:39]]\n\n## Chiron\nPosition data is unavailable in both charts.\n\n## North Node\n- Ana’s sense of responsibility may give Ben a low-pressure way to explore a new direction. A small shared experiment can make it easier to see what fits. It is likely to come up around commitments, schedules, money and long-term responsibilities. With an orb of just 0.1°, this is likely to be a defining thread of the relationship. [[aspect:1]]\n- Ben’s way of expressing appreciation may give Ana a low-pressure way to explore a new direction. A small shared experiment can make it easier to see what fits. It is likely to come up around affection, shared pleasures and what they find beautiful or worth spending on. At 1.5° it is a clear, steady thread in the relationship. [[aspect:40]]\n- Ben’s sense of identity may test which direction Ana wants to take. Distinguish a welcome challenge from pressure to change. You may notice it most around the plans and choices that express who they are. At 1.6° it is a clear, steady thread in the relationship. [[aspect:41]]\n- Ana’s relationship with trust and control may test which direction Ben wants to take. Distinguish a welcome challenge from pressure to change. You may notice it most around trust, privacy and who has the final say. With a 1.8° orb, this is likely to show up regularly once you know each other well. [[aspect:42]]\n- Ben’s way of meeting the world may test which direction Ana wants to take. Distinguish a welcome challenge from pressure to change. You may notice it most around first impressions and how they come across to others. At 3.9° it is a wider, background influence that may show up mainly under stress or in particular situations. [[aspect:43]]\n- Ana’s way of communicating may test which direction Ben wants to take. Distinguish a welcome challenge from pressure to change. Watch for it in everyday conversations, messages and decisions about details. With a wider 5.8° orb, this tends to stay in the background unless something brings it forward. [[aspect:44]]\n- Ben’s appetite for learning and growth may test which direction Ana wants to take. Distinguish a welcome challenge from pressure to change. It is likely to come up around travel, learning, generosity and big plans. With a wider 5.9° orb, this tends to stay in the background unless something brings it forward. [[aspect:45]]\n- Ben’s way of taking action may make a possible new direction feel more immediate to Ana. Let Ana choose how much of that direction to explore. Watch for it in getting things started, disagreements and physical energy. At 6.0°, this is a softer influence that may only surface now and then. [[aspect:46]]\n\n## House overlays\nHouse overlays show where one person’s planets fall in the other person’s houses: the parts of life each person activates for the other. They need an exact birth time, so they’re only shown for charts with a known time (charts saved at the 12:00 default are treated as unknown).\n### Ana’s planets in Ben’s houses (Whole Sign)\n- Ana’s Sun in Taurus (sense of identity) lands in Ben’s Taurus 10th house, which covers career, reputation and public goals. Ben is likely to feel Ana’s influence most in this area. Because Ana’s Sun is in the same sign as this house’s cusp, it tends to feel at home here for Ben. The 10th house is one of the four angular houses, so this overlay tends to be noticeable.\n- Ana’s Moon in Cancer (emotional needs) falls in Ben’s 12th house, which begins in Cancer: the part of life about privacy, rest, the unconscious and what stays behind the scenes. Ben is likely to feel Ana’s influence most in this area. Because Ana’s Moon is in the same sign as this house’s cusp, it tends to feel at home here for Ben.\n- Ana’s Mercury in Taurus (way of communicating) falls in Ben’s 10th house, which begins in Taurus: the part of life about career, reputation and public goals. Expect Ana to bring this side of Ben’s life into focus. Because Ana’s Mercury is in the same sign as this house’s cusp, it tends to feel at home here for Ben. The 10th house is one of the four angular houses, so this overlay tends to be noticeable.\n- In Ben’s chart, Ana’s Venus in Gemini (way of expressing appreciation) sits in the 11th house, on the Gemini cusp: friendships, groups and hopes for the future. This is where Ana tends to stir things up, or settle things down, for Ben. Because Ana’s Venus is in the same sign as this house’s cusp, it tends to feel at home here for Ben.\n- In Ben’s chart, Ana’s Mars in Capricorn (way of taking action) sits in the 6th house, on the Capricorn cusp: daily routines, work habits and health. Ben is likely to feel Ana’s influence most in this area. Because Ana’s Mars is in the same sign as this house’s cusp, it tends to feel at home here for Ben.\n- Ana’s Jupiter in Pisces (appetite for learning and growth) falls in Ben’s 8th house, which begins in Pisces: the part of life about intimacy, shared resources, trust and transformation. Ben is likely to feel Ana’s influence most in this area. Because Ana’s Jupiter is in the same sign as this house’s cusp, it tends to feel at home here for Ben.\n- In Ben’s chart, Ana’s Saturn in Sagittarius (sense of responsibility) sits in the 5th house, on the Sagittarius cusp: romance, fun, creativity and children. Ben is likely to feel Ana’s influence most in this area. Because Ana’s Saturn is in the same sign as this house’s cusp, it tends to feel at home here for Ben.\n- In Ben’s chart, Ana’s Uranus in Sagittarius (need for independence) sits in the 5th house, on the Sagittarius cusp: romance, fun, creativity and children. Ben is likely to feel Ana’s influence most in this area. Because Ana’s Uranus is in the same sign as this house’s cusp, it tends to feel at home here for Ben.\n- In Ben’s chart, Ana’s Neptune in Capricorn (imagination and ideals) sits in the 6th house, on the Capricorn cusp: daily routines, work habits and health. Ben is likely to feel Ana’s influence most in this area. Because Ana’s Neptune is in the same sign as this house’s cusp, it tends to feel at home here for Ben.\n- Ana’s Pluto in Scorpio (relationship with trust and control) lands in Ben’s Scorpio 4th house, which covers home, family and their sense of belonging. Ben is likely to feel Ana’s influence most in this area. Because Ana’s Pluto is in the same sign as this house’s cusp, it tends to feel at home here for Ben. The 4th house is one of the four angular houses, so this overlay tends to be noticeable.\n- In Ben’s chart, Ana’s North Node in Aries (developing sense of direction) sits in the 9th house, on the Aries cusp: beliefs, study, travel and the bigger picture. This is where Ana tends to stir things up, or settle things down, for Ben. Because Ana’s North Node is in the same sign as this house’s cusp, it tends to feel at home here for Ben.\n### Ben’s planets in Ana’s houses (Placidus)\n- Ben’s Sun in Cancer (sense of identity) falls in Ana’s 1st house, which begins in Cancer: the part of life about self-image, appearance and how they start things. Expect Ben to bring this side of Ana’s life into focus. Because Ben’s Sun is in the same sign as this house’s cusp, it tends to feel at home here for Ana. The 1st house is one of the four angular houses, so this overlay tends to be noticeable.\n- In Ana’s chart, Ben’s Moon in Cancer (emotional needs) sits in the 12th house, on the Gemini cusp: privacy, rest, the unconscious and what stays behind the scenes. Expect Ben to bring this side of Ana’s life into focus. Ben brings Cancer energy to an area Ana approaches with Gemini energy.\n- Ben’s Mercury in Leo (way of communicating) falls in Ana’s 2nd house, which begins in Leo: the part of life about money, possessions and what they value. This is where Ben tends to stir things up, or settle things down, for Ana. Because Ben’s Mercury is in the same sign as this house’s cusp, it tends to feel at home here for Ana.\n- In Ana’s chart, Ben’s Venus in Cancer (way of expressing appreciation) sits in the 12th house, on the Gemini cusp: privacy, rest, the unconscious and what stays behind the scenes. Ana is likely to feel Ben’s influence most in this area. Ben brings Cancer energy to an area Ana approaches with Gemini energy.\n- Ben’s Mars in Taurus (way of taking action) falls in Ana’s 11th house, which begins in Taurus: the part of life about friendships, groups and hopes for the future. Ana is likely to feel Ben’s influence most in this area. Because Ben’s Mars is in the same sign as this house’s cusp, it tends to feel at home here for Ana.\n- Ben’s Jupiter in Cancer (appetite for learning and growth) lands in Ana’s Gemini 12th house, which covers privacy, rest, the unconscious and what stays behind the scenes. Expect Ben to bring this side of Ana’s life into focus. Ben brings Cancer energy to an area Ana approaches with Gemini energy.\n- In Ana’s chart, Ben’s Saturn in Capricorn (sense of responsibility) sits in the 6th house, on the Sagittarius cusp: daily routines, work habits and health. Expect Ben to bring this side of Ana’s life into focus. Ben brings Capricorn energy to an area Ana approaches with Sagittarius energy.\n- In Ana’s chart, Ben’s Uranus in Capricorn (need for independence) sits in the 6th house, on the Sagittarius cusp: daily routines, work habits and health. Expect Ben to bring this side of Ana’s life into focus. Ben brings Capricorn energy to an area Ana approaches with Sagittarius energy.\n- Ben’s Neptune in Capricorn (imagination and ideals) lands in Ana’s Sagittarius 6th house, which covers daily routines, work habits and health. Expect Ben to bring this side of Ana’s life into focus. Ben brings Capricorn energy to an area Ana approaches with Sagittarius energy.\n- Ben’s Pluto in Scorpio (relationship with trust and control) lands in Ana’s Scorpio 5th house, which covers romance, fun, creativity and children. Expect Ben to bring this side of Ana’s life into focus. Because Ben’s Pluto is in the same sign as this house’s cusp, it tends to feel at home here for Ana.\n- In Ana’s chart, Ben’s North Node in Aquarius (developing sense of direction) sits in the 7th house, on the Capricorn cusp: close partnerships and one-to-one commitments. This is where Ben tends to stir things up, or settle things down, for Ana. Ben brings Aquarius energy to an area Ana approaches with Capricorn energy. The 7th house is one of the four angular houses, so this overlay tends to be noticeable.\n\n## What to try\nAsk how each of you prefers to give and receive affection, especially when your preferred pace differs.\n\nStart with your tightest challenge, [[aspect:5]]: Taking turns leading can make the difference easier to work with.",
+   "pros": [
+    "Ana’s sense of responsibility can bring out something constructive in Ben’s developing sense of direction when you choose to act together. [[aspect:1]]",
+    "Ana’s way of communicating and Ben’s imagination and ideals may fit together easily, creating a natural source of support. [[aspect:2]]",
+    "Ana’s imagination and ideals and Ben’s way of taking action may fit together easily, creating a natural source of support. [[aspect:3]]",
+    "Ana’s way of meeting the world and Ben’s appetite for learning and growth can reinforce each other when both people have room to contribute. [[aspect:4]]"
+   ],
+   "cons": [
+    "Ana’s relationship with trust and control and Ben’s way of taking action may pull in different directions. Make space for both perspectives. [[aspect:5]]",
+    "The connection between Ana’s way of meeting the world and Ben’s appetite for learning and growth may feel intense. Give each other room to respond at a different pace. [[aspect:4]]",
+    "Ana’s emotional needs and Ben’s sense of responsibility may pull in different directions. Make space for both perspectives. [[aspect:6]]",
+    "The connection between Ana’s imagination and ideals and Ben’s need for independence may feel intense. Give each other room to respond at a different pace. [[aspect:7]]"
+   ],
+   "aspects": [
+    {
+     "a": "Saturn",
+     "b": "North Node",
+     "aspect": "sextile",
+     "orb": 0.1
+    },
+    {
+     "a": "Mercury",
+     "b": "Neptune",
+     "aspect": "trine",
+     "orb": 0.3
+    },
+    {
+     "a": "Neptune",
+     "b": "Mars",
+     "aspect": "trine",
+     "orb": 0.3
+    },
+    {
+     "a": "Ascendant",
+     "b": "Jupiter",
+     "aspect": "conjunction",
+     "orb": 0.3
+    },
+    {
+     "a": "Pluto",
+     "b": "Mars",
+     "aspect": "opposition",
+     "orb": 0.2
+    },
+    {
+     "a": "Moon",
+     "b": "Saturn",
+     "aspect": "opposition",
+     "orb": 0.9
+    },
+    {
+     "a": "Neptune",
+     "b": "Uranus",
+     "aspect": "conjunction",
+     "orb": 1.3
+    },
+    {
+     "a": "Sun",
+     "b": "Jupiter",
+     "aspect": "sextile",
+     "orb": 0.6
+    },
+    {
+     "a": "Pluto",
+     "b": "Uranus",
+     "aspect": "sextile",
+     "orb": 1.3
+    },
+    {
+     "a": "Sun",
+     "b": "Saturn",
+     "aspect": "trine",
+     "orb": 1.7
+    },
+    {
+     "a": "Jupiter",
+     "b": "Moon",
+     "aspect": "trine",
+     "orb": 1.9
+    },
+    {
+     "a": "Mercury",
+     "b": "Moon",
+     "aspect": "sextile",
+     "orb": 2.7
+    },
+    {
+     "a": "Jupiter",
+     "b": "Pluto",
+     "aspect": "trine",
+     "orb": 2.7
+    },
+    {
+     "a": "Saturn",
+     "b": "Ascendant",
+     "aspect": "trine",
+     "orb": 3.7
+    },
+    {
+     "a": "Jupiter",
+     "b": "Saturn",
+     "aspect": "sextile",
+     "orb": 3.9
+    },
+    {
+     "a": "Pluto",
+     "b": "Venus",
+     "aspect": "trine",
+     "orb": 4.2
+    },
+    {
+     "a": "Venus",
+     "b": "Mercury",
+     "aspect": "sextile",
+     "orb": 4.3
+    },
+    {
+     "a": "Mars",
+     "b": "Pluto",
+     "aspect": "sextile",
+     "orb": 4.4
+    },
+    {
+     "a": "Uranus",
+     "b": "Mercury",
+     "aspect": "trine",
+     "orb": 4.5
+    },
+    {
+     "a": "Sun",
+     "b": "Sun",
+     "aspect": "sextile",
+     "orb": 4.9
+    },
+    {
+     "a": "Jupiter",
+     "b": "Neptune",
+     "aspect": "sextile",
+     "orb": 4.9
+    },
+    {
+     "a": "Jupiter",
+     "b": "Jupiter",
+     "aspect": "trine",
+     "orb": 6.2
+    },
+    {
+     "a": "Mercury",
+     "b": "Uranus",
+     "aspect": "trine",
+     "orb": 6.4
+    },
+    {
+     "a": "Pluto",
+     "b": "Ascendant",
+     "aspect": "square",
+     "orb": 1.8
+    },
+    {
+     "a": "Mercury",
+     "b": "Pluto",
+     "aspect": "opposition",
+     "orb": 1.9
+    },
+    {
+     "a": "Ascendant",
+     "b": "Saturn",
+     "aspect": "opposition",
+     "orb": 2.6
+    },
+    {
+     "a": "Mars",
+     "b": "Moon",
+     "aspect": "opposition",
+     "orb": 3.6
+    },
+    {
+     "a": "Mercury",
+     "b": "Mercury",
+     "aspect": "square",
+     "orb": 3.9
+    },
+    {
+     "a": "Neptune",
+     "b": "Venus",
+     "aspect": "opposition",
+     "orb": 4.2
+    },
+    {
+     "a": "Mars",
+     "b": "Jupiter",
+     "aspect": "opposition",
+     "orb": 4.4
+    },
+    {
+     "a": "Sun",
+     "b": "Mercury",
+     "aspect": "square",
+     "orb": 6.3
+    },
+    {
+     "a": "Moon",
+     "b": "Jupiter",
+     "aspect": "conjunction",
+     "orb": 1.4
+    },
+    {
+     "a": "Mars",
+     "b": "Saturn",
+     "aspect": "conjunction",
+     "orb": 2.2
+    },
+    {
+     "a": "Ascendant",
+     "b": "Sun",
+     "aspect": "conjunction",
+     "orb": 4.1
+    },
+    {
+     "a": "Moon",
+     "b": "Sun",
+     "aspect": "conjunction",
+     "orb": 5.7
+    },
+    {
+     "a": "Mars",
+     "b": "Neptune",
+     "aspect": "conjunction",
+     "orb": 6.6
+    },
+    {
+     "a": "Moon",
+     "b": "Moon",
+     "aspect": "conjunction",
+     "orb": 6.7
+    },
+    {
+     "a": "Neptune",
+     "b": "Neptune",
+     "aspect": "conjunction",
+     "orb": 7.3
+    },
+    {
+     "a": "Mercury",
+     "b": "Mars",
+     "aspect": "conjunction",
+     "orb": 7.4
+    },
+    {
+     "a": "North Node",
+     "b": "Venus",
+     "aspect": "sextile",
+     "orb": 1.5
+    },
+    {
+     "a": "North Node",
+     "b": "Sun",
+     "aspect": "square",
+     "orb": 1.6
+    },
+    {
+     "a": "Pluto",
+     "b": "North Node",
+     "aspect": "square",
+     "orb": 1.8
+    },
+    {
+     "a": "North Node",
+     "b": "Ascendant",
+     "aspect": "square",
+     "orb": 3.9
+    },
+    {
+     "a": "Mercury",
+     "b": "North Node",
+     "aspect": "square",
+     "orb": 5.8
+    },
+    {
+     "a": "North Node",
+     "b": "Jupiter",
+     "aspect": "square",
+     "orb": 5.9
+    },
+    {
+     "a": "North Node",
+     "b": "Mars",
+     "aspect": "conjunction",
+     "orb": 6
+    }
+   ],
+   "readingSource": "library"
+  },
+  "anaNoon": {
+   "summary": "## Overview\nAna and Noon share 35 major contacts between their charts: 14 supportive, 13 challenging and 8 blending (conjunctions). Ease and friction are fairly balanced, so the relationship is likely to feel comfortable in some areas and demanding in others.\nThe tightest contact is [[aspect:5]]. Below, every contact is described, closest first.\n\n## Closest contacts\n- Friction between Ana’s way of meeting the world and Noon’s way of communicating can make familiar situations feel urgent. This kind of friction can wear on you when ignored, and build real trust when it is worked through. Day to day, this tends to come up in first impressions and how they come across to others for Ana, and in everyday conversations, messages and decisions about details for Noon. This is a very close contact (0.1°), so it may be one of the first things either of you notices. Ask what a good outcome would look like for the other person before arguing for your own. [[aspect:5]]\n- Ana’s way of communicating and Noon’s relationship with trust and control may highlight opposite sides of the same situation. You may find yourselves taking opposite positions even when you want the same thing. Day to day, this tends to come up in everyday conversations, messages and decisions about details for Ana, and in trust, privacy and who has the final say for Noon. With an orb of just 0.7°, this is likely to be a defining thread of the relationship. Taking turns leading can make the difference easier to work with. [[aspect:6]]\n- Friction between Ana’s imagination and ideals and Noon’s way of expressing appreciation can make familiar situations feel urgent. This kind of friction can wear on you when ignored, and build real trust when it is worked through. In daily life, watch for it around daydreams, creative projects, spirituality and blurry expectations for Ana, and affection, shared pleasures and what they find beautiful or worth spending on for Noon. With an orb of just 0.8°, this is likely to be a defining thread of the relationship. Slow the exchange down long enough to name what each person needs before trying to fix it. [[aspect:7]]\n- Noon may start by explaining a problem while Ana wants the feeling behind it to be heard. Ask whether the moment calls for listening or for finding a solution. This kind of friction can wear on you when ignored, and build real trust when it is worked through. In daily life, watch for it around moods, comfort routines and how they settle down at home for Ana, and everyday conversations, messages and decisions about details for Noon. At 1.8°, this is a noticeable part of how you relate, if not the loudest. [[aspect:8]]\n- Ana’s way of communicating and Noon’s sense of identity may highlight opposite sides of the same situation. It works like a seesaw: when one person leans one way, the other may feel pulled the opposite way. Day to day, this tends to come up in everyday conversations, messages and decisions about details for Ana, and in the plans and choices that express who they are for Noon. With a 2.5° orb, this is likely to show up regularly once you know each other well. Taking turns leading can make the difference easier to work with. [[aspect:9]]\n\n## Supportive contacts\nThese trines and sextiles are where things tend to flow. They are easy to overlook, so they are worth naming.\n- Ana’s relationship with trust and control offers an opening for Noon’s imagination and ideals. It rarely forces itself on you, so it is easy to miss unless you look for it. In daily life, watch for it around trust, privacy and who has the final say for Ana, and daydreams, creative projects, spirituality and blurry expectations for Noon. At 2.5°, this is a noticeable part of how you relate, if not the loudest. Make a simple shared plan that gives this connection something to do. [[aspect:10]]\n- Ana’s need for independence offers an opening for Noon’s way of communicating. It rarely forces itself on you, so it is easy to miss unless you look for it. Day to day, this tends to come up in changes of plan, independence and new ideas for Ana, and in everyday conversations, messages and decisions about details for Noon. At 2.7°, this is a noticeable part of how you relate, if not the loudest. Make a simple shared plan that gives this connection something to do. [[aspect:11]]\n- Ana’s sense of responsibility offers an opening for Noon’s way of expressing appreciation. Unlike an easier flow, this connection usually comes to life only when one of you makes the first move, through an invitation, a shared task or a small experiment. In daily life, watch for it around commitments, schedules, money and long-term responsibilities for Ana, and affection, shared pleasures and what they find beautiful or worth spending on for Noon. With a 2.8° orb, this is likely to show up regularly once you know each other well. Pick one small thing to try together this week and see how it feels. [[aspect:12]]\n- There may be a quiet ease between Ana’s way of expressing appreciation and Noon’s way of communicating. It tends to work in the background, smoothing things over without either of you having to try very hard. In daily life, watch for it around affection, shared pleasures and what they find beautiful or worth spending on for Ana, and everyday conversations, messages and decisions about details for Noon. With a 2.9° orb, this is likely to show up regularly once you know each other well. Notice what already works here and say out loud what you appreciate about it. [[aspect:13]]\n- There may be a quiet ease between Ana’s need for independence and Noon’s emotional needs. It tends to work in the background, smoothing things over without either of you having to try very hard. In daily life, watch for it around changes of plan, independence and new ideas for Ana, and moods, comfort routines and how they settle down at home for Noon. At 4.6° it is a wider, background influence that may show up mainly under stress or in particular situations. Lean on this connection when other parts of the relationship feel harder. [[aspect:14]]\n- Ana’s way of expressing appreciation offers an opening for Noon’s emotional needs. Unlike an easier flow, this connection usually comes to life only when one of you makes the first move, through an invitation, a shared task or a small experiment. Day to day, this tends to come up in affection, shared pleasures and what they find beautiful or worth spending on for Ana, and in moods, comfort routines and how they settle down at home for Noon. At 4.7° it is a wider, background influence that may show up mainly under stress or in particular situations. Say yes to the next small invitation that touches this part of your lives. [[aspect:15]]\n- There may be a quiet ease between Ana’s way of communicating and Noon’s imagination and ideals. This kind of contact usually needs little effort, which is a gift but also means it can be taken for granted. Day to day, this tends to come up in everyday conversations, messages and decisions about details for Ana, and in daydreams, creative projects, spirituality and blurry expectations for Noon. At 5.1°, this is a softer influence that may only surface now and then. Turn this ease into a habit, such as a regular plan that draws on it. [[aspect:16]]\n- There may be a quiet ease between Ana’s appetite for learning and growth and Noon’s relationship with trust and control. This kind of contact usually needs little effort, which is a gift but also means it can be taken for granted. In daily life, watch for it around travel, learning, generosity and big plans for Ana, and trust, privacy and who has the final say for Noon. With a wider 5.2° orb, this tends to stay in the background unless something brings it forward. Notice what already works here and say out loud what you appreciate about it. [[aspect:17]]\n- There may be a quiet ease between Ana’s way of meeting the world and Noon’s way of taking action. This is the kind of contact that makes time together feel natural, especially on ordinary days. In daily life, watch for it around first impressions and how they come across to others for Ana, and getting things started, disagreements and physical energy for Noon. With a wider 6.0° orb, this tends to stay in the background unless something brings it forward. Notice what already works here and say out loud what you appreciate about it. [[aspect:18]]\n\n## Challenging contacts\nThese squares and oppositions are where you are most likely to rub against each other. They are also where the relationship can grow the most.\n- Friction between Ana’s sense of identity and Noon’s emotional needs can make familiar situations feel urgent. It often shows up as two reasonable needs that can’t both be met at the same moment. You may notice it most around the plans and choices that express who they are for Ana, and moods, comfort routines and how they settle down at home for Noon. With a 2.8° orb, this is likely to show up regularly once you know each other well. Slow the exchange down long enough to name what each person needs before trying to fix it. [[aspect:19]]\n- Ana’s sense of responsibility and Noon’s appetite for learning and growth may highlight opposite sides of the same situation. Each person may see in the other something they underplay in themselves, which can feel like attraction one day and frustration the next. In daily life, watch for it around commitments, schedules, money and long-term responsibilities for Ana, and travel, learning, generosity and big plans for Noon. With a wider 3.7° orb, this tends to stay in the background unless something brings it forward. Taking turns leading can make the difference easier to work with. [[aspect:20]]\n- Friction between Ana’s way of taking action and Noon’s way of communicating can make familiar situations feel urgent. It often shows up as two reasonable needs that can’t both be met at the same moment. You may notice it most around getting things started, disagreements and physical energy for Ana, and everyday conversations, messages and decisions about details for Noon. With a wider 4.8° orb, this tends to stay in the background unless something brings it forward. Slow the exchange down long enough to name what each person needs before trying to fix it. [[aspect:21]]\n- Friction between Ana’s imagination and ideals and Noon’s way of taking action can make familiar situations feel urgent. The tension tends to be most useful when you treat it as a shared problem rather than a contest over who is right. Day to day, this tends to come up in daydreams, creative projects, spirituality and blurry expectations for Ana, and in getting things started, disagreements and physical energy for Noon. At 5.4° it is a wider, background influence that may show up mainly under stress or in particular situations. When it flares up, agree on a time to come back to it rather than settling it in the heat of the moment. [[aspect:22]]\n- Ana’s way of expressing appreciation and Noon’s need for independence may highlight opposite sides of the same situation. It works like a seesaw: when one person leans one way, the other may feel pulled the opposite way. You may notice it most around affection, shared pleasures and what they find beautiful or worth spending on for Ana, and changes of plan, independence and new ideas for Noon. With a wider 7.1° orb, this tends to stay in the background unless something brings it forward. Taking turns leading can make the difference easier to work with. [[aspect:23]]\n- Ana’s way of expressing appreciation and Noon’s sense of responsibility may highlight opposite sides of the same situation. Each person may see in the other something they underplay in themselves, which can feel like attraction one day and frustration the next. You may notice it most around affection, shared pleasures and what they find beautiful or worth spending on for Ana, and commitments, schedules, money and long-term responsibilities for Noon. At 7.8°, this is a softer influence that may only surface now and then. Look for the middle ground that keeps something from each side. [[aspect:24]]\n\n## Blending contacts\nThese conjunctions are where your charts overlap directly, for better and for worse.\n- Ana’s imagination and ideals and Noon’s imagination and ideals can become closely entwined. That may feel energizing or crowded depending on how much room each person has to express their needs. When two points meet like this, each person tends to amplify the other, so the theme can grow louder than either of you expects. In daily life, watch for it around daydreams, creative projects, spirituality and blurry expectations, for both of you. At 2.5° it is a clear, steady thread in the relationship. Check in about whether this theme feels like something you share or something one of you is carrying for both. [[aspect:4]]\n- Ana’s relationship with trust and control and Noon’s sense of identity can become closely entwined. That may feel energizing or crowded depending on how much room each person has to express their needs. When two points meet like this, each person tends to amplify the other, so the theme can grow louder than either of you expects. You may notice it most around trust, privacy and who has the final say for Ana, and the plans and choices that express who they are for Noon. At 5.1°, this is a softer influence that may only surface now and then. When it feels crowded, step back and let the other person take the lead for a while. [[aspect:25]]\n- Ana’s imagination and ideals and Noon’s sense of responsibility can become closely entwined. That may feel energizing or crowded depending on how much room each person has to express their needs. This can feel like instant familiarity, though it may also mean you both reach for the same role at the same time. In daily life, watch for it around daydreams, creative projects, spirituality and blurry expectations for Ana, and commitments, schedules, money and long-term responsibilities for Noon. With a wider 6.4° orb, this tends to stay in the background unless something brings it forward. Name one area where you want to do this together and one where each of you keeps your own way. [[aspect:26]]\n- Ana’s need for independence and Noon’s need for independence can become closely entwined. That may feel energizing or crowded depending on how much room each person has to express their needs. When two points meet like this, each person tends to amplify the other, so the theme can grow louder than either of you expects. You may notice it most around changes of plan, independence and new ideas, for both of you. At 7.0° it is a wider, background influence that may show up mainly under stress or in particular situations. Check in about whether this theme feels like something you share or something one of you is carrying for both. [[aspect:27]]\n- Ana’s imagination and ideals and Noon’s need for independence can become closely entwined. That may feel energizing or crowded depending on how much room each person has to express their needs. When two points meet like this, each person tends to amplify the other, so the theme can grow louder than either of you expects. Day to day, this tends to come up in daydreams, creative projects, spirituality and blurry expectations for Ana, and in changes of plan, independence and new ideas for Noon. At 7.0°, this is a softer influence that may only surface now and then. When it feels crowded, step back and let the other person take the lead for a while. [[aspect:28]]\n- Ana’s relationship with trust and control and Noon’s relationship with trust and control can become closely entwined. That may feel energizing or crowded depending on how much room each person has to express their needs. Because the two themes sit on top of each other, it can be hard to tell where one person’s influence ends and the other’s begins. In daily life, watch for it around trust, privacy and who has the final say, for both of you. With a wider 7.0° orb, this tends to stay in the background unless something brings it forward. Name one area where you want to do this together and one where each of you keeps your own way. [[aspect:29]]\n- Ana’s need for independence and Noon’s sense of responsibility can become closely entwined. That may feel energizing or crowded depending on how much room each person has to express their needs. This can feel like instant familiarity, though it may also mean you both reach for the same role at the same time. You may notice it most around changes of plan, independence and new ideas for Ana, and commitments, schedules, money and long-term responsibilities for Noon. At 7.6°, this is a softer influence that may only surface now and then. When it feels crowded, step back and let the other person take the lead for a while. [[aspect:30]]\n\n## Chiron\nPosition data is unavailable in both charts.\n\n## North Node\n- Noon’s sense of responsibility may support a direction Ana is already curious about. Notice which parts of that encouragement feel genuinely useful. It is likely to come up around commitments, schedules, money and long-term responsibilities. This is a very close contact (0.6°), so it may be one of the first things either of you notices. [[aspect:1]]\n- Ana’s way of communicating may give Noon a low-pressure way to explore a new direction. A small shared experiment can make it easier to see what fits. You may notice it most around everyday conversations, messages and decisions about details. With an orb of just 0.7°, this is likely to be a defining thread of the relationship. [[aspect:2]]\n- Noon’s need for independence may support a direction Ana is already curious about. Notice which parts of that encouragement feel genuinely useful. It is likely to come up around changes of plan, independence and new ideas. With a 1.3° orb, this is likely to show up regularly once you know each other well. [[aspect:3]]\n- Noon’s emotional needs may support a direction Ana is already curious about. Notice which parts of that encouragement feel genuinely useful. You may notice it most around moods, comfort routines and how they settle down at home. At 3.7° it is a wider, background influence that may show up mainly under stress or in particular situations. [[aspect:31]]\n- Ana’s sense of responsibility may test which direction Noon wants to take. Distinguish a welcome challenge from pressure to change. Watch for it in commitments, schedules, money and long-term responsibilities. At 5.0°, this is a softer influence that may only surface now and then. [[aspect:32]]\n- Ana’s appetite for learning and growth may make a possible new direction feel more immediate to Noon. Let Noon choose how much of that direction to explore. Watch for it in travel, learning, generosity and big plans. With a wider 5.3° orb, this tends to stay in the background unless something brings it forward. [[aspect:33]]\n- Noon’s way of communicating may draw Ana toward familiar ways of responding while Ana is exploring something new. Consider which familiar habits still serve the relationship. You may notice it most around everyday conversations, messages and decisions about details. With a wider 5.5° orb, this tends to stay in the background unless something brings it forward. [[aspect:34]]\n- Ana’s relationship with trust and control may support a direction Noon is already curious about. Notice which parts of that encouragement feel genuinely useful. Watch for it in trust, privacy and who has the final say. At 6.9° it is a wider, background influence that may show up mainly under stress or in particular situations. [[aspect:35]]\n\n## House overlays\nHouse overlays show where one person’s planets fall in the other person’s houses: the parts of life each person activates for the other. They need an exact birth time, so they’re only shown for charts with a known time (charts saved at the 12:00 default are treated as unknown).\nNoon’s birth time isn’t known (charts saved at 12:00 are treated as unknown), so Ana’s planets can’t be placed in Noon’s houses, and Noon’s Ascendant is left out.\n### Noon’s planets in Ana’s houses (Placidus)\nNoon’s Moon is left out because it moves too fast to place without a birth time.\n- In Ana’s chart, Noon’s Sun in Scorpio (sense of identity) sits in the 5th house, on the Scorpio cusp: romance, fun, creativity and children. This is where Noon tends to stir things up, or settle things down, for Ana. Because Noon’s Sun is in the same sign as this house’s cusp, it tends to feel at home here for Ana.\n- Noon’s Mercury in Libra (way of communicating) falls in Ana’s 4th house, which begins in Virgo: the part of life about home, family and their sense of belonging. Ana is likely to feel Noon’s influence most in this area. Noon brings Libra energy to an area Ana approaches with Virgo energy. The 4th house is one of the four angular houses, so this overlay tends to be noticeable.\n- Noon’s Venus in Libra (way of expressing appreciation) lands in Ana’s Virgo 4th house, which covers home, family and their sense of belonging. Ana is likely to feel Noon’s influence most in this area. Noon brings Libra energy to an area Ana approaches with Virgo energy. The 4th house is one of the four angular houses, so this overlay tends to be noticeable.\n- Noon’s Mars in Aries (way of taking action) falls in Ana’s 10th house, which begins in Pisces: the part of life about career, reputation and public goals. Ana is likely to feel Noon’s influence most in this area. Noon brings Aries energy to an area Ana approaches with Pisces energy. The 10th house is one of the four angular houses, so this overlay tends to be noticeable.\n- Noon’s Jupiter in Gemini (appetite for learning and growth) falls in Ana’s 11th house, which begins in Taurus: the part of life about friendships, groups and hopes for the future. This is where Noon tends to stir things up, or settle things down, for Ana. Noon brings Gemini energy to an area Ana approaches with Taurus energy.\n- Noon’s Saturn in Sagittarius (sense of responsibility) falls in Ana’s 6th house, which begins in Sagittarius: the part of life about daily routines, work habits and health. Ana is likely to feel Noon’s influence most in this area. Because Noon’s Saturn is in the same sign as this house’s cusp, it tends to feel at home here for Ana.\n- Noon’s Uranus in Sagittarius (need for independence) falls in Ana’s 6th house, which begins in Sagittarius: the part of life about daily routines, work habits and health. Ana is likely to feel Noon’s influence most in this area. Because Noon’s Uranus is in the same sign as this house’s cusp, it tends to feel at home here for Ana.\n- Noon’s Neptune in Capricorn (imagination and ideals) falls in Ana’s 6th house, which begins in Sagittarius: the part of life about daily routines, work habits and health. This is where Noon tends to stir things up, or settle things down, for Ana. Noon brings Capricorn energy to an area Ana approaches with Sagittarius energy.\n- In Ana’s chart, Noon’s Pluto in Scorpio (relationship with trust and control) sits in the 5th house, on the Scorpio cusp: romance, fun, creativity and children. This is where Noon tends to stir things up, or settle things down, for Ana. Because Noon’s Pluto is in the same sign as this house’s cusp, it tends to feel at home here for Ana.\n- Noon’s North Node in Pisces (developing sense of direction) falls in Ana’s 9th house, which begins in Aquarius: the part of life about beliefs, study, travel and the bigger picture. Ana is likely to feel Noon’s influence most in this area. Noon brings Pisces energy to an area Ana approaches with Aquarius energy.\n\n## What to try\nAsk how each of you prefers to give and receive affection, especially when your preferred pace differs.\n\nStart with your tightest challenge, [[aspect:5]]: Ask what a good outcome would look like for the other person before arguing for your own.",
+   "pros": [
+    "Ana’s developing sense of direction and Noon’s sense of responsibility may fit together easily, creating a natural source of support. [[aspect:1]]",
+    "Ana’s way of communicating can bring out something constructive in Noon’s developing sense of direction when you choose to act together. [[aspect:2]]",
+    "Ana’s developing sense of direction and Noon’s need for independence may fit together easily, creating a natural source of support. [[aspect:3]]",
+    "Ana’s imagination and ideals and Noon’s imagination and ideals can reinforce each other when both people have room to contribute. [[aspect:4]]"
+   ],
+   "cons": [
+    "Ana’s way of meeting the world and Noon’s way of communicating may work at cross-purposes, especially when decisions have to be made quickly. [[aspect:5]]",
+    "Ana’s way of communicating and Noon’s relationship with trust and control may pull in different directions. Make space for both perspectives. [[aspect:6]]",
+    "Ana’s imagination and ideals and Noon’s way of expressing appreciation may work at cross-purposes, especially when decisions have to be made quickly. [[aspect:7]]",
+    "Ana’s emotional needs and Noon’s way of communicating may work at cross-purposes, especially when decisions have to be made quickly. [[aspect:8]]"
+   ],
+   "aspects": [
+    {
+     "a": "North Node",
+     "b": "Saturn",
+     "aspect": "trine",
+     "orb": 0.6
+    },
+    {
+     "a": "Mercury",
+     "b": "North Node",
+     "aspect": "sextile",
+     "orb": 0.7
+    },
+    {
+     "a": "North Node",
+     "b": "Uranus",
+     "aspect": "trine",
+     "orb": 1.3
+    },
+    {
+     "a": "Neptune",
+     "b": "Neptune",
+     "aspect": "conjunction",
+     "orb": 2.5
+    },
+    {
+     "a": "Ascendant",
+     "b": "Mercury",
+     "aspect": "square",
+     "orb": 0.1
+    },
+    {
+     "a": "Mercury",
+     "b": "Pluto",
+     "aspect": "opposition",
+     "orb": 0.7
+    },
+    {
+     "a": "Neptune",
+     "b": "Venus",
+     "aspect": "square",
+     "orb": 0.8
+    },
+    {
+     "a": "Moon",
+     "b": "Mercury",
+     "aspect": "square",
+     "orb": 1.8
+    },
+    {
+     "a": "Mercury",
+     "b": "Sun",
+     "aspect": "opposition",
+     "orb": 2.5
+    },
+    {
+     "a": "Pluto",
+     "b": "Neptune",
+     "aspect": "sextile",
+     "orb": 2.5
+    },
+    {
+     "a": "Uranus",
+     "b": "Mercury",
+     "aspect": "sextile",
+     "orb": 2.7
+    },
+    {
+     "a": "Saturn",
+     "b": "Venus",
+     "aspect": "sextile",
+     "orb": 2.8
+    },
+    {
+     "a": "Venus",
+     "b": "Mercury",
+     "aspect": "trine",
+     "orb": 2.9
+    },
+    {
+     "a": "Uranus",
+     "b": "Moon",
+     "aspect": "trine",
+     "orb": 4.6
+    },
+    {
+     "a": "Venus",
+     "b": "Moon",
+     "aspect": "sextile",
+     "orb": 4.7
+    },
+    {
+     "a": "Mercury",
+     "b": "Neptune",
+     "aspect": "trine",
+     "orb": 5.1
+    },
+    {
+     "a": "Jupiter",
+     "b": "Pluto",
+     "aspect": "trine",
+     "orb": 5.2
+    },
+    {
+     "a": "Ascendant",
+     "b": "Mars",
+     "aspect": "trine",
+     "orb": 6
+    },
+    {
+     "a": "Sun",
+     "b": "Moon",
+     "aspect": "square",
+     "orb": 2.8
+    },
+    {
+     "a": "Saturn",
+     "b": "Jupiter",
+     "aspect": "opposition",
+     "orb": 3.7
+    },
+    {
+     "a": "Mars",
+     "b": "Mercury",
+     "aspect": "square",
+     "orb": 4.8
+    },
+    {
+     "a": "Neptune",
+     "b": "Mars",
+     "aspect": "square",
+     "orb": 5.4
+    },
+    {
+     "a": "Venus",
+     "b": "Uranus",
+     "aspect": "opposition",
+     "orb": 7.1
+    },
+    {
+     "a": "Venus",
+     "b": "Saturn",
+     "aspect": "opposition",
+     "orb": 7.8
+    },
+    {
+     "a": "Pluto",
+     "b": "Sun",
+     "aspect": "conjunction",
+     "orb": 5.1
+    },
+    {
+     "a": "Neptune",
+     "b": "Saturn",
+     "aspect": "conjunction",
+     "orb": 6.4
+    },
+    {
+     "a": "Uranus",
+     "b": "Uranus",
+     "aspect": "conjunction",
+     "orb": 7
+    },
+    {
+     "a": "Neptune",
+     "b": "Uranus",
+     "aspect": "conjunction",
+     "orb": 7
+    },
+    {
+     "a": "Pluto",
+     "b": "Pluto",
+     "aspect": "conjunction",
+     "orb": 7
+    },
+    {
+     "a": "Uranus",
+     "b": "Saturn",
+     "aspect": "conjunction",
+     "orb": 7.6
+    },
+    {
+     "a": "North Node",
+     "b": "Moon",
+     "aspect": "trine",
+     "orb": 3.7
+    },
+    {
+     "a": "Saturn",
+     "b": "North Node",
+     "aspect": "square",
+     "orb": 5
+    },
+    {
+     "a": "Jupiter",
+     "b": "North Node",
+     "aspect": "conjunction",
+     "orb": 5.3
+    },
+    {
+     "a": "North Node",
+     "b": "Mercury",
+     "aspect": "opposition",
+     "orb": 5.5
+    },
+    {
+     "a": "Pluto",
+     "b": "North Node",
+     "aspect": "trine",
+     "orb": 6.9
+    }
+   ],
+   "readingSource": "library"
+  }
+ }
+}

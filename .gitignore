@@ -4,3 +4,7 @@ node_modules
 build
 .react-router
 dist
+
+# Playwright
+/test-results/
+/playwright-report/
