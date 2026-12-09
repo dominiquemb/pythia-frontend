@@ -15,8 +15,9 @@ test("the Help form sends the message, email and page to FormSubmit", async ({ p
   await dialog.getByLabel("Question or issue").fill("Testing the help form.");
   await dialog.getByRole("button", { name: /send/i }).click();
 
-  await expect(dialog.getByText("Message sent.", { exact: false })).toBeVisible();
-  expect(posted).not.toBeNull();
+  // FormSubmit is slow in real life, so the form posts in the background and then confirms.
+  await expect.poll(() => posted, { timeout: 15_000 }).not.toBeNull();
+  await expect(dialog.getByText("Message sent.", { exact: false })).toBeVisible({ timeout: 15_000 });
   expect(posted!.url).toBe("https://formsubmit.co/d@dominique.cc");
   const fields = new URLSearchParams(posted!.body);
   expect(Object.fromEntries(fields)).toMatchObject({
