@@ -13,5 +13,6 @@ export default [
     route("chart-viewer", "./routes/chart-viewer.tsx"),
     route("compare", "./routes/compare.tsx"),
     route("profile", "./routes/profile.tsx"),
+    route("meet", "./routes/meet.tsx"),
   ]),
 ] satisfies RouteConfig;
