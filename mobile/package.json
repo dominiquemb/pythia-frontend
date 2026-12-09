@@ -1,0 +1,37 @@
+{
+  "name": "pythia-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start --port 8084",
+    "ios": "expo run:ios --port 8084",
+    "android": "expo run:android --port 8084",
+    "configure": "node configure.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@noble/ciphers": "1.3.0",
+    "@noble/hashes": "1.8.0",
+    "@supabase/supabase-js": "2.86.0",
+    "base64-js": "1.5.1",
+    "expo": "~54.0.33",
+    "expo-crypto": "~15.0.8",
+    "expo-document-picker": "~14.0.8",
+    "expo-file-system": "~19.0.21",
+    "expo-secure-store": "~15.0.8",
+    "expo-status-bar": "~3.0.9",
+    "expo-web-browser": "~15.0.10",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-svg": "15.12.1",
+    "react-native-url-polyfill": "2.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.1.10",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.2"
+  }
+}
