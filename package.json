@@ -7,7 +7,8 @@
     "dev": "react-router dev",
     "start": "react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc",
-    "deploy": "npm run build && rsync -az --delete --exclude _redirects build/client/ ubuntu@dominique.cc:/var/www/pythia-astrology/"
+    "deploy": "npm run build && rsync -az --delete --exclude _redirects build/client/ ubuntu@dominique.cc:/var/www/pythia-astrology/",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@react-router/node": "^7.7.1",
@@ -22,6 +23,7 @@
     "react-router-dom": "^7.8.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.58.2",
     "@react-router/dev": "^7.7.1",
     "@types/luxon": "^3.7.1",
     "@types/node": "^20.11.24",
