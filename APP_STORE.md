@@ -22,6 +22,18 @@ Backend: `https://dominique.cc/astrology/api` · Auth/data: Supabase `dldezknths
 
 GitHub sign-in is hidden unless `EXPO_PUBLIC_ENABLE_GITHUB=true`. Keep it off for v1: offering it would trigger guideline 4.8, which requires adding Sign in with Apple.
 
+
+## 0b. User messaging (Meet tab, added 2026-12-09) and App Review
+
+The Meet tab lets members with a public profile find each other and send direct messages. Guideline 1.2 (user-generated content) is covered by:
+- **Report** (reason list, optional last message attached) and **Block** inside every conversation; reporting also blocks. Server: `POST /api/meet/reports`, `/api/meet/blocks/:id` (pythia-api `meet.js`). Reports are logged in the `user_reports` table and the server log; someone must review them.
+- A visible notice on the Meet tab: no tolerance for objectionable content or abusive users, plus the contact d@dominique.cc.
+- Messaging needs a public profile (display name and birth chart), rate limits, and no messaging between blocked pairs. Account deletion removes messages, blocks and reports.
+- Privacy policy has a "Meet people and messages" section (messages are not end-to-end encrypted).
+
+Notes for App Review (paste into App Review Information): "The Meet tab is optional. To try it, sign in with the demo account, open Meet > My profile, pick the saved chart, switch on Public profile and save. A second public member, Danny, appears under Discover. Every conversation has Report and Block. Reports are reviewed by the developer."
+Also answer the age rating questions for user-generated content / messaging accordingly (likely 12+ or higher), and update the App Privacy label: add **User Content > Messages** (linked to user, App Functionality, not tracking).
+
 ## 1b. Steps that need you
 
 **Supabase** (dashboard → project dldezknthsmgskwvhqtk → Authentication → URL Configuration):
