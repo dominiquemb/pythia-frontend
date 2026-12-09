@@ -86,16 +86,30 @@ export default function Compare() {
     const meEvent = me?.chartEventId ? `event:${me.chartEventId}` : null;
     const withUser = params.get("with");
     const eventParam = params.get("event");
-    let target = withUser ? `user:${withUser}` : eventParam ? `event:${eventParam}` : null;
-    if (target && (!has(target) || target === meEvent)) target = null;
-    const defaultA = has("me") ? "me" : options.find((o) => o.value !== target)?.value || "";
-    setA((cur) => cur || defaultA);
-    setB((cur) => {
-      if (cur) return cur;
-      if (target) return target;
-      const skip = new Set([defaultA, defaultA === "me" ? meEvent : null]);
-      return options.find((o) => !skip.has(o.value))?.value || "";
-    });
+    const eventTarget = eventParam ? `event:${eventParam}` : null;
+    const userTarget = withUser ? `user:${withUser}` : null;
+    const firstOther = (skip: (string | null)[]) => options.find((o) => !skip.includes(o.value))?.value || "";
+    let defA = "", defB = "";
+    if (userTarget && has(userTarget)) {
+      // Comparing you with a member: you first, them second.
+      defA = has("me") ? "me" : firstOther([userTarget]);
+      defB = userTarget;
+    } else if (eventTarget && has(eventTarget)) {
+      // The chart whose Compare button was clicked is the subject (first); second is you, else someone else.
+      if (eventTarget === meEvent) {
+        defA = "me";
+        defB = firstOther(["me", meEvent]);
+      } else {
+        defA = eventTarget;
+        defB = has("me") ? "me" : firstOther([eventTarget]);
+      }
+    } else {
+      defA = has("me") ? "me" : options[0]?.value || "";
+      defB = firstOther([defA, defA === "me" ? meEvent : null]);
+    }
+    const explicit = (userTarget && has(userTarget)) || (eventTarget && has(eventTarget));
+    setA((cur) => (explicit ? defA : cur || defA));
+    setB((cur) => (explicit ? defB : cur || defB));
   }, [options, params, me]);
 
   // Hands the comparison to the main chat page as a new conversation.
