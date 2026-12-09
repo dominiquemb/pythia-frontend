@@ -20,7 +20,7 @@ export default function Login() {
           key={String(signUp)}
           supabaseClient={supabase}
           appearance={{ theme: ThemeSupa }}
-          providers={["github"]}
+          providers={[]}
           view={signUp ? "sign_up" : "sign_in"}
           showLinks={false}
         />
