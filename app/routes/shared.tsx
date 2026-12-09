@@ -60,6 +60,11 @@ export default function SharedComparison() {
               right={{ label: data.labelB, photo: data.photoB }}
               pros={data.pros || []} cons={data.cons || []} state="done" renderText={aspectLinks.renderText}
             />
+            {data.readingSource === "library" && (
+              <p role="note" className="rounded-lg border border-indigo-800 bg-indigo-950/60 px-4 py-3 text-sm text-indigo-100">
+  No AI was used to create this comparison chart or its descriptions. They are built from Pythia’s interpretation library and the calculated aspects between the two charts.
+</p>
+            )}
             <article className="space-y-3 rounded-xl bg-gray-800 p-6 shadow-2xl shadow-indigo-900/50 sm:p-8">
               <h1 className="font-serif text-3xl font-bold">{data.labelA} ✦ {data.labelB}</h1>
               <p className="text-sm text-indigo-300">
