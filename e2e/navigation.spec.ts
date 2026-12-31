@@ -25,3 +25,8 @@ test("the Synastry button is next to the history charts button and opens Compare
   await expect(page.getByLabel("First chart")).toBeVisible();
   await expect(page.getByLabel("Second chart")).toBeVisible();
 });
+
+test("the support page offers the source code", async ({ page }) => {
+  await page.goto("/support");
+  await expect(page.getByRole("link", { name: "the server" })).toHaveAttribute("href", "https://github.com/dominiquemb/pythia-api");
+});

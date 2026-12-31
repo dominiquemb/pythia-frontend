@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
 import { DateTime } from "luxon";
 import { commonTimezones } from "../lib/timezones";
+import { SOURCE_URL } from "../lib/legal";
 import { useEncryption } from "../lib/EncryptionContext";
 
 // --- TypeScript Types ---
@@ -209,6 +210,9 @@ const HamburgerMenu = ({ onLogout }) => {
           </a>
           <a href="/plus" className="block w-full text-left px-4 py-3 text-sm text-gray-100 hover:bg-gray-700">
             Pythia Plus
+          </a>
+          <a href={SOURCE_URL} target="_blank" rel="noreferrer" className="block w-full text-left px-4 py-3 text-sm text-gray-100 hover:bg-gray-700">
+            Source code
           </a>
           <button
             onClick={() => {

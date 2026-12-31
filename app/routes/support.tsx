@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { SUPPORT_EMAIL } from "../lib/legal";
+import { SOURCE_URL, SUPPORT_EMAIL, WEBSITE_SOURCE_URL } from "../lib/legal";
 
 export function meta() {
   return [{ title: "Support · Pythia" }];
@@ -49,6 +49,14 @@ export default function Support() {
           <div>
             <dt className="font-semibold text-white">Why do answers take a while?</dt>
             <dd>Pythia calculates your chart, then an AI model writes the answer. This usually takes 10–30 seconds.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-white">Is Pythia open source?</dt>
+            <dd>
+              Yes, under the GNU AGPL license. You can read, copy and change the code
+              for <a className="text-indigo-300 underline" href={SOURCE_URL}>the server</a> and <a className="text-indigo-300 underline" href={WEBSITE_SOURCE_URL}>the website</a>.
+              Pythia uses the Swiss Ephemeris and Stellium for its calculations.
+            </dd>
           </div>
         </dl>
         <p><Link className="text-indigo-300 underline" to="/privacy">Privacy policy</Link> · <Link className="text-indigo-300 underline" to="/home">Pythia home</Link></p>

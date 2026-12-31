@@ -1,5 +1,10 @@
 # Pythia frontend
 
+The website for [Pythia](https://pythia-astrology.com). The server is in [pythia-api](https://github.com/dominiquemb/pythia-api).
+
+Copyright (C) 2025-2026 dominiquemb. Free software under the GNU Affero General Public License, version 3 only,
+with no warranty. See [LICENSE](LICENSE).
+
 Live at https://pythia-astrology.com, served by Apache on the dominique.cc server
 (`/var/www/pythia-astrology`, vhost `/etc/apache2/sites-available/pythia-astrology.conf`, Let's Encrypt via certbot).
 
