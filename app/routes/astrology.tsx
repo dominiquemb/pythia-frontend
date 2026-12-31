@@ -143,55 +143,58 @@ const getPointOnCircle = (
 
 // --- Navigation ---
 
+// Every button in the row has the same height, whether its name takes one line or two.
+const TAB = 'flex items-center justify-center text-center px-4 py-2 rounded-lg transition font-medium';
+const TAB_IDLE = 'bg-gray-700 text-gray-300 hover:bg-gray-600';
 const TabNav = ({ activeTab, onChange }: { activeTab: 'chat' | 'chart', onChange: (tab: 'chat' | 'chart') => void }) => (
-  <div className="flex items-center justify-center gap-2 p-4 border-b border-gray-700">
+  <div className="grid grid-cols-2 gap-2 border-b border-gray-700 p-4 sm:grid-cols-4 lg:flex lg:items-stretch lg:justify-center">
     <button
       onClick={() => onChange('chat')}
-      className={`px-6 py-2 rounded-lg transition font-medium ${
+      className={`${TAB} ${
         activeTab === 'chat'
           ? 'bg-indigo-600 text-white'
-          : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+          : TAB_IDLE
       }`}
     >
       Astrology Chat
     </button>
     <a
       href="/meet"
-      className="px-6 py-2 rounded-lg transition font-medium bg-gray-700 text-gray-300 hover:bg-gray-600"
+      className={`${TAB} ${TAB_IDLE}`}
     >
       Meet People
     </a>
     <button
       onClick={() => onChange('chart')}
-      className={`px-6 py-2 rounded-lg transition font-medium ${
+      className={`${TAB} col-span-2 ${
         activeTab === 'chart'
           ? 'bg-indigo-600 text-white'
-          : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+          : TAB_IDLE
       }`}
     >
       Slidable Ephemeris History Charts
     </button>
     <a
       href="/compare"
-      className="px-6 py-2 rounded-lg transition font-medium bg-gray-700 text-gray-300 hover:bg-gray-600"
+      className={`${TAB} ${TAB_IDLE}`}
     >
       Synastry
     </a>
     <a
       href="/releasing"
-      className="px-6 py-2 rounded-lg transition font-medium bg-gray-700 text-gray-300 hover:bg-gray-600"
+      className={`${TAB} ${TAB_IDLE}`}
     >
       Zodiacal Releasing
     </a>
     <a
       href="/monthly-horoscope"
-      className="px-6 py-2 rounded-lg transition font-medium bg-gray-700 text-gray-300 hover:bg-gray-600"
+      className={`${TAB} ${TAB_IDLE}`}
     >
       Monthly Horoscope
     </a>
     <a
       href="/horoscopes"
-      className="px-6 py-2 rounded-lg transition font-medium bg-gray-700 text-gray-300 hover:bg-gray-600"
+      className={`${TAB} ${TAB_IDLE}`}
     >
       Yearly Horoscope
     </a>
