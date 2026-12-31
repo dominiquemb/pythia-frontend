@@ -183,6 +183,12 @@ const TabNav = ({ activeTab, onChange }: { activeTab: 'chat' | 'chart', onChange
     >
       Zodiacal Releasing
     </a>
+    <a
+      href="/horoscopes"
+      className="px-6 py-2 rounded-lg transition font-medium bg-gray-700 text-gray-300 hover:bg-gray-600"
+    >
+      2027 Horoscope
+    </a>
   </div>
 );
 
@@ -204,6 +210,9 @@ const HamburgerMenu = ({ onLogout }) => {
           </a>
           <a href="/releasing" className="block w-full text-left px-4 py-3 text-sm text-gray-100 hover:bg-gray-700">
             Zodiacal releasing
+          </a>
+          <a href="/horoscopes" className="block w-full text-left px-4 py-3 text-sm text-gray-100 hover:bg-gray-700">
+            2027 horoscope
           </a>
           <a href="/profile" className="block w-full text-left px-4 py-3 text-sm text-gray-100 hover:bg-gray-700">
             Your profile
@@ -2056,7 +2065,7 @@ export default function App() {
   // Tab state
   const [activeTab, setActiveTab] = useState<'chat' | 'chart'>('chat');
   // Set when the user arrives from a comparison with "Have questions? Ask AI".
-  const [askAbout, setAskAbout] = useState<{ kind?: "releasing"; labelA: string; labelB: string; context: string; eventIds: number[] } | null>(null);
+  const [askAbout, setAskAbout] = useState<{ kind?: "releasing" | "horoscope"; labelA: string; labelB: string; context: string; eventIds: number[] } | null>(null);
   const askConsumed = useRef(false);
 
   // Chat mode state
@@ -2702,7 +2711,7 @@ export default function App() {
 
       // Only the model sees the comparison reading; the saved message stays just the user's question.
       const comparisonBlock = askAbout && !currentConversationId && historyBlocks.length === 0
-        ? [`${askAbout.kind === "releasing" ? `Zodiacal releasing report the user is asking about (${askAbout.labelA})` : `Comparison reading the user is asking about (${askAbout.labelA} and ${askAbout.labelB})`}:\n${askAbout.context}`]
+        ? [`${askAbout.kind === "horoscope" ? `2027 horoscope the user is asking about (${askAbout.labelA})` : askAbout.kind === "releasing" ? `Zodiacal releasing report the user is asking about (${askAbout.labelA})` : `Comparison reading the user is asking about (${askAbout.labelA} and ${askAbout.labelB})`}:\n${askAbout.context}`]
         : [];
       const allContextBlocks = [...comparisonBlock, ...historyBlocks, `User: ${modelUserQuestion}`];
       const finalUserMessageForModel = `Context:\n${allContextBlocks.join("\n----\n")}${prefetchedTransitTable}`;
@@ -2826,8 +2835,8 @@ export default function App() {
           {askAbout && activeTab === 'chat' && !currentConversationId && (
             <div role="status" className="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-800 bg-indigo-950 px-6 py-3 text-sm text-indigo-100">
               <span>
-                {askAbout.kind === "releasing" ? <>New chat about the releasing report for {askAbout.labelA}.</> : <>New chat about your comparison: {askAbout.labelA} ✦ {askAbout.labelB}.</>}
-                {askAbout.eventIds.length ? (askAbout.kind === "releasing" ? " The chart is selected below." : " Their charts are selected below.") : ""} Type your question and Pythia will answer with the reading in mind.
+                {askAbout.kind === "horoscope" ? <>New chat about the 2027 horoscope for {askAbout.labelA}.</> : askAbout.kind === "releasing" ? <>New chat about the releasing report for {askAbout.labelA}.</> : <>New chat about your comparison: {askAbout.labelA} ✦ {askAbout.labelB}.</>}
+                {askAbout.eventIds.length ? (askAbout.kind ? " The chart is selected below." : " Their charts are selected below.") : ""} Type your question and Pythia will answer with the reading in mind.
               </span>
               <button type="button" className="underline" onClick={() => setAskAbout(null)}>Dismiss</button>
             </div>

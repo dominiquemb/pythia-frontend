@@ -24,7 +24,7 @@ export default function Privacy() {
           <li>Files or images you choose to attach to a question.</li>
           <li>A daily count of questions, used to apply usage limits.</li>
           <li>Your profile, if you create one: display name, bio, what you’re looking for, and which saved chart is you.</li>
-          <li>Chart comparisons and releasing reports you make, so you can see them again later.</li>
+          <li>Chart comparisons, releasing reports and horoscopes you make, so you can see them again later.</li>
           <li>If you subscribe to Pythia Plus: your subscription’s status and end date. We never see your full card number.</li>
         </ul>
         <p>We don’t collect your device’s location, contacts or advertising identifier, and we don’t use analytics or advertising trackers.</p>

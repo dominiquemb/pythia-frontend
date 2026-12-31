@@ -15,6 +15,7 @@ export default [
     route("profile", "./routes/profile.tsx"),
     route("meet", "./routes/meet.tsx"),
     route("releasing", "./routes/releasing.tsx"),
+    route("horoscopes", "./routes/horoscopes.tsx"),
     route("plus", "./routes/plus.tsx"),
   ]),
 ] satisfies RouteConfig;
