@@ -75,20 +75,21 @@ export default function PlusPage() {
             <p className="mt-2 text-gray-300">Your own zodiacal releasing periods, calculated from your chart.</p>
           </header>
 
-          {welcome && <p role="status" className="rounded-lg bg-emerald-900/40 p-3 text-emerald-100">Welcome to Pythia Plus! Ask about your zodiacal releasing in Astrology Chat.</p>}
+          {welcome && <p role="status" className="rounded-lg bg-emerald-900/40 p-3 text-emerald-100">Welcome to Pythia Plus! <Link to="/releasing" className="underline">Make your first releasing report</Link>.</p>}
 
           <ul className="list-disc space-y-2 pl-6 text-gray-200">
             <li>The chapters of your life from the Lots of Spirit and Fortune, with real start and end dates</li>
             <li>Your peak periods and “loosing of the bond” turning points</li>
-            <li>The shorter periods for the year ahead</li>
+            <li>Detailed reports with a timeline for any dates you choose, from a few weeks to a whole life</li>
           </ul>
-          <p className="text-sm text-gray-400">Include a chart with an accurate birth time when you ask. Everything else in Pythia stays free.</p>
+          <p className="text-sm text-gray-400">You need a saved chart with an accurate birth time. Everything else in Pythia stays free.</p>
 
           {!status && !error && <p role="status" className="text-gray-300">Loading…</p>}
 
           {status?.isPlus && (
             <div className="space-y-4 rounded-lg border border-gray-700 p-4">
               <p className="font-semibold">You have Pythia Plus.</p>
+              <Link to="/releasing" className="block text-indigo-300 underline">Open zodiacal releasing</Link>
               {sub && (
                 <p className="text-gray-300">
                   {sub.status === "past_due"
