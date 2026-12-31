@@ -146,6 +146,36 @@ const getPointOnCircle = (
 // Every button in the row has the same height, whether its name takes one line or two.
 const TAB = 'flex items-center justify-center text-center px-4 py-2 rounded-lg transition font-medium';
 const TAB_IDLE = 'bg-gray-700 text-gray-300 hover:bg-gray-600';
+/** Both horoscopes behind one button. Closes on Escape, on a click elsewhere, or when focus moves on. */
+const HoroscopeMenu = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!isOpen) return;
+    const onPointer = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setIsOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setIsOpen(false); button.current?.focus(); } };
+    document.addEventListener('pointerdown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('pointerdown', onPointer); document.removeEventListener('keydown', onKey); };
+  }, [isOpen]);
+  const item = 'block px-4 py-3 text-gray-100 hover:bg-gray-700 focus:bg-gray-700';
+  return (
+    <div ref={box} className="relative col-span-2 flex" onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setIsOpen(false); }}>
+      <button ref={button} type="button" aria-expanded={isOpen} aria-controls="horoscope-menu" onClick={() => setIsOpen(!isOpen)} className={`${TAB} ${TAB_IDLE} w-full gap-2`}>
+        Horoscope
+        <svg aria-hidden="true" viewBox="0 0 12 8" className={`h-2 w-3 transition-transform ${isOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 1.5 6 6.5 11 1.5" /></svg>
+      </button>
+      {isOpen && (
+        <div id="horoscope-menu" className="absolute right-0 top-full z-20 mt-2 w-full min-w-56 overflow-hidden rounded-lg border border-gray-600 bg-gray-800 shadow-xl">
+          <a href="/monthly-horoscope" className={item}>Monthly Horoscope</a>
+          <a href="/horoscopes" className={item}>Yearly Horoscope</a>
+        </div>
+      )}
+    </div>
+  );
+};
+
 const TabNav = ({ activeTab, onChange }: { activeTab: 'chat' | 'chart', onChange: (tab: 'chat' | 'chart') => void }) => (
   <div className="grid grid-cols-2 gap-2 border-b border-gray-700 p-4 sm:grid-cols-4 lg:flex lg:items-stretch lg:justify-center">
     <button
@@ -186,18 +216,7 @@ const TabNav = ({ activeTab, onChange }: { activeTab: 'chat' | 'chart', onChange
     >
       Zodiacal Releasing
     </a>
-    <a
-      href="/monthly-horoscope"
-      className={`${TAB} ${TAB_IDLE}`}
-    >
-      Monthly Horoscope
-    </a>
-    <a
-      href="/horoscopes"
-      className={`${TAB} ${TAB_IDLE}`}
-    >
-      Yearly Horoscope
-    </a>
+    <HoroscopeMenu />
   </div>
 );
 

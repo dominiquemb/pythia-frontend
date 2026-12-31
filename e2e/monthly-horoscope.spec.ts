@@ -43,5 +43,6 @@ test("Ask AI opens a chat about the month, and the main page links here", async 
   await open(page);
   await page.getByRole("button", { name: "Ask AI in a new chat" }).click();
   await expect(page.getByText(/New chat about the monthly horoscope for Ana/)).toBeVisible();
+  await page.getByRole("button", { name: "Horoscope", exact: true }).click();
   await expect(page.getByRole("link", { name: "Monthly Horoscope", exact: true })).toHaveAttribute("href", "/monthly-horoscope");
 });

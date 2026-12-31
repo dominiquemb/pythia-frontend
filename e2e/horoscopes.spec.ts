@@ -46,5 +46,6 @@ test("Ask AI opens a chat about the horoscope, and the main page links here", as
   await page.getByRole("button", { name: "Ana, 2027", exact: true }).click();
   await page.getByRole("button", { name: "Ask AI in a new chat" }).click();
   await expect(page.getByText(/New chat about the yearly horoscope for Ana/)).toBeVisible();
+  await page.getByRole("button", { name: "Horoscope", exact: true }).click();
   await expect(page.getByRole("link", { name: "Yearly Horoscope", exact: true })).toHaveAttribute("href", "/horoscopes");
 });
