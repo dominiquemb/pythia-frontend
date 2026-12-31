@@ -12,7 +12,7 @@ async function open(page: Page, { isPlus = true, saved = [] as unknown[] } = {})
     "GET /horoscopes": { isPlus, years: [2027], reports: saved }, "POST /horoscopes": horoscope,
   });
   await page.goto("/horoscopes");
-  await expect(page.getByRole("heading", { name: "Your 2027 horoscope" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Yearly Horoscope", exact: true })).toBeVisible();
   return calls;
 }
 
@@ -45,6 +45,6 @@ test("Ask AI opens a chat about the horoscope, and the main page links here", as
   await open(page, { saved: [horoscope] });
   await page.getByRole("button", { name: "Ana, 2027", exact: true }).click();
   await page.getByRole("button", { name: "Ask AI in a new chat" }).click();
-  await expect(page.getByText(/New chat about the 2027 horoscope for Ana/)).toBeVisible();
-  await expect(page.getByRole("link", { name: "2027 Horoscope", exact: true })).toHaveAttribute("href", "/horoscopes");
+  await expect(page.getByText(/New chat about the yearly horoscope for Ana/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Yearly Horoscope", exact: true })).toHaveAttribute("href", "/horoscopes");
 });

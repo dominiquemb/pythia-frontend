@@ -72,13 +72,13 @@ export default function PlusPage() {
         <section className="space-y-5 rounded-xl bg-gray-800 p-6 shadow-2xl shadow-indigo-900/50 sm:p-8">
           <header>
             <h1 className="font-serif text-3xl font-bold">Pythia Plus</h1>
-            <p className="mt-2 text-gray-300">A personal horoscope for 2027 and your zodiacal releasing reports, both calculated from your own chart.</p>
+            <p className="mt-2 text-gray-300">Your Yearly Horoscope for 2027 and your zodiacal releasing reports, both calculated from your own chart.</p>
           </header>
 
-          {welcome && <p role="status" className="rounded-lg bg-emerald-900/40 p-3 text-emerald-100">Welcome to Pythia Plus! <Link to="/horoscopes" className="underline">Get your 2027 horoscope</Link> or <Link to="/releasing" className="underline">make a releasing report</Link>.</p>}
+          {welcome && <p role="status" className="rounded-lg bg-emerald-900/40 p-3 text-emerald-100">Welcome to Pythia Plus! <Link to="/horoscopes" className="underline">Get your Yearly Horoscope</Link> or <Link to="/releasing" className="underline">make a releasing report</Link>.</p>}
 
           <ul className="list-disc space-y-2 pl-6 text-gray-200">
-            <li>Your 2027 horoscope: love, work, money and wellbeing, then every month, with your own key dates</li>
+            <li>Your Yearly Horoscope for 2027: love, work, money and wellbeing, then every month, with your own key dates</li>
             <li>The chapters of your life from the Lots of Spirit and Fortune, with real start and end dates</li>
             <li>Your peak periods and “loosing of the bond” turning points</li>
             <li>Detailed reports with a timeline for any dates you choose, from a few weeks to a whole life</li>
@@ -90,7 +90,7 @@ export default function PlusPage() {
           {status?.isPlus && (
             <div className="space-y-4 rounded-lg border border-gray-700 p-4">
               <p className="font-semibold">You have Pythia Plus.</p>
-              <Link to="/horoscopes" className="block text-indigo-300 underline">Open your 2027 horoscope</Link>
+              <Link to="/horoscopes" className="block text-indigo-300 underline">Open your Yearly Horoscope</Link>
               <Link to="/releasing" className="block text-indigo-300 underline">Open zodiacal releasing</Link>
               {sub && (
                 <p className="text-gray-300">

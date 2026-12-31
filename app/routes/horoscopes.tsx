@@ -7,7 +7,7 @@ import { apiFetch, type Profile, type SavedEvent } from "../lib/api";
 export const handle = { requiresSession: true };
 
 export function meta() {
-  return [{ title: "Your 2027 horoscope · Pythia" }];
+  return [{ title: "Yearly Horoscope · Pythia" }];
 }
 
 type Influence = { when: string; text: string; detail: string };
@@ -113,9 +113,9 @@ export default function Horoscopes() {
 
         <section className="space-y-5 rounded-xl bg-gray-800 p-6 shadow-2xl shadow-indigo-900/50 sm:p-8">
           <header>
-            <h1 className="font-serif text-3xl font-bold">Your {YEAR} horoscope</h1>
+            <h1 className="font-serif text-3xl font-bold">Yearly Horoscope</h1>
             <p className="mt-2 text-gray-300">
-              A horoscope for the whole year, made from your own birth chart rather than your sun sign. It covers love,
+              A horoscope for the whole of {YEAR}, made from your own birth chart rather than your sun sign. It covers love,
               work, money and wellbeing, and then every month in turn, with the dates that matter to you.
             </p>
           </header>
