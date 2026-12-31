@@ -198,6 +198,9 @@ const HamburgerMenu = ({ onLogout }) => {
           <a href="/profile" className="block w-full text-left px-4 py-3 text-sm text-gray-100 hover:bg-gray-700">
             Your profile
           </a>
+          <a href="/plus" className="block w-full text-left px-4 py-3 text-sm text-gray-100 hover:bg-gray-700">
+            Pythia Plus
+          </a>
           <button
             onClick={() => {
               onLogout();

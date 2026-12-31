@@ -25,6 +25,7 @@ export default function Privacy() {
           <li>A daily count of questions, used to apply usage limits.</li>
           <li>Your profile, if you create one: display name, bio, what you’re looking for, and which saved chart is you.</li>
           <li>Chart comparisons you run, so you can see them again later.</li>
+          <li>If you subscribe to Pythia Plus: your subscription’s status and end date. We never see your full card number.</li>
         </ul>
         <p>We don’t collect your device’s location, contacts or advertising identifier, and we don’t use analytics or advertising trackers.</p>
 
@@ -58,6 +59,7 @@ export default function Privacy() {
             <strong>Google Cloud Vertex AI (Gemini)</strong>: receives your question, the chart details you include
             and any attachments to generate an answer. Google doesn’t use this data to train its models.
           </li>
+          <li><strong>Stripe</strong>: takes Pythia Plus payments on the website and receives your email address and payment details.</li>
           <li><strong>Pythia’s server</strong> (run by us): hosts the website and stores your saved charts and chat history.</li>
         </ul>
         <p>The iOS app asks for your consent before your first question is sent to the AI provider.</p>

@@ -33,6 +33,13 @@ export default function Support() {
             </dd>
           </div>
           <div>
+            <dt className="font-semibold text-white">How do I cancel Pythia Plus?</dt>
+            <dd>
+              If you subscribed on the website, open <Link className="text-indigo-300 underline" to="/plus">Pythia Plus</Link> and
+              choose <strong>Manage or cancel subscription</strong>. You keep Plus until the end of the month you paid for.
+            </dd>
+          </div>
+          <div>
             <dt className="font-semibold text-white">I forgot my encryption passphrase.</dt>
             <dd>
               Use the recovery key you saved when you turned on encryption. We can’t recover encrypted chats
