@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-export type ReleasingPeriod = { sign: string; start: string; end: string; fromFortune: number | null; loosing: boolean };
+export type ReleasingPeriod = { sign: string; start: string; end: string; fromFortune: number | null; loosing: boolean; note?: string };
 export type ReleasingLot = { sign: string; startSign: string; l1: ReleasingPeriod[]; l2: ReleasingPeriod[]; l3: ReleasingPeriod[] };
 
 export const longDate = (iso: string) =>
@@ -48,12 +48,12 @@ export function ReleasingTimeline({ lots, from, to }: { lots: Record<string, Rel
         {([["Peak period", PEAK], ["Active period", ANGULAR], ["Quieter period", ORDINARY]] as const).map(([name, color]) => (
           <li key={name} className="flex items-center gap-2"><span aria-hidden className="inline-block h-3 w-3 rounded-sm" style={{ background: color }} />{name}</li>
         ))}
-        <li><span aria-hidden>↯</span> Loosing of the bond</li>
+        <li><span aria-hidden>↯</span> Turning point (loosing of the bond)</li>
       </ul>
 
       {Object.entries(lots).map(([lot, r]) => (
         <div key={lot} className="space-y-2">
-          <h3 className="font-semibold">{lot === "Spirit" ? "Spirit: career and direction" : "Fortune: body and circumstances"}</h3>
+          <h3 className="font-semibold">{lot === "Spirit" ? "Work and direction (Spirit)" : "Body, money and circumstances (Fortune)"}</h3>
           <div className="relative space-y-2">
             {ROWS.map(([row, name]) => r[row].length > 0 && (
               <div key={row}>
@@ -86,8 +86,8 @@ export function ReleasingTimeline({ lots, from, to }: { lots: Record<string, Rel
       </div>
       <p role="status" className="min-h-12 rounded-lg bg-gray-900 p-3 text-sm text-gray-200">
         {active
-          ? <><strong>{active.p.sign}, {longDate(active.p.start)} to {longDate(active.p.end)}</strong><br />{active.lot}, {active.row.toLowerCase()}: {meaning(active.p)}</>
-          : `Point at or tap a period for its dates.${nowAt !== null ? " The white line is today." : ""}`}
+          ? <><strong>{active.p.sign}, {longDate(active.p.start)} to {longDate(active.p.end)}</strong>{active.p.note && <><br />{active.p.note}</>}<br /><span className="text-gray-400">{active.lot}, {active.row.toLowerCase()}: {meaning(active.p)}</span></>
+          : `Point at or tap a period to see what it is about.${nowAt !== null ? " The white line is today." : ""}`}
       </p>
     </section>
   );

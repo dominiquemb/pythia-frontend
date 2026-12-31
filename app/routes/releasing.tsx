@@ -11,13 +11,13 @@ export function meta() {
   return [{ title: "Zodiacal releasing · Pythia" }];
 }
 
-type KeyDate = { lot: string; level: number; sign: string; start: string; end: string; kind: "peak" | "loosing" | "chapter" };
+type KeyDate = { lot: string; level: number; sign: string; start: string; end: string; kind: "peak" | "loosing" | "chapter"; note?: string };
 type Report = {
   id: number; eventId: number; label: string; from: string; to: string; focus: string; createdAt: string;
   summary?: string; lots?: Record<string, ReleasingLot>; keyDates?: KeyDate[]; readingSource?: "library" | "ai";
 };
 
-const FOCUS: Record<string, string> = { both: "Spirit and Fortune", spirit: "Spirit: career and direction", fortune: "Fortune: body and circumstances" };
+const FOCUS: Record<string, string> = { both: "Spirit and Fortune", spirit: "Work and direction (Spirit)", fortune: "Body, money and circumstances (Fortune)" };
 const LEVEL = ["", "chapter", "sub-period", "short period"];
 const LIFE_YEARS = 99;
 
@@ -122,7 +122,7 @@ export default function Releasing() {
     sessionStorage.setItem("pythia-ask-ai", JSON.stringify({
       kind: "releasing", labelA: report.label, labelB: "",
       eventIds: events.some((e) => e.event_id === report.eventId) ? [report.eventId] : [],
-      context: `Zodiacal releasing, ${report.from} to ${report.to}\n${report.summary || ""}`.slice(0, 8000),
+      context: `Zodiacal releasing, ${report.from} to ${report.to}\n${report.summary || ""}`.slice(0, 20000),
     }));
     navigate("/");
   }
@@ -229,7 +229,7 @@ export default function Releasing() {
               <h2 className="font-serif text-2xl font-bold">Full report</h2>
               <p className="text-sm text-indigo-300">{FOCUS[result.focus] || result.focus} · {result.readingSource === "ai" ? "AI report" : "Library report"}</p>
               {result.readingSource === "library" && <p role="note" className="rounded-lg border border-indigo-800 bg-indigo-950/60 px-4 py-3 text-sm text-indigo-100">No AI was used to write this report. It is built from Pythia’s interpretation library and the periods calculated for this chart.</p>}
-              <SimpleMarkdown text={result.summary || "This report couldn't be opened."} />
+              <SimpleMarkdown sections text={result.summary || "This report couldn't be opened."} />
               <div className="flex flex-wrap items-center gap-3 rounded-lg border border-indigo-700 bg-indigo-950 p-4">
                 <p className="flex-1 text-sm text-indigo-100">Have questions about this report? Ask the AI.</p>
                 <button type="button" onClick={() => askAI(result)} className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold hover:bg-indigo-700">Ask AI in a new chat</button>
@@ -282,7 +282,8 @@ function Highlights({ report }: { report: Report }) {
               {items.map((d) => (
                 <li key={[d.lot, d.level, d.kind, d.start].join()} className="text-sm">
                   <strong className="block text-white">{d.kind === "peak" ? `${longDate(d.start)} to ${longDate(d.end)}` : longDate(d.start)}</strong>
-                  <span className="text-gray-300">
+                  {d.note && <span className="block text-gray-200">{d.note}</span>}
+                  <span className="text-gray-400">
                     {d.lot}: {d.kind === "chapter" ? `${d.sign} chapter begins` : d.kind === "loosing" ? `loosing of the bond into ${d.sign}` : `${d.sign} ${LEVEL[d.level]}`}
                   </span>
                 </li>

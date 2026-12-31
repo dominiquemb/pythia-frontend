@@ -31,7 +31,8 @@ test("a member chooses dates and gets a detailed report with a timeline", async 
   const timeline = page.getByRole("region", { name: "Timeline" });
   const first = timeline.getByRole("button").first();
   await first.click();
-  await expect(timeline.getByRole("status")).toContainText(reports.short.lots.Spirit.l1[0].sign);
+  await expect(timeline.getByRole("status")).toContainText(reports.short.lots.Spirit.l1[0].note);
+  for (const name of ["In short", "Dates to circle", "What the astrology words mean"]) await expect(page.getByRole("heading", { name })).toBeVisible();
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/short.png`, fullPage: true });
 });
 

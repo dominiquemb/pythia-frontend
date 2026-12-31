@@ -13,7 +13,8 @@ function inline(text: string, renderText: RenderText): ReactNode[] {
   });
 }
 
-export function SimpleMarkdown({ text, renderText = (value) => value }: { text: string; renderText?: RenderText }) {
+// `sections` sets "## " headings apart from the "### " ones inside them, for long reports.
+export function SimpleMarkdown({ text, renderText = (value) => value, sections = false }: { text: string; renderText?: RenderText; sections?: boolean }) {
   const blocks: ReactNode[] = [];
   let bullets: string[] = [];
   const flush = () => {
@@ -30,10 +31,14 @@ export function SimpleMarkdown({ text, renderText = (value) => value }: { text: 
     if (/^[-*•]\s+/.test(line)) { bullets.push(line.replace(/^[-*•]\s+/, "")); continue; }
     flush();
     if (!line) continue;
-    const heading = line.match(/^#{1,6}\s+(.*)$/);
+    const heading = line.match(/^(#{1,6})\s+(.*)$/);
     blocks.push(
       heading
-        ? <h3 key={`h${blocks.length}`} className="mt-2 text-lg font-semibold text-white">{inline(heading[1], renderText)}</h3>
+        ? sections && heading[1].length < 3
+          ? <h3 key={`h${blocks.length}`} className="!mt-10 border-t border-gray-600 pt-6 font-serif text-2xl font-bold text-white first:!mt-0 first:border-0 first:pt-0">{inline(heading[2], renderText)}</h3>
+          : sections
+            ? <h4 key={`h${blocks.length}`} className="!mt-8 text-lg font-semibold text-indigo-200">{inline(heading[2], renderText)}</h4>
+            : <h3 key={`h${blocks.length}`} className="mt-2 text-lg font-semibold text-white">{inline(heading[2], renderText)}</h3>
         : <p key={`p${blocks.length}`}>{inline(line, renderText)}</p>,
     );
   }
