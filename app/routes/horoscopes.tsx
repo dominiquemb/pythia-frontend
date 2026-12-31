@@ -108,7 +108,7 @@ export default function Horoscopes() {
       <div className="mx-auto max-w-4xl space-y-6">
         <nav className="flex flex-wrap items-center justify-between gap-3">
           <Link to="/" className="text-indigo-300 underline">← Back to Pythia</Link>
-          <Link to="/plus" className="text-indigo-300 underline">Pythia Plus</Link>
+          <Link to="/monthly-horoscope" className="text-indigo-300 underline">Free Monthly Horoscope</Link>
         </nav>
 
         <section className="space-y-5 rounded-xl bg-gray-800 p-6 shadow-2xl shadow-indigo-900/50 sm:p-8">
