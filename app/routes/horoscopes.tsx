@@ -2,6 +2,7 @@ import { useContext, useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { SessionContext } from "../lib/SessionContext";
 import { SimpleMarkdown } from "../lib/SimpleMarkdown";
+import { TransitCalendar, type Calendar } from "../lib/TransitCalendar";
 import { apiFetch, type Profile, type SavedEvent } from "../lib/api";
 
 export const handle = { requiresSession: true };
@@ -36,6 +37,7 @@ export default function Horoscopes() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<Horoscope | null>(null);
+  const [calendar, setCalendar] = useState<Calendar | null>(null);
 
   useEffect(() => {
     if (!userId) return;
@@ -58,6 +60,17 @@ export default function Horoscopes() {
       }
     })();
   }, [userId]);
+
+  // Worked out when a horoscope is opened, so the ones saved earlier have it too. The reading stands without it.
+  const shownId = result?.id, shownEvent = result?.eventId, shownYear = result?.year;
+  useEffect(() => {
+    setCalendar(null);
+    if (!shownId || !shownEvent || !shownYear) return;
+    let current = true;
+    const query = new URLSearchParams({ eventId: String(shownEvent), year: String(shownYear), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone });
+    apiFetch<Calendar>(`/horoscopes/calendar?${query}`).then((c) => { if (current) setCalendar(c); }).catch(() => undefined);
+    return () => { current = false; };
+  }, [shownId, shownEvent, shownYear]);
 
   function show(report: Horoscope) {
     setResult(report);
@@ -172,6 +185,7 @@ export default function Horoscopes() {
                 <Influences title="When to take care" items={result.tests} empty="No difficult influence stands out this year." />
               </div>
             </section>
+            {calendar && <TransitCalendar key={result.id} calendar={calendar} />}
             <article className="space-y-3 rounded-xl border border-indigo-800 bg-gray-800 p-6 sm:p-8">
               <h2 className="font-serif text-2xl font-bold">Full horoscope</h2>
               <p className="text-sm text-indigo-300">{source(result)}</p>

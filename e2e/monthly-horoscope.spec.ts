@@ -46,3 +46,23 @@ test("Ask AI opens a chat about the month, and the main page links here", async 
   await page.getByRole("button", { name: "Horoscope", exact: true }).click();
   await expect(page.getByRole("link", { name: "Monthly Horoscope", exact: true })).toHaveAttribute("href", "/monthly-horoscope");
 });
+
+test("the calendar opens on today, starts weeks on the right day and fits a phone", async ({ page }) => {
+  await open(page);
+  const box = page.getByRole("region", { name: "Transit calendar" });
+  const today = box.getByRole("button", { name: "January 12, 2 events" });
+  await expect(today).toHaveAttribute("aria-pressed", "true");
+  await expect(today).toHaveAttribute("aria-current", "date");
+  await expect(box.getByRole("status")).toContainText("Uranus trine your birth Mars");
+  // January 1, 2027 is a Friday.
+  const x = async (l: ReturnType<typeof box.getByRole>) => Math.round((await l.boundingBox())!.x);
+  expect(Math.abs(await x(box.getByRole("button", { name: /^January 1, / })) - await x(box.getByRole("button", { name: /^January 8, / })))).toBeLessThan(2);
+  const friday = (await box.getByText("Fri", { exact: true }).locator("xpath=..").boundingBox())!;
+  expect(Math.abs(await x(box.getByRole("button", { name: /^January 1, / })) - friday.x)).toBeLessThan(2);
+  if (process.env.SHOTS) await box.screenshot({ path: `${process.env.SHOTS}/month.png` });
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await box.getByRole("button", { name: /^January 22, / }).click();
+  await expect(box.getByRole("status")).toContainText("Full moon in Leo");
+  if (process.env.SHOTS) await box.screenshot({ path: `${process.env.SHOTS}/month-phone.png` });
+});

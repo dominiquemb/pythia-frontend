@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { SessionContext } from "../lib/SessionContext";
 import { SimpleMarkdown } from "../lib/SimpleMarkdown";
+import { TransitCalendar, type Calendar } from "../lib/TransitCalendar";
 import { apiFetch, type Profile, type SavedEvent } from "../lib/api";
 
 export const handle = { requiresSession: true };
@@ -10,7 +11,7 @@ export function meta() {
   return [{ title: "Monthly Horoscope · Pythia" }];
 }
 
-type Monthly = { eventId: number; label: string; month: string; title: string; timeKnown: boolean; sunSign: string; summary: string };
+type Monthly = { eventId: number; label: string; month: string; title: string; timeKnown: boolean; sunSign: string; summary: string; calendar?: Calendar };
 
 /** This month and the next, by the reader's own calendar. */
 function monthChoices(now = new Date()) {
@@ -108,6 +109,8 @@ export default function MonthlyHoroscope() {
             </div>
           )}
         </section>
+
+        {result?.calendar && <TransitCalendar key={`${result.eventId} ${result.month}`} calendar={result.calendar} />}
 
         {result && (
           <article className="space-y-3 rounded-xl border border-indigo-800 bg-gray-800 p-6 sm:p-8">
