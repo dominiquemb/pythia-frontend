@@ -37,6 +37,7 @@ export default function Support() {
             <dd>
               If you subscribed on the website, open <Link className="text-indigo-300 underline" to="/plus">Pythia Plus</Link> and
               choose <strong>Manage or cancel subscription</strong>. You keep Plus until the end of the month you paid for.
+              If you subscribed in the iPhone app, cancel in <a className="text-indigo-300 underline" href="https://apps.apple.com/account/subscriptions">your Apple Account’s subscriptions</a>.
             </dd>
           </div>
           <div>

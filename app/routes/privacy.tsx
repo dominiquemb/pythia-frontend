@@ -60,6 +60,7 @@ export default function Privacy() {
             and any attachments to generate an answer. Google doesn’t use this data to train its models.
           </li>
           <li><strong>Stripe</strong>: takes Pythia Plus payments on the website and receives your email address and payment details.</li>
+          <li><strong>Apple</strong>: takes Pythia Plus payments in the iPhone app. Apple tells us whether your subscription is active and when it ends, not your payment details.</li>
           <li><strong>Pythia’s server</strong> (run by us): hosts the website and stores your saved charts and chat history.</li>
         </ul>
         <p>The iOS app asks for your consent before your first question is sent to the AI provider.</p>
