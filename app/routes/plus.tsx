@@ -72,18 +72,19 @@ export default function PlusPage() {
         <section className="space-y-5 rounded-xl bg-gray-800 p-6 shadow-2xl shadow-indigo-900/50 sm:p-8">
           <header>
             <h1 className="font-serif text-3xl font-bold">Pythia Plus</h1>
-            <p className="mt-2 text-gray-300">Your Yearly Horoscope for 2027 and your zodiacal releasing reports, both calculated from your own chart.</p>
+            <p className="mt-2 text-gray-300">200 chats a month, your Yearly Horoscope for 2027 and your zodiacal releasing reports, all from your own chart.</p>
           </header>
 
           {welcome && <p role="status" className="rounded-lg bg-emerald-900/40 p-3 text-emerald-100">Welcome to Pythia Plus! <Link to="/horoscopes" className="underline">Get your Yearly Horoscope</Link> or <Link to="/releasing" className="underline">make a releasing report</Link>.</p>}
 
           <ul className="list-disc space-y-2 pl-6 text-gray-200">
+            <li>200 chats with Pythia every month, instead of 20</li>
             <li>Your Yearly Horoscope for 2027: love, work, money and wellbeing, then every month, with your own key dates</li>
             <li>The chapters of your life from the Lots of Spirit and Fortune, with real start and end dates</li>
             <li>Your peak periods and “loosing of the bond” turning points</li>
             <li>Detailed reports with a timeline for any dates you choose, from a few weeks to a whole life</li>
           </ul>
-          <p className="text-sm text-gray-400">You need a saved chart with an accurate birth time. Everything else in Pythia stays free.</p>
+          <p className="text-sm text-gray-400">The horoscope and reports need a saved chart with an accurate birth time. Everything else in Pythia stays free, including 20 chats a month.</p>
 
           {!status && !error && <p role="status" className="text-gray-300">Loading…</p>}
 

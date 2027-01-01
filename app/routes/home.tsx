@@ -22,11 +22,10 @@ export default function App() {
           <Header />
           <main className="p-8 text-center">
             <p className="text-gray-300 leading-relaxed max-w-2xl mx-auto text-lg">
-              Pythia is a free service that allows you to ask 5
-              astrology-related questions per day. You can ask it about your
-              birth chart, ask it relationship questions based on synastry &
-              composite charts, or ask it about your progressed chart. The sky's
-              the limit. Also on the{" "}
+              Ask Pythia 20 astrology questions a month for free, or 200 with
+              Pythia Plus. You can ask it about your birth chart, ask it
+              relationship questions based on synastry & composite charts, or
+              ask it about your progressed chart. Also on the{" "}
               <a
                 href="https://apps.apple.com/us/app/pythia-astrology/id6845126114"
                 target="_blank"

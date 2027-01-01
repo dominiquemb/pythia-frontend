@@ -6,6 +6,8 @@ import { DateTime } from "luxon";
 import { commonTimezones } from "../lib/timezones";
 import { SOURCE_URL } from "../lib/legal";
 import { useEncryption } from "../lib/EncryptionContext";
+import { ChatsLeft, type ChatStatus } from "../lib/ChatsLeft";
+import { apiFetch } from "../lib/api";
 
 // --- TypeScript Types ---
 interface ChatMessage {
@@ -1636,6 +1638,7 @@ const ChatInterface = ({
   onJumpToBottom,
   userId,
   getFreshToken,
+  chats,
 }: any) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -1721,7 +1724,7 @@ const ChatInterface = ({
     return () => el.removeEventListener('scroll', handleScroll);
   }, [hasOlderMessages, onLoadOlder]);
 
-  const isAskDisabled = isLoading || (!userQuestion.trim() && !attachedFiles.length);
+  const isAskDisabled = isLoading || chats?.left === 0 || (!userQuestion.trim() && !attachedFiles.length);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -1743,7 +1746,11 @@ const ChatInterface = ({
     if (queryPayload.transitRange) {
       setLastTransitRange(queryPayload.transitRange);
     }
-    onSubmit(queryPayload);
+    // With no chats left the question wasn't sent, so it goes back in the box.
+    const asked = userQuestion, sentFiles = attachedFiles;
+    Promise.resolve(onSubmit(queryPayload)).then((sent) => {
+      if (sent === false) { setUserQuestion(asked); setAttachedFiles(sentFiles); }
+    });
     setUserQuestion("");
     setAttachedFiles([]);
   };
@@ -1959,6 +1966,7 @@ const ChatInterface = ({
 
       {/* Question input form */}
       <form onSubmit={handleSubmit} className="space-y-3 border-t border-gray-700 pt-4">
+        <ChatsLeft chats={chats} />
         {attachedFiles.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {attachedFiles.map((f, i) => (
@@ -2104,6 +2112,7 @@ export default function App() {
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
   const [conversations, setConversations] = useState<ChatSession[]>([]);
   const [currentConversationId, setCurrentConversationId] = useState<number | null>(null);
+  const [chats, setChats] = useState<ChatStatus | null>(null);
   const [chatOffset, setChatOffset] = useState<number>(0);
   const [chatTotal, setChatTotal] = useState<number>(0);
   const [isLoadingOlder, setIsLoadingOlder] = useState<boolean>(false);
@@ -2175,6 +2184,12 @@ export default function App() {
       setChatHistory([]);
     }
   }, [singleResponseMode, currentConversationId, encryptionEnabled, encryptionStatus]);
+
+  // If the count can't be loaded, chatting still works: the server enforces the limit.
+  useEffect(() => {
+    if (!userId) return;
+    apiFetch<ChatStatus>("/chat-limit").then((s) => { if (typeof s?.left === "number") setChats(s); }).catch(() => {});
+  }, [userId]);
 
   const fetchConversations = async (currentUserId: string) => {
     const token = await getFreshToken();
@@ -2777,6 +2792,8 @@ export default function App() {
       });
 
       const data = await res.json();
+      if (data.chats) setChats(data.chats);
+      if (data.limitReached && data.chats) return false; // the notice above the question box explains it
       if (!res.ok) throw new Error(data.error || `API Error: ${res.status}`);
 
       if (singleResponseMode) {
@@ -2921,6 +2938,7 @@ export default function App() {
                   onJumpToBottom={jumpToBottom}
                   userId={userId}
                   getFreshToken={getFreshToken}
+                  chats={chats}
                 />
               </>
             ) : (
