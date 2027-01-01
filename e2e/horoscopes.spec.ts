@@ -23,7 +23,7 @@ test("a member gets a horoscope for the whole year from their own chart", async 
   await expect(page.locator("#horoscope-chart")).toHaveValue("1");
   await expect(page.locator("option", { hasText: "Noon (needs a birth time)" })).toHaveAttribute("disabled", "");
   await page.getByRole("button", { name: "Get horoscope" }).click();
-  for (const name of ["When things flow", "When to take care", "Full horoscope", "Your 2027 at a glance", "Love and relationships", "Month by month"]) await expect(page.getByRole("heading", { name })).toBeVisible();
+  for (const name of ["When things flow", "When to take care", "Full horoscope", "Your 2027 at a glance", "Your biggest days", "Chiron, the North Node and Lilith", "Eclipses and retrogrades", "Looking ahead to 2028", "Love and relationships", "Month by month"]) await expect(page.getByRole("heading", { name })).toBeVisible();
   expect(calls.find((c) => c.method === "POST" && c.path === "/horoscopes")?.body)
     .toEqual({ eventId: 1, year: 2027, timeZone: expect.any(String), useAI: false });
   await expect(page.getByText("Uranus trine your birth Venus")).toBeVisible();

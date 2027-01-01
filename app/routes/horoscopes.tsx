@@ -109,7 +109,7 @@ export default function Horoscopes() {
     sessionStorage.setItem("pythia-ask-ai", JSON.stringify({
       kind: "horoscope", labelA: report.label, labelB: "",
       eventIds: events.some((e) => e.event_id === report.eventId) ? [report.eventId] : [],
-      context: `Personal horoscope for ${report.year}\n${report.summary || ""}`.slice(0, 24000),
+      context: `Personal horoscope for ${report.year}\n${report.summary || ""}`.slice(0, 60000),
     }));
     navigate("/");
   }

@@ -66,7 +66,7 @@ export default function MonthlyHoroscope() {
 
   // Opens a new chat with the chart selected and the horoscope as background, as on the comparison page.
   function askAI(r: Monthly) {
-    sessionStorage.setItem("pythia-ask-ai", JSON.stringify({ kind: "month", labelA: r.label, labelB: "", eventIds: [r.eventId], context: `Personal horoscope for ${r.title}\n${r.summary}`.slice(0, 20000) }));
+    sessionStorage.setItem("pythia-ask-ai", JSON.stringify({ kind: "month", labelA: r.label, labelB: "", eventIds: [r.eventId], context: `Personal horoscope for ${r.title}\n${r.summary}`.slice(0, 30000) }));
     navigate("/");
   }
 

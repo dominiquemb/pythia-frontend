@@ -18,7 +18,7 @@ async function open(page: Page, { now = "2027-01-12T12:00:00", answer = {}, char
 
 test("the month opens by itself, free, and the next month is one click away", async ({ page }) => {
   const asked = await open(page);
-  for (const name of ["Ana, January 2027", "Your biggest days", "Looking ahead", "What is shaping your month", "Money and work", "The new and full moons", "Week by week", "Good days and gentle days", "Dates to circle"]) await expect(page.getByRole("heading", { name })).toBeVisible();
+  for (const name of ["Ana, January 2027", "Your biggest days", "Chiron, the North Node and Lilith", "Looking ahead", "What is shaping your month", "Money and work", "The new and full moons", "Week by week", "Good days and gentle days", "Dates to circle"]) await expect(page.getByRole("heading", { name })).toBeVisible();
   expect(new Set(asked)).toEqual(new Set(["1 2027-01"]));
   await page.getByRole("button", { name: "February 2027" }).click();
   await expect.poll(() => asked.at(-1)).toBe("1 2027-02");
