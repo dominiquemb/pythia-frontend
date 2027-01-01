@@ -7,6 +7,7 @@ import { commonTimezones } from "../lib/timezones";
 import { SOURCE_URL } from "../lib/legal";
 import { useEncryption } from "../lib/EncryptionContext";
 import { ChatsLeft, type ChatStatus } from "../lib/ChatsLeft";
+import { chatDates, splitDates } from "../lib/chatDates";
 import { apiFetch } from "../lib/api";
 
 // --- TypeScript Types ---
@@ -1395,58 +1396,33 @@ const EventConfigSection = ({
 };
 
 
-// Parse AI response text and turn date strings into clickable links
+// Parse AI response text and turn dates into links that open the sky chart
 function parseDateLinks(
   text: string,
-  onDateClick: (date: DateTime) => void
+  onDateClick: (date: DateTime) => void,
+  sentAt?: string
 ): React.ReactNode[] {
-  // Matches: 2026-01-15, January 15, 2026, Jan 15, 2026, January 15 2026
-  const DATE_RE = /\b(\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))\b|\b((?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4})\b/gi;
-
-  const lines = text.split('\n');
-  const nodes: React.ReactNode[] = [];
-
-  lines.forEach((line, li) => {
-    if (li > 0) nodes.push(<br key={`br-${li}`} />);
-    const matches: { start: number; end: number; dateStr: string }[] = [];
-    let m: RegExpExecArray | null;
-    DATE_RE.lastIndex = 0;
-    while ((m = DATE_RE.exec(line)) !== null) {
-      matches.push({ start: m.index, end: m.index + m[0].length, dateStr: m[0] });
-    }
-    if (matches.length === 0) { nodes.push(line); return; }
-    let pos = 0;
-    matches.forEach((match, mi) => {
-      if (match.start > pos) nodes.push(line.slice(pos, match.start));
-      const parsed =
-        DateTime.fromISO(match.dateStr).isValid
-          ? DateTime.fromISO(match.dateStr)
-          : DateTime.fromFormat(match.dateStr.replace(',', ''), 'MMMM d yyyy').isValid
-          ? DateTime.fromFormat(match.dateStr.replace(',', ''), 'MMMM d yyyy')
-          : DateTime.fromFormat(match.dateStr.replace(',', ''), 'MMM d yyyy').isValid
-          ? DateTime.fromFormat(match.dateStr.replace(',', ''), 'MMM d yyyy')
-          : null;
-      if (parsed && parsed.isValid) {
-        nodes.push(
-          <button
-            key={`d-${li}-${mi}`}
-            type="button"
-            onClick={() => onDateClick(parsed)}
-            className="text-indigo-400 hover:text-indigo-200 underline decoration-dotted cursor-pointer bg-transparent border-0 p-0 font-[inherit] text-[inherit]"
-            title={`View sky chart for ${parsed.toFormat('MMMM d, yyyy')}`}
-          >
-            {match.dateStr}
-          </button>
-        );
-      } else {
-        nodes.push(match.dateStr);
-      }
-      pos = match.end;
+  const dates = chatDates(text, sentAt);
+  let offset = 0;
+  return text.split('\n').flatMap((line, li) => {
+    const pieces: React.ReactNode[] = splitDates(line, dates, offset).map((piece, i) => {
+      if (!piece.iso) return piece.text;
+      const date = DateTime.fromISO(piece.iso);
+      return (
+        <button
+          key={`d-${li}-${i}`}
+          type="button"
+          onClick={() => onDateClick(date)}
+          className="text-indigo-400 hover:text-indigo-200 underline decoration-dotted cursor-pointer bg-transparent border-0 p-0 font-[inherit] text-[inherit]"
+          title={`View sky chart for ${date.toFormat('MMMM d, yyyy')}`}
+        >
+          {piece.text}
+        </button>
+      );
     });
-    if (pos < line.length) nodes.push(line.slice(pos));
+    offset += line.length + 1;
+    return li > 0 ? [<br key={`br-${li}`} />, ...pieces] : pieces;
   });
-
-  return nodes;
 }
 
 // Slide-in drawer showing the ephemeris wheel for any date
@@ -1914,7 +1890,7 @@ const ChatInterface = ({
                 <div className="flex justify-start">
                   <div className="bg-gray-700 text-gray-200 rounded-lg px-4 py-3 max-w-[80%]">
                     <div className="prose prose-invert prose-sm max-w-none">
-                      {parseDateLinks(msg.assistantResponse || "", openDrawerForDate)}
+                      {parseDateLinks(msg.assistantResponse || "", openDrawerForDate, msg.createdAt)}
                     </div>
                   </div>
                 </div>
