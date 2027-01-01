@@ -190,7 +190,7 @@ export default function Horoscopes() {
               <h2 className="font-serif text-2xl font-bold">Full horoscope</h2>
               <p className="text-sm text-indigo-300">{source(result)}</p>
               {result.readingSource === "library" && <p role="note" className="rounded-lg border border-indigo-800 bg-indigo-950/60 px-4 py-3 text-sm text-indigo-100">No AI was used to write this horoscope. It is built from Pythia’s interpretation library and the dates calculated for this chart.</p>}
-              <SimpleMarkdown sections text={result.summary || "This horoscope couldn't be opened."} />
+              <SimpleMarkdown sections contents text={result.summary || "This horoscope couldn't be opened."} />
               <div className="flex flex-wrap items-center gap-3 rounded-lg border border-indigo-700 bg-indigo-950 p-4">
                 <p className="flex-1 text-sm text-indigo-100">Have questions about your year? Ask the AI.</p>
                 <button type="button" onClick={() => askAI(result)} className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold hover:bg-indigo-700">Ask AI in a new chat</button>

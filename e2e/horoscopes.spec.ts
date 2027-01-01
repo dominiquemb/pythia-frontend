@@ -70,3 +70,23 @@ test("the yearly calendar pages through the months and explains each day", async
   await expect(box.getByRole("status")).toContainText("Saturn opposition your birth Moon · until October 10");
   if (process.env.SHOTS) await box.screenshot({ path: `${process.env.SHOTS}/year.png` });
 });
+
+test("jump links lead to each section and month, and back to the contents", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, { saved: [horoscope] });
+  await page.getByRole("button", { name: "Ana, 2027", exact: true }).click();
+  const contents = page.getByRole("navigation", { name: "Contents" });
+  const sections = horoscope.summary.match(/^## .+$/gm);
+  await expect(contents.getByRole("link")).toHaveCount(sections.length + 12);
+  for (const href of await contents.getByRole("link").evaluateAll((links) => links.map((a) => a.getAttribute("href")!))) await expect(page.locator(href)).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  if (process.env.SHOTS) await contents.screenshot({ path: `${process.env.SHOTS}/contents.png` });
+  for (const [link, heading] of [["August", /^August: /], ["Money", "Money"]] as const) {
+    await contents.getByRole("link", { name: link, exact: true }).click();
+    await expect.poll(async () => Math.round((await page.getByRole("heading", { name: heading, exact: true }).boundingBox())!.y)).toBeLessThan(120);
+    await expect(page.getByRole("heading", { name: heading, exact: true })).toBeInViewport();
+  }
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/jumped.png` });
+  await page.getByRole("link", { name: "Back to contents" }).nth(6).click();
+  await expect(contents.getByText("Jump to")).toBeInViewport();
+});
